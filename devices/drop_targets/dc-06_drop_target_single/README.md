@@ -1,6 +1,6 @@
 # DC-06 Drop target (single)
 
-**Revision:** 20261127-01 · Added perf-board layout (single-coil driver cell; daisy-chain solder points)
+**Revision:** 20261128-01 · Revised perf-board layout (J3 power terminal; 22.9 mm width; 2 mm mounting holes for M2)
 
 **Common design:** see [Drop Targets — Common Components](../common_components/README.md) (supply, sensor, actuator, drive, lifter, blade, mounting, spring attachment, forward bias, protection, coil termination, schematics).
 
@@ -35,14 +35,16 @@ Draft layout of the single-coil low-side MOSFET driver as a reusable **cell**, n
 
 | Item | Value |
 |---|---|
-| Board | 0.1" perf, 20.3 × 43.2 mm |
+| Board | 0.1" perf, 22.9 × 43.2 mm |
 | Q1 | IRLZ44N, TO-220 (low-side) |
 | Gate network | R2 100 Ω series, R3 10 kΩ pulldown, R4 100 kΩ backup pulldown |
 | Flyback | D2 1N4007 (cathode → +24 V, anode → DRAIN) |
 | Fire indicator | LED1 green 3 mm + R5 1 kΩ |
 | J1 (power/coil) | MKDSN 1,5/4-5,08: +24 V, COIL+, DRAIN, GND★ |
 | J2 (signal) | 3-pin 2.54 mm: GATE, GNDREF, GNDREF-daisy (bonded to GNDREF) |
-| Daisy-chain solder points | +24 V and GND★ rail taps (◎ markers); GNDREF via J2 pin 3 |
+| J3 (power) | 2-pin 5.08 mm: +24 V, GND★ |
+| Daisy-chain connections | J3 +24 V and GND★ (◎ markers); GNDREF via J2 pin 3 |
+| Mounting holes | 2 × Ø2.0 mm (M2, heat-set inserts); clear zone Ø6.8 mm at J2 end, Ø5.5 mm between J3 and Q1 |
 | Inter-board wiring | Permanent soldered flying leads, 18 AWG for all 24 V nets (digital non-critical) |
 
 Draft — design is iterative; not frozen. See session notes 20261127-01 for the daisy-chain method, grounding (Option B) and the 18 AWG wiring standard.
