@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-01 · **Date:** 2026-11-29
+**Revision:** 20261129-02 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -10,7 +10,7 @@
 
 ![System electrical schematic](drawings/draft_system_electrical_schematic.svg)
 
-First draft. Supplies, coil-rail protection, controller boards, grounds and device blocks. Pin assignments are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
+First draft. Supplies, coil-rail protection, controller boards, grounds and device blocks. Safety layers (Mains, Tier 1 to Tier 3) are marked on the drawing. Coil and input pin numbers are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
 
 ## Safety architecture
 

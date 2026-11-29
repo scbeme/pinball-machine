@@ -1,73 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="900" height="572" fill="#fff"/>
-<text x="20" y="28" font-size="16" font-weight="bold" fill="#111">System Electrical Block Diagram — power domains and safety tiers</text>
-<defs><marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
-<rect x="30" y="44" width="840" height="40" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="450" y="61" text-anchor="middle" font-weight="bold" fill="#111">A · AC MAINS INPUT</text>
-<text x="450" y="77" text-anchor="middle" font-size="11" fill="#333">F_AC · master switch · chassis earth bond · GFCI</text>
-<text x="30" y="106" font-weight="bold" fill="#111">TIER 1 · source / rail cutoff</text>
-<rect x="40" y="112" width="310" height="48" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="195" y="130" text-anchor="middle" font-size="11" fill="#333">24 V supply (DP-29) · OCP</text>
-<text x="195" y="148" text-anchor="middle" font-size="11" fill="#333">+ bulk cap · bleeder (D)</text>
-<rect x="390" y="112" width="310" height="48" rx="4" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
-<text x="545" y="139" text-anchor="middle" font-size="11" fill="#333">5 V supply (DP-30) · OCP</text>
-<rect x="730" y="112" width="140" height="48" rx="4" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
-<text x="800" y="139" text-anchor="middle" font-size="11" fill="#333">HOST PC · OCP</text>
-<rect x="55" y="176" width="150" height="40" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="130" y="194" text-anchor="middle" font-size="11" fill="#333">K1 master cutoff</text>
-<text x="130" y="208" text-anchor="middle" font-size="10" fill="#333">+ rail-current (coil rail)</text>
-<line x1="195" y1="84" x2="195" y2="111" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="545" y1="84" x2="545" y2="111" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="800" y1="84" x2="800" y2="111" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="130" y1="160" x2="130" y2="175" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="30" y1="234" x2="870" y2="234" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="30" y="252" font-weight="bold" fill="#111">TIER 2 · circuit fuses</text>
-<rect x="45" y="260" width="170" height="44" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="130" y="286" text-anchor="middle" font-size="11" fill="#333">F_MAIN · F1–F7 (coils)</text>
-<rect x="225" y="260" width="150" height="44" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="300" y="286" text-anchor="middle" font-size="11" fill="#333">F8 (sensors)</text>
-<rect x="395" y="260" width="150" height="44" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="470" y="286" text-anchor="middle" font-size="11" fill="#333">F_5V_LOGIC</text>
-<rect x="565" y="260" width="150" height="44" rx="4" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="640" y="286" text-anchor="middle" font-size="11" fill="#333">F_5V_LED</text>
-<rect x="730" y="260" width="140" height="44" rx="4" fill="#f2f2f2" stroke="#555" stroke-width="1.5"/>
-<text x="800" y="286" text-anchor="middle" font-size="11" fill="#333">host OCP</text>
-<line x1="130" y1="216" x2="130" y2="259" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="300" y1="160" x2="300" y2="259" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="470" y1="160" x2="470" y2="259" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="640" y1="160" x2="640" y2="259" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="800" y1="160" x2="800" y2="259" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="30" y1="320" x2="870" y2="320" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="30" y="338" font-weight="bold" fill="#111">TIER 3 · device fail-safe</text>
-<rect x="45" y="346" width="170" height="120" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="130" y="366" text-anchor="middle" font-weight="bold" fill="#111">18 COILS</text>
-<text x="130" y="386" text-anchor="middle" font-size="11" fill="#333">gate net 100Ω+10k</text>
-<text x="130" y="404" text-anchor="middle" font-size="11" fill="#333">1N4007 · GND★</text>
-<text x="130" y="424" text-anchor="middle" font-size="11" fill="#333">fail-safe: gate→OFF</text>
-<text x="130" y="448" text-anchor="middle" font-size="10" fill="#555">co-located driver boards</text>
-<rect x="225" y="346" width="150" height="120" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="300" y="366" text-anchor="middle" font-weight="bold" fill="#111">10× M12</text>
-<text x="300" y="386" text-anchor="middle" font-size="11" fill="#333">inductive sensors</text>
-<text x="300" y="406" text-anchor="middle" font-size="11" fill="#333">24 V→3.3 V clamp</text>
-<rect x="395" y="346" width="150" height="120" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="470" y="366" text-anchor="middle" font-weight="bold" fill="#111">Controller boards</text>
-<text x="470" y="386" text-anchor="middle" font-size="11" fill="#333">Blue Pill · OPP</text>
-<text x="470" y="406" text-anchor="middle" font-size="11" fill="#333">Hall · switches</text>
-<rect x="565" y="346" width="150" height="120" rx="4" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
-<text x="640" y="366" text-anchor="middle" font-weight="bold" fill="#111">WS2812B ×103</text>
-<text x="640" y="386" text-anchor="middle" font-size="11" fill="#333">local cap · series R</text>
-<text x="640" y="406" text-anchor="middle" font-size="11" fill="#333">off with no 5 V</text>
-<rect x="730" y="346" width="140" height="120" rx="4" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
-<text x="800" y="366" text-anchor="middle" font-weight="bold" fill="#111">Monitor +</text>
-<text x="800" y="382" text-anchor="middle" font-weight="bold" fill="#111">speakers</text>
-<text x="800" y="404" text-anchor="middle" font-size="11" fill="#333">⇄ USB/OPP</text>
-<text x="800" y="420" text-anchor="middle" font-size="11" fill="#333">to controllers</text>
-<line x1="130" y1="304" x2="130" y2="345" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="300" y1="304" x2="300" y2="345" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="470" y1="304" x2="470" y2="345" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="640" y1="304" x2="640" y2="345" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<line x1="800" y1="304" x2="800" y2="345" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ba)"/>
-<rect x="30" y="482" width="840" height="78" rx="4" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
-<text x="42" y="502" font-size="11" fill="#333">TIER 1 — source / rail cutoff: mains, supply OCP, K1 coil-rail cutoff + rail-current. Broadest — cuts a whole rail.</text>
-<text x="42" y="524" font-size="11" fill="#333">TIER 2 — circuit fuses: F_MAIN, F1–F8, 5 V rails. Isolates one branch on a hard short.</text>
-<text x="42" y="546" font-size="11" fill="#333">TIER 3 — device fail-safe: each device defaults safe on loss of control — coil gate OFF, flyback, sensor clamp, LEDs off without 5 V.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="1200" height="900" fill="#fff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7a2e"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker></defs>
+<text x="20" y="28" font-size="17" fill="#111" font-weight="bold">System Electrical Block Diagram — power domains and safety tiers</text>
+<rect x="20" y="46" width="52" height="16" rx="8" fill="#8a6d00"/>
+<text x="46.0" y="58" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<text x="80" y="58" font-size="12" fill="#111" font-weight="bold">AC mains: whole machine</text>
+<rect x="30" y="68" width="1140" height="46" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="600.0" y="86" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">AC MAINS INPUT</text>
+<text x="600.0" y="101" font-size="11" fill="#333" text-anchor="middle">F_AC · DP-13 Master power switch · chassis earth bond · GFCI</text>
+<rect x="40" y="134" width="400" height="44" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="240.0" y="152" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">DP-29 24 V coil supply</text>
+<text x="240.0" y="167" font-size="11" fill="#333" text-anchor="middle">supply over-current protection</text>
+<rect x="660" y="134" width="300" height="44" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
+<text x="810.0" y="152" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">DP-30 5 V supply</text>
+<text x="810.0" y="167" font-size="11" fill="#333" text-anchor="middle">supply over-current protection</text>
+<rect x="990" y="134" width="180" height="44" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
+<text x="1080.0" y="152" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">DP-27 Host computer</text>
+<text x="1080.0" y="167" font-size="11" fill="#333" text-anchor="middle">host over-current protection</text>
+<polyline points="240,114 240,133" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ak)"/>
+<polyline points="810,114 810,133" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ak)"/>
+<polyline points="1080,114 1080,133" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#ak)"/>
+<polyline points="20,196 1180,196" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="20" y="204" width="52" height="16" rx="8" fill="#b03a2e"/>
+<text x="46.0" y="216" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
+<text x="125" y="216" font-size="12" fill="#111" font-weight="bold">Source / rail cutoff: 24 V coil rail (all 18 coils)</text>
+<rect x="40" y="232" width="150" height="46" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="115.0" y="250" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_MAIN</text>
+<text x="115.0" y="265" font-size="11" fill="#333" text-anchor="middle">rating TBD</text>
+<rect x="230" y="232" width="190" height="46" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="325.0" y="250" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">K1 master cutoff</text>
+<text x="325.0" y="265" font-size="11" fill="#333" text-anchor="middle">part and rating TBD</text>
+<rect x="460" y="224" width="230" height="70" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="575.0" y="242" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">J9 coil power input</text>
+<text x="575.0" y="257" font-size="11" fill="#333" text-anchor="middle">TH1 surge limiter (not a safety layer)</text>
+<text x="575.0" y="272" font-size="11" fill="#333" text-anchor="middle">2 × 10,000 µF on CobraPin</text>
+<text x="575.0" y="287" font-size="11" fill="#333" text-anchor="middle">bleeder + charge LED required</text>
+<rect x="40" y="316" width="180" height="48" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="130.0" y="334" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Rail-current detect</text>
+<text x="130.0" y="349" font-size="11" fill="#333" text-anchor="middle">stuck-on; TBD; drops K1</text>
+<rect x="235" y="316" width="200" height="46" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="335.0" y="334" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">J15 relay output (1-0-1)</text>
+<text x="335.0" y="349" font-size="11" fill="#333" text-anchor="middle">watchdog or fault command</text>
+<polyline points="115,178 115,231" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="190,255 229,255" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="420,255 459,255" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="325,316 325,279" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="130,316 130,297 260,297 260,279" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<polyline points="20,384 1180,384" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="40" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="110.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F8</text>
+<text x="110.0" y="457" font-size="11" fill="#333" text-anchor="middle">24 V sensors</text>
+<text x="110.0" y="472" font-size="11" fill="#333" text-anchor="middle">not cut by K1</text>
+<rect x="195" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="265.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">CobraPin F1</text>
+<text x="265.0" y="457" font-size="11" fill="#333" text-anchor="middle">bank A, J6</text>
+<text x="265.0" y="472" font-size="11" fill="#333" text-anchor="middle">7 coils</text>
+<rect x="350" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="420.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">CobraPin F2</text>
+<text x="420.0" y="457" font-size="11" fill="#333" text-anchor="middle">bank B, J7</text>
+<text x="420.0" y="472" font-size="11" fill="#333" text-anchor="middle">5 coils</text>
+<rect x="505" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="575.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">CobraPin F3</text>
+<text x="575.0" y="457" font-size="11" fill="#333" text-anchor="middle">bank C, J8</text>
+<text x="575.0" y="472" font-size="11" fill="#333" text-anchor="middle">6 coils</text>
+<rect x="660" y="424" width="145" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="732.5" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_5V_LOGIC</text>
+<text x="732.5" y="457" font-size="11" fill="#333" text-anchor="middle">5 V logic rail</text>
+<rect x="820" y="424" width="145" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="892.5" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_5V_LED</text>
+<text x="892.5" y="457" font-size="11" fill="#333" text-anchor="middle">5 V lighting rail</text>
+<text x="892.5" y="472" font-size="11" fill="#333" text-anchor="middle">F4 (J10 NeoPixel)</text>
+<rect x="990" y="424" width="180" height="62" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5"/>
+<text x="1080.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Host protection</text>
+<text x="1080.0" y="457" font-size="11" fill="#333" text-anchor="middle">inside DP-27</text>
+<polyline points="575,294 575,370 265,370 265,423" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<circle cx="420" cy="370" r="3.2" fill="#c0392b"/>
+<polyline points="420,370 420,423" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<circle cx="575" cy="370" r="3.2" fill="#c0392b"/>
+<polyline points="575,370 575,423" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="40,156 12,156 12,414 75,414 75,423" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="732,178 732,423" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<polyline points="892,178 892,423" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<polyline points="1080,178 1080,423" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="20,508 1180,508" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="40" y="548" width="140" height="150" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="110.0" y="566" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">10 × M12</text>
+<text x="110.0" y="581" font-size="11" fill="#333" text-anchor="middle">inductive sensors</text>
+<text x="110.0" y="596" font-size="11" fill="#333" text-anchor="middle">inputs: resettable</text>
+<text x="110.0" y="611" font-size="11" fill="#333" text-anchor="middle">fuse + 3.3 V clamp</text>
+<rect x="195" y="548" width="450" height="150" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="420.0" y="566" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">18 COILS on DP-28A CobraPin</text>
+<text x="420.0" y="581" font-size="11" fill="#333" text-anchor="middle">gate pulldown holds each MOSFET OFF on loss of signal</text>
+<text x="420.0" y="596" font-size="11" fill="#333" text-anchor="middle">flyback diode per coil output (returns to bank HV pin)</text>
+<text x="420.0" y="611" font-size="11" fill="#333" text-anchor="middle">no per-coil fuse; no hardware autofire</text>
+<text x="420.0" y="626" font-size="11" fill="#333" text-anchor="middle">default on loss of control or power: coils OFF</text>
+<rect x="660" y="548" width="145" height="150" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="732.5" y="566" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Controllers</text>
+<text x="732.5" y="581" font-size="11" fill="#333" text-anchor="middle">DP-28A, DP-28B</text>
+<text x="732.5" y="596" font-size="11" fill="#333" text-anchor="middle">Hall sensors,</text>
+<text x="732.5" y="611" font-size="11" fill="#333" text-anchor="middle">switches</text>
+<text x="732.5" y="626" font-size="11" fill="#333" text-anchor="middle">inputs: resettable</text>
+<text x="732.5" y="641" font-size="11" fill="#333" text-anchor="middle">fuse + 3.3 V clamp</text>
+<text x="732.5" y="656" font-size="11" fill="#333" text-anchor="middle">(DP-28A)</text>
+<rect x="820" y="548" width="145" height="150" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
+<text x="892.5" y="566" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">WS2812B ×103</text>
+<text x="892.5" y="581" font-size="11" fill="#333" text-anchor="middle">off with no 5 V</text>
+<rect x="990" y="548" width="180" height="150" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
+<text x="1080.0" y="566" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">DP-25 / DP-26</text>
+<text x="1080.0" y="581" font-size="11" fill="#333" text-anchor="middle">monitor + speakers</text>
+<text x="1080.0" y="596" font-size="11" fill="#333" text-anchor="middle">USB (OPP) from host</text>
+<text x="1080.0" y="611" font-size="11" fill="#333" text-anchor="middle">to controller boards</text>
+<polyline points="75,486 75,547" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="265,486 265,547" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="420,486 420,547" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="575,486 575,547" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="732,486 732,547" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<polyline points="892,486 892,547" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<polyline points="1080,486 1080,547" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<rect x="20" y="392" width="52" height="16" rx="8" fill="#b9770e"/>
+<text x="46.0" y="404" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
+<text x="80" y="404" font-size="12" fill="#111" font-weight="bold">Circuit fuses: one branch each</text>
+<rect x="20" y="516" width="52" height="16" rx="8" fill="#1f618d"/>
+<text x="46.0" y="528" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
+<text x="90" y="528" font-size="12" fill="#111" font-weight="bold">Device fail-safe</text>
+<rect x="40" y="712" width="1130" height="40" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="605.0" y="730" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Single star ground at the CobraPin board ground; one earth bond (see grounding architecture)</text>
+<rect x="30" y="768" width="1140" height="114" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1"/>
+<rect x="44" y="778" width="52" height="16" rx="8" fill="#8a6d00"/>
+<text x="70.0" y="790" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<text x="106" y="790" font-size="11.5" fill="#111">Fused and switched AC inlet, chassis earth bond, GFCI. Whole machine.</text>
+<rect x="44" y="804" width="52" height="16" rx="8" fill="#b03a2e"/>
+<text x="70.0" y="816" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
+<text x="106" y="816" font-size="11.5" fill="#111">F_MAIN, K1 cutoff from J15, rail-current detect (TBD), bulk capacitor + bleeder. Cuts the whole 24 V coil rail.</text>
+<rect x="44" y="830" width="52" height="16" rx="8" fill="#b9770e"/>
+<text x="70.0" y="842" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
+<text x="106" y="842" font-size="11.5" fill="#111">CobraPin bank fuses F1–F3, F8, 5 V rail fuses. Clears a hard short and isolates one branch.</text>
+<rect x="44" y="856" width="52" height="16" rx="8" fill="#1f618d"/>
+<text x="70.0" y="868" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
+<text x="106" y="868" font-size="11.5" fill="#111">Each device defaults safe: coil gate OFF, flyback diode, protected inputs, LEDs off without 5 V, single star ground.</text>
 </svg>
