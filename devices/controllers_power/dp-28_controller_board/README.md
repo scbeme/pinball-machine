@@ -1,8 +1,8 @@
 # DP-28 controller board
 
-**Revision:** 20261126-01 · **Source:** OPP Solenoid, Neopixel & Switches reference board, Rev 1.1 (12 Jun 2026), as used · 3 identical boards (DP-28A to DP-28C)
+**Revision:** 20261129-01 · **Source:** OPP Solenoid, Neopixel & Switches reference board, Rev 1.1 (12 Jun 2026), as used · 3 identical boards (DP-28A to DP-28C)
 
-> **Architecture note (2026-11-25):** this is the DP-28 controller board, kept as the OPP reference/bench board (8 on-board drivers). For production the coil drivers are co-located with each device on per-device [coil driver boards](../../../system/system_common_components/coil_driver_board.md), and the controller board keeps the Blue Pill + I/O + Neopixel + per-channel gate outputs. The OPP reference board and the Cobrapin board are the design references. See Electrical Master, Board architecture.
+> **Architecture note (2026-11-25):** this is the DP-28 controller board, kept as the OPP reference/bench board (8 on-board drivers). For production the coil drivers are co-located with each device on per-device coil driver boards, and the controller board keeps the Blue Pill + I/O + Neopixel + per-channel gate outputs. The OPP reference board and the Cobrapin board are the design references. See Electrical Master, Board architecture.
 
 ## 1. Requirements
 
