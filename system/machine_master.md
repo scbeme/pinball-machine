@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261129-01 · **Date:** 2026-11-29
+**Revision:** 20261129-02 · **Date:** 2026-11-29
 
 ## System overview
 
@@ -37,7 +37,7 @@
 
 | # | Item | Description |
 |---|---|---|
-| 1 | Firmware | Identical OPP firmware flashed to all controller boards (same STM32F103 processor as standard OPP), distinguished by board address; MPF config (not firmware) defines game scenario behavior |
+| 1 | Firmware | Same OPP base firmware on both CobraPin processor boards (same STM32F103 processor as standard OPP); each holds its own configuration and serial number (0, 1). Expansion board firmware not verified. MPF config (not firmware) defines game scenario behavior |
 | 2 | Game scenarios | A game scenario is defined by populating a Game Scenario Framework — requires no firmware changes |
 | 3 | Playing field devices | <b>Primitive</b> — single physical switch/coil/sensor, no sub-components, assigned unique ID.<br><b>Composite</b> — 2 or more primitives combined to perform one coordinated physical action, e.g., button + coil + EOS sensor = flipper assembly.<br><b>Ball-state Device</b> — tracks ongoing ball location/count/presence as persistent state, e.g., scoop, ball lock, or trough |
 | 4 | Game setup | Players select game preferences before starting a game. Setup parameters include standard parameters applicable to all scenarios + scenario-specific parameters |
@@ -48,11 +48,11 @@
 | Term | Definition |
 |---|---|
 | Host | DP-27 Host computer, running MPF + Godot Media Controller (GMC) |
-| Controller | DP-28A CobraPin processor board 0: the primary board (lowest chain address) |
-| Node | DP-28A CobraPin processor board 1, and the DP-28B expansion board processor: the additional smart boards |
+| Controller | DP-28A CobraPin processor board 0 (serial number 0): the primary board |
+| Node | DP-28A CobraPin processor board 1 (serial number 1), and the DP-28B expansion board processor: the additional smart boards |
 | Board | One processor board (controller or node) on a DP-28 board; rules written for a board apply to every board |
 
-Firmware is identical on all boards; controller and node are roles by chain address only. Each board has its own USB link to the host.
+Controller and node are roles only; boards are identified by serial number. Each board has its own USB link to the host.
 
 
 ## Requirements
