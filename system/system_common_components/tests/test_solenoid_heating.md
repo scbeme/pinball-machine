@@ -1,8 +1,8 @@
 # Test Card — Solenoid Fire Modes and Heating (JF-1039B Bench Rig)
 
-**Revision:** 20261130-01
+**Revision:** 20261130-02
 
-**Supersedes:** 20261122-01
+**Supersedes:** 20261130-01
 
 ## Header
 
@@ -132,7 +132,6 @@ Calculated from the source table.
 | D1 / D2 | 1N4007, through-hole | 1 A 1000 V, SOD-123 | Breadboard package |
 | F1 | 4 A slow-blow on the rig supply | CobraPin F2 bank fuse, 5×20 mm slow-blow, rating TBD (10 A maximum) | Bench protection |
 | C1 | 2200 µF; no surge limiter | 2 × 10,000 µF with TH1 NTC 1.5 Ω in series with J9 | Supply decoupling only |
-| K1 | None; supply output switch | K1 cuts the 24 V coil rail | Single bench rig |
 | Switch input | Direct to PB12 / PB13 | Resettable fuse and 3.3 V clamp per input | Short bench wiring |
 | SW2 on PB13 | Fires channel 2 (DNP) | PB13 is DP-09R Flipper button R, which fires coil 0-0-9 (DC-04C Flipper lower-R) | Second-coil test input |
 | JT1 / JT2 | Screw terminal with jumper in the coil path | None | Fluke 177 current reading |

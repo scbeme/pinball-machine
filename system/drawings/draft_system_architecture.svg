@@ -60,12 +60,12 @@
 <text x="535" y="393" font-size="11" fill="#333">Inputs J3, J4, J5</text>
 <text x="535" y="408" font-size="11" fill="#333">Coil outputs J8</text>
 <text x="535" y="423" font-size="11" fill="#333">NeoPixel output J12</text>
-<text x="535" y="438" font-size="11" fill="#333">Relay output J15 → K1 coil-rail cutoff</text>
+<text x="535" y="438" font-size="11" fill="#333">Relay output J15: not used</text>
 <text x="535" y="453" font-size="11" fill="#333">Firmware fire path only; no hardware autofire</text>
 <rect x="525" y="550" width="420" height="125" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
 <text x="535" y="568" font-size="12" fill="#111" font-weight="bold">On-board drive and protection</text>
 <text x="535" y="583" font-size="11" fill="#333">24 MOSFET coil outputs in 3 fused banks (F1–F3)</text>
-<text x="535" y="598" font-size="11" fill="#333">18 coils used; K1 uses 1 output; 3 spare; 2 pins kept free</text>
+<text x="535" y="598" font-size="11" fill="#333">18 coils used; 4 spare; 2 pins kept free</text>
 <text x="535" y="613" font-size="11" fill="#333">Gate resistor, gate pulldown, flyback diode per output</text>
 <text x="535" y="628" font-size="11" fill="#333">Switch inputs: resettable fuse, 3.3 V clamp</text>
 <rect x="510" y="705" width="450" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>

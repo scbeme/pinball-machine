@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-06 · **Date:** 2026-11-29
+**Revision:** 20261130-01 · **Date:** 2026-11-30
 
 ## Block diagram
 
@@ -19,11 +19,11 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 | Tier | Scope | Protection |
 |---|---|---|
 | Mains | Whole machine | Fused + switched AC inlet (F_AC, DP-13 Master power switch), chassis earth bond, GFCI (portable use) |
-| Tier 1 | Coil rail (all 18 coils) | F_MAIN; K1 master coil-rail cutoff ahead of the CobraPin coil power input J9, driven from CobraPin relay output J15 (output 1-0-1) — opens on firmware-watchdog timeout **or** a firmware fault command; 24 V rail-current stuck-on detect (implementation TBD); bleeder P-04 across J9 +24 V and GND (CobraPin side of K1) |
-| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch |
+| Tier 1 | Coil rail (all 18 coils) | F_MAIN ahead of the CobraPin coil power input J9; bleeder P-04 across J9 +24 V and GND |
+| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch; bank fuses also clear a stuck-on coil (rating TBD; not verified) |
 | Tier 3 | One device | Fail-safe default: each CobraPin gate pulldown holds its MOSFET OFF on loss of signal; flyback diode per coil output; switch inputs protected by a resettable fuse and a 3.3 V clamp; LEDs de-energize with 5 V loss; single star ground |
 
-**Stuck coil or shorted driver (≈4.5 A):** to be cleared by rail-current detection dropping K1, not by a fuse — a fuse rated to pass the fire pulse is not expected to open at 4.5 A. CobraPin has no rail-current detection and its implementation is TBD. **Hard shorts (tens of A):** cleared by the bank fuses; one open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
+**Stuck coil or shorted driver (≈4.5 A):** cleared by the CobraPin bank fuse, rated to open on one stuck-on coil and to pass normal fire pulses; rating TBD, not verified. Rail-current detection is added only if no bank fuse rating meets both conditions. **Hard shorts (tens of A):** cleared by the bank fuses. One open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
 
 **Surge limiter:** CobraPin thermistor TH1 (NTC, 1.5 Ω at 25 °C) is in series with J9 and limits switch-on current. Its resistance falls as it heats. Jumper JP9, which bypasses it, is left open. It is not a safety layer.
 
@@ -33,11 +33,11 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 
 | Item | Status |
 |---|---|
-| Firmware opens K1 on watchdog timeout | Not verified for OPP firmware |
-| 24 V rail-current stuck-on detect | Implementation TBD |
-| K1 part, rating and drive interface | TBD. J15 provides 5 V and a low-side control output intended for a relay module; the CobraPin board has no flyback diode on that output. J15 pin 1 (5 V) comes from a processor board's USB-powered 5 V pin, not from DP-30 (traced in the v2.01 design files) |
-| Stored charge | CobraPin carries 2 × 10,000 µF downstream of K1. Opening K1 does not discharge it. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND, on the CobraPin side of K1; value and discharge time TBD |
-| Re-closing K1 | Recharges the CobraPin capacitors; surge with a warm TH1 not evaluated |
+| Bank fuse: stuck-on coil opening time and coil temperature; normal fire pulse survival | Not verified |
+| Bank fuse part with a DC voltage rating | Not selected (the Littelfuse 218 series datasheet lists no DC rating) |
+| Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer TBD |
+| Stored charge | CobraPin carries 2 × 10,000 µF on the 24 V coil rail, charged after the supply is switched off. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND; value and discharge time TBD |
+| Coil output state on firmware hang or host loss | Not verified for OPP firmware |
 
 ### Circuit fuse table
 
@@ -46,7 +46,7 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 | Fuse | Tier | Circuit / feed | Coils | Rating |
 |---|---|---|---|---|
 | F_AC | Mains | AC mains input (P-01) | — | TBD |
-| F_MAIN | 1 | 24 V coil rail, ahead of K1 and CobraPin J9 | — | TBD |
+| F_MAIN | 1 | 24 V coil rail, ahead of CobraPin J9 | — | TBD |
 | CobraPin F1 | 2 | Bank A (J6): DC-04A, DC-04C, DC-01A–C, DB-01, DB-03 eject | 7 | TBD |
 | CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | TBD |
 | CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | TBD |
@@ -55,7 +55,7 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 | F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
 | F_5V_LED | 2 | 5 V lighting rail (WS2812B addressable LEDs, ~103) | — | TBD |
 
-Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F_SENS carries no coils. K1 cuts only the 24 V coil rail; the F_SENS sensor feed is separate. Fuse designators F1–F4 are those on the CobraPin board.
+Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F_SENS carries no coils; the F_SENS sensor feed is separate from the coil rail. Fuse designators F1–F4 are those on the CobraPin board.
 
 ## Grounding architecture
 
@@ -76,7 +76,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 
 | ID | Board | Content |
 |---|---|---|
-| DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15; coil power input J9 with surge limiter and capacitors |
+| DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
 | DP-28B | Expansion board | Preferred: CobraPin SweetLED board (switch inputs and one NeoPixel output). Backup, if SweetLED documentation is not received: CobraPin Satellite board. Pins TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
@@ -122,7 +122,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 
 | Pin | MPF number | STM32 | Assignment |
 |---|---|---|---|
-| 1 | 1-0-1 | A8 | Not for a coil: used by K1 on J15 |
+| 1 | 1-0-1 | A8 | spare |
 | 2 | 1-0-2 | A9 | DC-05 Drop target bank, coil 1 |
 | 3 | 1-0-3 | A10 | DC-05 Drop target bank, coil 2 |
 | 4 | HV_C | — | Coil supply, bank C |
@@ -132,14 +132,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 8 | 1-0-7 | B9 | DC-06 Drop target (single) |
 | 9 | 1-0-0 | A13 | unwired (kept free) |
 
-**J15: relay control**
-
-| Pin | MPF number | STM32 | Assignment |
-|---|---|---|---|
-| 1 | 5 V | — | Relay module supply (board 1) |
-| 2 | 1-0-1 | A8 | K1 coil-rail cutoff control (JP10 set for firmware control) |
-| 3 | 1-0-2 | A9 | not used (JP11 left open) |
-| 4 | GND | — | Relay module ground |
+**J15: relay control** — not used; JP10 and JP11 left open.
 
 ### Switch inputs
 
@@ -264,7 +257,7 @@ Input and coil are on processor board 0.
 | Board | Spare inputs | Spare coil outputs |
 |---|---|---|
 | DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
-| DP-28A board 1 | 1-0-23, 1-0-20 (2) | none |
+| DP-28A board 1 | 1-0-23, 1-0-20 (2) | 1-0-1 (1) |
 | DP-28B | TBD | — |
 
 ### Not assigned
@@ -275,7 +268,6 @@ Input and coil are on processor board 0.
 | DP-03 Spinner | Sensor undefined; expansion board input expected |
 | DP-04 Tilt sensor | Sensor undefined; no analog wing type |
 | DB-02 Ball lock | Quantity 0–1 |
-| 24 V rail-current detect | Implementation TBD |
 | DP-22 Volume control, DP-23 Monitor menu joystick | To host |
 | DP-31 to DP-41 lights | LED chain index not assigned |
 

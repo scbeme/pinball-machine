@@ -22,34 +22,22 @@
 <polyline points="20,196 1180,196" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
 <rect x="20" y="204" width="52" height="16" rx="8" fill="#b03a2e"/>
 <text x="46.0" y="216" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
-<text x="125" y="216" font-size="12" fill="#111" font-weight="bold">Source / rail cutoff: 24 V coil rail (all 18 coils)</text>
+<text x="125" y="216" font-size="12" fill="#111" font-weight="bold">Source: 24 V coil rail (all 18 coils)</text>
 <rect x="40" y="232" width="150" height="46" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
 <text x="115.0" y="250" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_MAIN</text>
 <text x="115.0" y="265" font-size="11" fill="#333" text-anchor="middle">rating TBD</text>
-<rect x="230" y="232" width="190" height="46" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="325.0" y="250" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">K1 master cutoff</text>
-<text x="325.0" y="265" font-size="11" fill="#333" text-anchor="middle">part and rating TBD</text>
 <rect x="460" y="224" width="230" height="70" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="575.0" y="242" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">J9 coil power input</text>
 <text x="575.0" y="257" font-size="11" fill="#333" text-anchor="middle">TH1 surge limiter (not a safety layer)</text>
 <text x="575.0" y="272" font-size="11" fill="#333" text-anchor="middle">2 × 10,000 µF on CobraPin</text>
 <text x="575.0" y="287" font-size="11" fill="#333" text-anchor="middle">bleeder + charge LED required</text>
-<rect x="40" y="316" width="180" height="48" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="130.0" y="334" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Rail-current detect</text>
-<text x="130.0" y="349" font-size="11" fill="#333" text-anchor="middle">stuck-on; TBD; drops K1</text>
-<rect x="235" y="316" width="200" height="46" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="335.0" y="334" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">J15 relay output (1-0-1)</text>
-<text x="335.0" y="349" font-size="11" fill="#333" text-anchor="middle">watchdog or fault command</text>
 <polyline points="115,178 115,231" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
-<polyline points="190,255 229,255" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
-<polyline points="420,255 459,255" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
-<polyline points="325,316 325,279" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
-<polyline points="130,316 130,297 260,297 260,279" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<polyline points="190,255 459,255" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
 <polyline points="20,384 1180,384" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
 <rect x="40" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
 <text x="110.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_SENS</text>
 <text x="110.0" y="457" font-size="11" fill="#333" text-anchor="middle">24 V sensors</text>
-<text x="110.0" y="472" font-size="11" fill="#333" text-anchor="middle">not cut by K1</text>
+<text x="110.0" y="472" font-size="11" fill="#333" text-anchor="middle">separate feed</text>
 <rect x="195" y="424" width="140" height="62" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
 <text x="265.0" y="442" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">CobraPin F1</text>
 <text x="265.0" y="457" font-size="11" fill="#333" text-anchor="middle">bank A, J6</text>
@@ -130,10 +118,10 @@
 <text x="106" y="790" font-size="11.5" fill="#111">Fused and switched AC inlet, chassis earth bond, GFCI. Whole machine.</text>
 <rect x="44" y="804" width="52" height="16" rx="8" fill="#b03a2e"/>
 <text x="70.0" y="816" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
-<text x="106" y="816" font-size="11.5" fill="#111">F_MAIN, K1 cutoff from J15, rail-current detect (TBD), bleeder across J9. Cuts the whole 24 V coil rail.</text>
+<text x="106" y="816" font-size="11.5" fill="#111">F_MAIN and bleeder across J9. Whole 24 V coil rail.</text>
 <rect x="44" y="830" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="70.0" y="842" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
-<text x="106" y="842" font-size="11.5" fill="#111">CobraPin bank fuses F1–F3, F_SENS, 5 V rail fuses. Clears a hard short and isolates one branch.</text>
+<text x="106" y="842" font-size="11.5" fill="#111">CobraPin bank fuses F1–F3, F_SENS, 5 V rail fuses. Clears a hard short and isolates one branch. F1–F3 also clear a stuck-on coil (not verified).</text>
 <rect x="44" y="856" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="70.0" y="868" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
 <text x="106" y="868" font-size="11.5" fill="#111">Each device defaults safe: coil gate OFF, flyback diode, protected inputs, LEDs off without 5 V, single star ground.</text>

@@ -1,10 +1,10 @@
 # DP-28 controller board
 
-**Revision:** 20261129-03 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261130-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
-| DP-28A | CobraPin Pinball Controller, with two plug-in Blue Pill (STM32F103C8T6) processor boards, board 0 and board 1 | Coil drivers, switch inputs, light groups 1 and 2, coil-rail cutoff control |
+| DP-28A | CobraPin Pinball Controller, with two plug-in Blue Pill (STM32F103C8T6) processor boards, board 0 and board 1 | Coil drivers, switch inputs, light groups 1 and 2 |
 | DP-28B | Expansion board. Preferred: CobraPin SweetLED board. Backup, if SweetLED documentation is not received: CobraPin Satellite board | Further switch inputs and light group 3; pins TBD |
 
 ## 1. Requirements
@@ -13,7 +13,7 @@
 |---|---|
 | Board content and pins | [Electrical Master](../../../system/electrical_master.md#board-architecture): Board architecture and I/O map |
 | Power | 24 V to J9 from [DP-29 24 V coil supply](../dp-29_24v_coil_supply/README.md); NeoPixel 5 V to J10 from [DP-30 5 V supply](../dp-30_5v_supply/README.md). Processor boards powered over USB from the host. Expansion board power TBD |
-| Jumpers | JP9 open (surge-limiter thermistor TH1 active). Relay output jumpers JP10 and JP11: Electrical Master I/O map |
+| Jumpers | JP9 open (surge-limiter thermistor TH1 active). JP10 and JP11 open (relay output J15 not used) |
 | Coil flyback | On-board diode per coil output; no diode at the coil. The wire to the supply (HV) pin of the same connector is mandatory: [Coil flyback](../../../system/system_common_components/README.md) |
 | Grounds | Single star ground at the CobraPin board ground: [Electrical Master](../../../system/electrical_master.md#grounding-architecture) |
 | Board identification | Each processor board is identified by its serial number (board 0 = serial 0, board 1 = serial 1), verified before coil power is connected |
