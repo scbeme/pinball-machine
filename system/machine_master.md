@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261129-02 · **Date:** 2026-11-29
+**Revision:** 20261129-03 · **Date:** 2026-11-29
 
 ## System overview
 
@@ -26,7 +26,7 @@
 
 | # | Item | Description |
 |---|---|---|
-| 1 | Time-critical devices | All solenoid firing runs through the firmware of the board that owns the coil (fire pulse, then PWM hold where used). No hardware autofire (safety): no switch-to-driver path that bypasses board firmware. Local switch-triggered firing by the board's own firmware is permitted. The switches for DC-01 Pop bumpers, DC-02 Slingshots and DC-04 Flipper Assembly are on the same processor board as their coils |
+| 1 | Time-critical devices | All solenoid firing runs through the firmware of the board that owns the coil (fire pulse, then PWM hold where used). No hardware autofire (safety): no switch-to-driver path that bypasses board firmware. Local switch-triggered firing by the board's own firmware is permitted. The switches for DC-01 Pop bumpers, DC-02 Slingshots, DC-03 Outlane save gate/deflector (DP-18D, DP-18G) and DC-04 Flipper Assembly are on the same processor board as their coils |
 | 2 | Non-time-critical devices | Digital switches connected via controller board's onboard direct/matrix switch inputs |
 | 3 | Rules engine & asset management | Computer supporting MPF + Godot Media Controller (GMC) running Mission Pinball Framework (MPF) — game logic, scoring, game scenarios; GMC for audio/video/monitor display |
 | 4 | Comm bus | USB serial between host and controller board(s) |

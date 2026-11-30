@@ -112,7 +112,7 @@
 <text x="710" y="523" font-size="12" fill="#111" font-weight="bold">24 V inductive sensors x10</text>
 <text x="710" y="537.5" font-size="10.5" fill="#333">DP-18 Rollover sensor x7, DB-01 Scoop/hole,</text>
 <text x="710" y="552.0" font-size="10.5" fill="#333">DB-03 Ball trough, DB-04 Shooter lane ball-present</text>
-<text x="710" y="566.5" font-size="10.5" fill="#333">outputs → J4, J5; 0 V → input pin 5; supply return → GND★</text>
+<text x="710" y="566.5" font-size="10.5" fill="#333">outputs → J1, J2, J4, J5; 0 V → pin 5; return → GND★</text>
 <rect x="975" y="598" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="1001.0" y="610" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
 <polyline points="865,593 865,612" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -286,11 +286,12 @@
 <text x="1200" y="1101.5" font-size="10.5" fill="#333">DC-02A, B Slingshot switches (each pair in parallel)</text>
 <text x="1200" y="1116.0" font-size="10.5" fill="#333">DP-24A, B Rebound switches; DP-12 Start button</text>
 <text x="1200" y="1130.5" font-size="10.5" fill="#333">DP-20L, R Programmable buttons</text>
+<text x="1200" y="1145.0" font-size="10.5" fill="#333">DP-18D, DP-18G outlane Rollover sensors</text>
 <rect x="1190" y="1180" width="470" height="112" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="1200" y="1198" font-size="12" fill="#111" font-weight="bold">J3, J4, J5 — inputs, board 1 (pin 5 ground)</text>
 <text x="1200" y="1212.5" font-size="10.5" fill="#333">J3: DC-05A–G Hall</text>
 <text x="1200" y="1227.0" font-size="10.5" fill="#333">J4: DC-07A–D Hall, DC-06 Hall, DP-18A–C</text>
-<text x="1200" y="1241.5" font-size="10.5" fill="#333">J5: DP-18D–G, DB-01, DB-03, DB-04 sensors</text>
+<text x="1200" y="1241.5" font-size="10.5" fill="#333">J5: DP-18E, F, DB-01, DB-03, DB-04 sensors</text>
 <text x="1190" y="1315" font-size="11" fill="#111" font-weight="bold">Inputs: resettable fuse + 3.3 V clamp per pin</text>
 <rect x="1480" y="1303" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="1506.0" y="1315" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>

@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-05 · **Date:** 2026-11-29
+**Revision:** 20261129-06 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -155,7 +155,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 6 | 0-0-8 | A15 | DC-01B Pop bumper switch |
 | 7 | 0-0-9 | B3 | DC-01C Pop bumper switch |
 | 8 | 0-0-10 | B4 | DC-02A-sw1, -sw2 Slingshot L switches (parallel) |
-| 9 | 0-0-11 | B5 | spare |
+| 9 | 0-0-11 | B5 | DP-18D Rollover, L outlane |
 
 **J2: board 0**
 
@@ -163,7 +163,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 |---|---|---|---|
 | 1 | 0-0-27 | A7 | DP-24B Rebound switch |
 | 2 | 0-0-26 | A6 | DP-24A Rebound switch |
-| 3 | 0-0-25 | A5 | spare |
+| 3 | 0-0-25 | A5 | DP-18G Rollover, R outlane |
 | 4 | 0-0-24 | A4 | DC-02B-sw1, -sw2 Slingshot R switches (parallel) |
 | 5 | GND | — | ground |
 | 6 | 0-0-19 | C15 | DP-20R Programmable button R |
@@ -203,10 +203,10 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 
 | Pin | MPF number | STM32 | Assignment |
 |---|---|---|---|
-| 1 | 1-0-23 | A3 | DP-18D Rollover, L outlane |
+| 1 | 1-0-23 | A3 | spare |
 | 2 | 1-0-22 | A2 | DP-18E Rollover, L inlane |
 | 3 | 1-0-21 | A1 | DP-18F Rollover, R inlane |
-| 4 | 1-0-20 | A0 | DP-18G Rollover, R outlane |
+| 4 | 1-0-20 | A0 | spare |
 | 5 | GND | — | ground |
 | 6 | 1-0-19 | C15 | DB-01 Scoop sensor |
 | 7 | 1-0-18 | C14 | DB-03 Ball trough sensor |
@@ -256,13 +256,15 @@ Input and coil are on processor board 0.
 | DC-02A-sw1, -sw2 in parallel (switch 0-0-10) | DC-02A Slingshot L (coil 0-0-2) |
 | DC-02B-sw1, -sw2 in parallel (switch 0-0-24) | DC-02B Slingshot R (coil 0-0-3) |
 | DC-01A, B, C switches (switches 0-0-3, 0-0-8, 0-0-9) | DC-01A, B, C Pop bumper (coils 0-0-10, 0-0-11, 0-0-12) |
+| DP-18D Rollover, L outlane (switch 0-0-11) | DC-03A Outlane save L (coil 0-0-4) |
+| DP-18G Rollover, R outlane (switch 0-0-25) | DC-03B Outlane save R (coil 0-0-5) |
 
 ### Spare pins
 
 | Board | Spare inputs | Spare coil outputs |
 |---|---|---|
-| DP-28A board 0 | 0-0-11, 0-0-25 (2) | 0-0-6, 0-0-7, 0-0-15 (3) |
-| DP-28A board 1 | none | none |
+| DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
+| DP-28A board 1 | 1-0-23, 1-0-20 (2) | none |
 | DP-28B | TBD | — |
 
 ### Not assigned
