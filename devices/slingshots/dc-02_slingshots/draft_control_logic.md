@@ -1,6 +1,6 @@
 # DC-02 Slingshots — Control logic
 
-**Revision:** 20261129-01
+**Revision:** 20261130-01
 
 | Item | Definition |
 |---|---|
@@ -9,4 +9,4 @@
 | Fire pulse width and maximum rate | TBD |
 | IWDG | Independent watchdog: a firmware hang must end drive. OPP watchdog behaviour not verified |
 | Gate pulldown | CobraPin 10 kΩ gate pulldown holds the MOSFET off when the processor output floats |
-| Shorted driver | Not covered by firmware; the bank fuse is not expected to open at about 4.5 A. Covered by the 24 V coil-rail current detect (implementation TBD; see [Electrical Master](../../../system/electrical_master.md)) opening K1 |
+| Shorted driver | Not covered by firmware. Covered by the CobraPin bank fuse (rating TBD, not verified; see [Electrical Master](../../../system/electrical_master.md#safety-architecture)) |

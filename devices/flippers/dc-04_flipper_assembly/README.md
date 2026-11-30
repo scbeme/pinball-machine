@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly (L/R/Upper-L)
 
-**Revision:** 20261129-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
+**Revision:** 20261130-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
 
 ## 1. Requirements
 
@@ -39,6 +39,6 @@ See [draft_control_logic.md](draft_control_logic.md).
 | Coil resistance | 5.2–5.4 Ω |
 | Driver | VDS ≥ 55 V; ≥ 10 A; RDS(on) specified at VGS ≤ 4.5 V (not verified for LSGG10R085W3) |
 | Fire pulse width | TBD |
-| Hold PWM period | 16 ms (62.5 Hz), fixed by OPP; flipper hold not bench tested |
+| Hold PWM pattern | 16 ms pattern: 32 × 0.5 ms spread on-off slots, duty = step/16 (step 1–15), fixed by OPP; flipper hold not bench tested |
 | Hold duty, hold voltage | TBD |
 | Bank fuse rating (CobraPin F1, F2) | TBD |
