@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261129-02 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261129-03 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -33,7 +33,7 @@ Board circuit: [CobraPin design files](https://github.com/cobra18t/cobrapin/tree
 
 Source: Amazon vendor listing (ASIN B0G1S5M8YB), read 2026-11-19. The listing is the only documentation: no board schematic or datasheet exists, and the seller is a reseller, not the manufacturer. The chip is documented by ST (DS5319); the board is not. The seller may change or stop selling this board; the ASIN is not a controlled part source.
 
-Photo of the board as used: [bluepill_actual.png](bluepill_actual.png)
+Photo of the board as used: [interim_bluepill_actual.png](interim_bluepill_actual.png)
 
 | Item | Listing value |
 |---|---|
