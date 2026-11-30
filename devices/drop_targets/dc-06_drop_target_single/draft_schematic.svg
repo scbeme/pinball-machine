@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1180" width="1500" height="1180" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="1500" height="1180" fill="#fff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7a2e"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker></defs>
+<text x="20" y="28" font-size="17" fill="#111" font-weight="bold">DC-06 Drop target (single) - electrical schematic (DRAFT, not bench tested)</text>
+<text x="20" y="50" font-size="12" fill="#555">1 blade, 1 Hall sensor, 1 solenoid. Controller: DP-28A CobraPin Pinball Controller. Pin assignments: Electrical Master I/O map. Thick = coil wiring.</text>
+<rect x="40" y="90" width="420" height="700" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="2.5"/>
+<text x="250" y="116" font-size="15" fill="#111" font-weight="bold" text-anchor="middle">DP-28A CobraPin Pinball Controller</text>
+<text x="250" y="134" font-size="10.5" fill="#333" text-anchor="middle">processor board 1; parts on this side of the connectors are on the board</text>
+<text x="70" y="162" font-size="11" fill="#c0392b" font-weight="bold">24 V coil rail (from J9)</text>
+<polyline points="70,200 110,200" fill="none" stroke="#c0392b" stroke-width="3"/>
+<rect x="110" y="193" width="46" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
+<text x="133" y="185" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F3</text>
+<text x="133" y="224" font-size="10" fill="#555" text-anchor="middle">bank C</text>
+<polyline points="156,200 460,200" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="300" cy="200" r="3.2" fill="#c0392b"/>
+<polyline points="300,200 300,250" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<path d="M290 270L300 250L310 270z" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>
+<polyline points="289,250 311,250" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+<polyline points="300,270 300,340" fill="none" stroke="#1f4e9a" stroke-width="1.6"/>
+<text x="284" y="265" font-size="10.5" fill="#111" text-anchor="end">flyback diode</text>
+<polyline points="300,340 460,340" fill="none" stroke="#1f4e9a" stroke-width="3"/>
+<circle cx="300" cy="340" r="3.2" fill="#1f4e9a"/>
+<polyline points="300,340 300,390" fill="none" stroke="#1f4e9a" stroke-width="3"/>
+<rect x="250" y="390" width="100" height="66" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="300.0" y="408" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">MOSFET</text>
+<text x="300.0" y="422" font-size="10" fill="#333" text-anchor="middle">D top</text>
+<text x="300.0" y="436" font-size="10" fill="#333" text-anchor="middle">S bottom</text>
+<polyline points="300,456 300,500" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+<polyline points="280,500 320,500" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="287,506 313,506" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="294,512 306,512" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="326" y="509" font-size="10.5" fill="#111" font-weight="bold">board ground (star)</text>
+<rect x="70" y="390" width="130" height="82" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="80" y="408" font-size="12" fill="#111" font-weight="bold">Gate drive</text>
+<text x="80" y="422" font-size="10" fill="#333">STM32 B9</text>
+<text x="80" y="436" font-size="10" fill="#333">gate resistor,</text>
+<text x="80" y="450" font-size="10" fill="#333">pulldown, LED</text>
+<polyline points="200,423 249,423" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<circle cx="460" cy="200" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="449" y="190" font-size="11" fill="#111" font-weight="bold" text-anchor="end">J8-4  HV_C</text>
+<circle cx="460" cy="340" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="449" y="330" font-size="11" fill="#111" font-weight="bold" text-anchor="end">J8-8  output 1-0-7</text>
+<rect x="70" y="610" width="200" height="96" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="80" y="628" font-size="12" fill="#111" font-weight="bold">Switch input 1-0-27</text>
+<text x="80" y="642.5" font-size="10.5" fill="#333">STM32 A7</text>
+<text x="80" y="657.0" font-size="10.5" fill="#333">resettable fuse + 3.3 V clamp</text>
+<text x="80" y="671.5" font-size="10.5" fill="#333">internal pull-up</text>
+<text x="80" y="686.0" font-size="10.5" fill="#333">(setting not verified)</text>
+<circle cx="460" cy="640" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="449" y="630" font-size="11" fill="#111" font-weight="bold" text-anchor="end">J4-6</text>
+<circle cx="460" cy="740" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="449" y="730" font-size="11" fill="#111" font-weight="bold" text-anchor="end">J4-5  GND</text>
+<polyline points="270,640 453,640" fill="none" stroke="#7a3fb0" stroke-width="1.6"/>
+<polyline points="467,740 453,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="453,740 370,740 370,752" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="352,752 388,752" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="359,758 381,758" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="365,764 375,764" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="720" y="112" width="260" height="278" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="850" y="134" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">Coil terminal connector (type TBD)</text>
+<text x="850" y="150" font-size="10.5" fill="#111" text-anchor="middle">at the solenoid end; no diode</text>
+<polyline points="467,200 753,200" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<polyline points="467,340 753,340" fill="none" stroke="#1f4e9a" stroke-width="3.5"/>
+<circle cx="760" cy="200" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="771" y="190" font-size="11" fill="#111" font-weight="bold">TERM 1 (HV)</text>
+<circle cx="760" cy="340" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="771" y="330" font-size="11" fill="#111" font-weight="bold">TERM 2</text>
+<text x="590" y="192" font-size="10.5" fill="#c0392b" font-weight="bold" text-anchor="middle">18 AWG</text>
+<text x="590" y="332" font-size="10.5" fill="#1f4e9a" font-weight="bold" text-anchor="middle">18 AWG</text>
+<text x="480" y="222" font-size="10.5" fill="#c0392b">HV wire mandatory: flyback return</text>
+<polyline points="767,200 1090,200 1090,235" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<polyline points="767,340 1090,340 1090,305" fill="none" stroke="#1f4e9a" stroke-width="3.5"/>
+<rect x="1030" y="235" width="120" height="70" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1090.0" y="253" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">L1</text>
+<text x="1090.0" y="267.5" font-size="10.5" fill="#333" text-anchor="middle">JF-1039B</text>
+<text x="1090.0" y="282.0" font-size="10.5" fill="#333" text-anchor="middle">5.2-5.4 ohm</text>
+<text x="1170" y="262" font-size="10.5" fill="#555">spring and C-clip removed</text>
+<text x="480" y="420" font-size="11" fill="#555">J8-4 is shared with DC-05 and DC-07; distribution wiring TBD.</text>
+<rect x="640" y="480" width="820" height="330" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1445" y="502" font-size="13" fill="#1a7a2e" font-weight="bold" text-anchor="end">Hall board (1 channel)</text>
+<circle cx="680" cy="560" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="691" y="550" font-size="11" fill="#111" font-weight="bold">J1-1 +5V</text>
+<circle cx="680" cy="640" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="691" y="630" font-size="11" fill="#111" font-weight="bold">J1-3 OUT1</text>
+<circle cx="680" cy="740" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="691" y="730" font-size="11" fill="#111" font-weight="bold">J1-2 GND</text>
+<polyline points="687,560 760,560" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<path d="M760 550L780 560L760 570z" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>
+<polyline points="780,549 780,571" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+<text x="770" y="535" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">D1 1N4007</text>
+<polyline points="780,560 1330,560" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1340" y="564" font-size="11" fill="#c0392b" font-weight="bold">VDD ≈ 4.3 V</text>
+<polyline points="687,740 1330,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1340" y="744" font-size="11" fill="#111" font-weight="bold">GND</text>
+<circle cx="850" cy="560" r="3.2" fill="#c0392b"/>
+<polyline points="850,560 850,575" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<rect x="839" y="575" width="22" height="46" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="870" y="594" font-size="11" fill="#111" font-weight="bold">R1</text>
+<text x="870" y="609" font-size="11" fill="#111">330 Ω</text>
+<polyline points="850,621 850,668" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M838 668L862 668L850 690z" fill="#d4efd6" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="838,691 862,691" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="850,691 850,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="850" cy="740" r="3.2" fill="#1a1a1a"/>
+<text x="870" y="684" font-size="11" fill="#111">LED1 green</text>
+<circle cx="990" cy="560" r="3.2" fill="#c0392b"/>
+<polyline points="990,560 990,642" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<polyline points="970,642 1010,642" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+<polyline points="970,654 1010,654" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+<polyline points="990,654 990,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="990" cy="740" r="3.2" fill="#1a1a1a"/>
+<text x="1018" y="646" font-size="11" fill="#111" font-weight="bold">C1</text>
+<text x="1018" y="661" font-size="11" fill="#111">100 nF</text>
+<rect x="1150" y="595" width="140" height="110" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="1220.0" y="613" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">U1 US5781</text>
+<text x="1220.0" y="627.5" font-size="10.5" fill="#333" text-anchor="middle">pin 1 VDD (top)</text>
+<text x="1220.0" y="642.0" font-size="10.5" fill="#333" text-anchor="middle">pin 2 GND (bottom)</text>
+<text x="1220.0" y="656.5" font-size="10.5" fill="#333" text-anchor="middle">pin 3 OUT (left)</text>
+<polyline points="1220,560 1220,595" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<circle cx="1220" cy="560" r="3.2" fill="#c0392b"/>
+<polyline points="1220,705 1220,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="1220" cy="740" r="3.2" fill="#1a1a1a"/>
+<polyline points="1150,690 1110,690 1110,722 730,722 730,640 687,640" fill="none" stroke="#7a3fb0" stroke-width="1.6"/>
+<text x="1300" y="635" font-size="10.5" fill="#555">pins viewed from</text>
+<text x="1300" y="649" font-size="10.5" fill="#555">the branded face</text>
+<text x="1300" y="675" font-size="10.5" fill="#555">6×2 mm magnet in</text>
+<text x="1300" y="689" font-size="10.5" fill="#555">blade tab, S toward</text>
+<text x="1300" y="703" font-size="10.5" fill="#555">sensor, ~2 mm gap</text>
+<polyline points="467,640 673,640" fill="none" stroke="#7a3fb0" stroke-width="1.6"/>
+<polyline points="467,740 673,740" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="580" cy="740" r="3.2" fill="#1a1a1a"/>
+<polyline points="580,740 580,860" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="590" y="855" font-size="10.5" fill="#555">5 V supply return: connection point TBD</text>
+<rect x="480" y="460" width="130" height="50" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="545.0" y="478" font-size="12" fill="#111" font-weight="bold" text-anchor="middle">F_5V_LOGIC</text>
+<text x="545.0" y="492.5" font-size="10.5" fill="#333" text-anchor="middle">from DP-30</text>
+<polyline points="610,485 625,485 625,560 673,560" fill="none" stroke="#1a7a2e" stroke-width="1.6"/>
+<text x="660" y="835" font-size="11.5" fill="#111">A3144 alternate Hall design: U1 = A3144, D1 = 1N5817; needs ≥ 4.82 V at J1-1.</text>
+<text x="20" y="902" font-size="13" fill="#111" font-weight="bold">Net table</text>
+<rect x="20" y="910" width="600" height="19" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="923.5" font-size="10.5" fill="#111" font-weight="bold">Net</text>
+<text x="176" y="923.5" font-size="10.5" fill="#111" font-weight="bold">Connects</text>
+<rect x="20" y="929" width="600" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="942.5" font-size="10.5" fill="#111">+24V bank C</text>
+<text x="176" y="942.5" font-size="10.5" fill="#111">F3 → J8-4 → TERM 1 → L1; flyback diode cathode</text>
+<rect x="20" y="948" width="600" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="961.5" font-size="10.5" fill="#111">Coil output 1-0-7</text>
+<text x="176" y="961.5" font-size="10.5" fill="#111">L1 → TERM 2 → J8-8 → MOSFET drain, flyback diode anode</text>
+<rect x="20" y="967" width="600" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="980.5" font-size="10.5" fill="#111">+5V</text>
+<text x="176" y="980.5" font-size="10.5" fill="#111">F_5V_LOGIC → J1-1 → D1 anode</text>
+<rect x="20" y="986" width="600" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="999.5" font-size="10.5" fill="#111">VDD</text>
+<text x="176" y="999.5" font-size="10.5" fill="#111">D1 cathode, R1, C1, U1 pin 1</text>
+<rect x="20" y="1005" width="600" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1018.5" font-size="10.5" fill="#111">LED</text>
+<text x="176" y="1018.5" font-size="10.5" fill="#111">R1, LED1 anode</text>
+<rect x="20" y="1024" width="600" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1037.5" font-size="10.5" fill="#111">OUT1 (1-0-27)</text>
+<text x="176" y="1037.5" font-size="10.5" fill="#111">U1 pin 3 → J1-3 → J4-6</text>
+<rect x="20" y="1043" width="600" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1056.5" font-size="10.5" fill="#111">GND</text>
+<text x="176" y="1056.5" font-size="10.5" fill="#111">LED1 cathode, C1, U1 pin 2, J1-2 → J4-5</text>
+<text x="700" y="902" font-size="13" fill="#111" font-weight="bold">Parts table</text>
+<rect x="700" y="910" width="720" height="19" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="923.5" font-size="10.5" fill="#111" font-weight="bold">Ref</text>
+<text x="836" y="923.5" font-size="10.5" fill="#111" font-weight="bold">Part / value</text>
+<text x="1236" y="923.5" font-size="10.5" fill="#111" font-weight="bold">Location</text>
+<rect x="700" y="929" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="942.5" font-size="10.5" fill="#111">U1</text>
+<text x="836" y="942.5" font-size="10.5" fill="#111">Melexis US5781LUA-AAA-000-BU</text>
+<text x="1236" y="942.5" font-size="10.5" fill="#111">Hall board</text>
+<rect x="700" y="948" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="961.5" font-size="10.5" fill="#111">D1</text>
+<text x="836" y="961.5" font-size="10.5" fill="#111">1N4007 (1N4001 acceptable)</text>
+<text x="1236" y="961.5" font-size="10.5" fill="#111">Hall board</text>
+<rect x="700" y="967" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="980.5" font-size="10.5" fill="#111">C1 / R1 / LED1</text>
+<text x="836" y="980.5" font-size="10.5" fill="#111">100 nF / 330 Ω ¼ W / green LED</text>
+<text x="1236" y="980.5" font-size="10.5" fill="#111">Hall board</text>
+<rect x="700" y="986" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="999.5" font-size="10.5" fill="#111">J1</text>
+<text x="836" y="999.5" font-size="10.5" fill="#111">3-position screw terminal, 5.08 mm</text>
+<text x="1236" y="999.5" font-size="10.5" fill="#111">Hall board</text>
+<rect x="700" y="1005" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="1018.5" font-size="10.5" fill="#111">TERM 1, 2</text>
+<text x="836" y="1018.5" font-size="10.5" fill="#111">Terminal connector, type TBD</text>
+<text x="1236" y="1018.5" font-size="10.5" fill="#111">Bracket, solenoid end</text>
+<rect x="700" y="1024" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="1037.5" font-size="10.5" fill="#111">L1</text>
+<text x="836" y="1037.5" font-size="10.5" fill="#111">JF-1039B</text>
+<text x="1236" y="1037.5" font-size="10.5" fill="#111">Bracket</text>
+<rect x="700" y="1043" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="706" y="1056.5" font-size="10.5" fill="#111">J4, J8, F3</text>
+<text x="836" y="1056.5" font-size="10.5" fill="#111">CobraPin connectors and bank fuse (F3 rating TBD)</text>
+<text x="1236" y="1056.5" font-size="10.5" fill="#111">DP-28A</text>
+</svg>

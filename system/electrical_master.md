@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261126-01 · **Date:** 2026-11-26
+**Revision:** 20261129-06 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -10,7 +10,7 @@
 
 ![System electrical schematic](drawings/draft_system_electrical_schematic.svg)
 
-First draft. Supplies, bus bar, fused feeds F1 to F8, GND bar, controller boards and device blocks. Pin assignments are not drawn; see [I/O map](#io-map). The controller board circuit is the DP-28 device schematic: [draft_schematic.svg](../devices/controllers_power/dp-28_controller_board/draft_schematic.svg).
+First draft. Supplies, coil-rail protection, controller boards, grounds and device blocks. Safety layers (Mains, Tier 1 to Tier 3) are marked on the drawing. Coil and input pin numbers are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
 
 ## Safety architecture
 
@@ -19,156 +19,273 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 | Tier | Scope | Protection |
 |---|---|---|
 | Mains | Whole machine | Fused + switched AC inlet (F_AC, DP-13 Master power switch), chassis earth bond, GFCI (portable use) |
-| Tier 1 | Coil rail (all 18 coils) | F_MAIN; K1 master coil-rail cutoff — opens on firmware-watchdog timeout **or** a firmware fault command; 24 V rail-current stuck-on detect; bulk capacitor + bleeder (P-03/P-04) |
-| Tier 2 | One circuit / feed | Circuit fuses F1–F8 and the 5 V rail fuses — clear a hard short and isolate one branch |
-| Tier 3 | One device | Fail-safe default: each coil driver's gate pulldown holds the MOSFET OFF on loss of signal or power; flyback diode per coil; 24 V sensor inputs clamped to 3.3 V; LEDs de-energize with 5 V loss; GND/GNDREF single star tie |
+| Tier 1 | Coil rail (all 18 coils) | F_MAIN; K1 master coil-rail cutoff ahead of the CobraPin coil power input J9, driven from CobraPin relay output J15 (output 1-0-1) — opens on firmware-watchdog timeout **or** a firmware fault command; 24 V rail-current stuck-on detect (implementation TBD); bleeder P-04 across J9 +24 V and GND (CobraPin side of K1) |
+| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch |
+| Tier 3 | One device | Fail-safe default: each CobraPin gate pulldown holds its MOSFET OFF on loss of signal; flyback diode per coil output; switch inputs protected by a resettable fuse and a 3.3 V clamp; LEDs de-energize with 5 V loss; single star ground |
 
-**Stuck coil or shorted driver (≈4.5 A):** cleared by the firmware rail-current detection dropping K1, not by a fuse — a fuse rated to pass the fire pulse will not open at 4.5 A. **Hard shorts (tens of A):** cleared by the circuit fuses. No per-coil fuses are used; the circuit fuses plus K1 and rail-current detection cover the coil hazards. This is consistent with the no-hardware-autofire rule (Machine Master, Electrical): all firing runs through board firmware.
+**Stuck coil or shorted driver (≈4.5 A):** to be cleared by rail-current detection dropping K1, not by a fuse — a fuse rated to pass the fire pulse is not expected to open at 4.5 A. CobraPin has no rail-current detection and its implementation is TBD. **Hard shorts (tens of A):** cleared by the bank fuses; one open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
+
+**Surge limiter:** CobraPin thermistor TH1 (NTC, 1.5 Ω at 25 °C) is in series with J9 and limits switch-on current. Its resistance falls as it heats. Jumper JP9, which bypasses it, is left open. It is not a safety layer.
+
+**Bulk filter:** the CobraPin 2 × 10,000 µF capacitors are the 24 V bulk filter; there is no external capacitor bank.
+
+**Open safety items**
+
+| Item | Status |
+|---|---|
+| Firmware opens K1 on watchdog timeout | Not verified for OPP firmware |
+| 24 V rail-current stuck-on detect | Implementation TBD |
+| K1 part, rating and drive interface | TBD. J15 provides 5 V and a low-side control output intended for a relay module; the CobraPin board has no flyback diode on that output. J15 pin 1 (5 V) comes from a processor board's USB-powered 5 V pin, not from DP-30 (traced in the v2.01 design files) |
+| Stored charge | CobraPin carries 2 × 10,000 µF downstream of K1. Opening K1 does not discharge it. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND, on the CobraPin side of K1; value and discharge time TBD |
+| Re-closing K1 | Recharges the CobraPin capacitors; surge with a warm TH1 not evaluated |
 
 ### Circuit fuse table
 
-One fused feed per circuit. All ratings are set during the power-supply and coil-coordination design tasks (bench thermal-withstand, test DC-06) and are left blank until defined.
+One fused feed per circuit. Ratings are set during the power-supply and coil-coordination design tasks (bench thermal-withstand, test DC-06) and are left blank until defined. CobraPin bank fuses are 5 × 20 mm slow-blow, 10 A maximum (CobraPin documentation).
 
 | Fuse | Tier | Circuit / feed | Coils | Rating |
 |---|---|---|---|---|
 | F_AC | Mains | AC mains input (P-01) | — | TBD |
-| F_MAIN | 1 | 24 V coil rail, ahead of K1 and the fuse block | — | TBD |
-| F1 | 2 | DC-05 Drop target bank (side-by-side) | 3 | TBD |
-| F2 | 2 | DC-07 Drop target 4-blade (inline) | 2 | TBD |
-| F3 | 2 | DC-06 Drop target (single) | 1 | TBD |
-| F4 | 2 | DC-04 Flipper assembly | 3 | TBD |
-| F5 | 2 | DC-02 Slingshots | 2 | TBD |
-| F6 | 2 | DC-01 Pop bumpers | 3 | TBD |
-| F7 | 2 | DC-03 Outlane save gate/deflector + DB-01 Scoop/hole, DB-03 Ball Trough ejects | 4 | TBD |
-| F8 | 2 | 24 V inductive sensors x10 (DP-18 x7, DB-01, DB-03, DB-04) | — | TBD |
-| F_5V_LOGIC | 2 | 5 V logic rail (DP-28 controller boards, Hall boards, switch inputs) | — | TBD |
+| F_MAIN | 1 | 24 V coil rail, ahead of K1 and CobraPin J9 | — | TBD |
+| CobraPin F1 | 2 | Bank A (J6): DC-04A, DC-04C, DC-01A–C, DB-01, DB-03 eject | 7 | TBD |
+| CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | TBD |
+| CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | TBD |
+| CobraPin F4 | 2 | CobraPin NeoPixel 5 V input J10 to J11, J12, J14 | — | TBD |
+| F_SENS | 2 | 24 V inductive sensors x10 (DP-18 x7, DB-01, DB-03, DB-04) | — | TBD |
+| F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
 | F_5V_LED | 2 | 5 V lighting rail (WS2812B addressable LEDs, ~103) | — | TBD |
 
-Coils on F1–F7 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F8 carries no coils. K1 cuts only the 24 V coil rail; the F8 sensor feed is separate.
+Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F_SENS carries no coils. K1 cuts only the 24 V coil rail; the F_SENS sensor feed is separate. Fuse designators F1–F4 are those on the CobraPin board.
 
 ## Grounding architecture
 
 ![System grounding architecture](drawings/draft_grounding_architecture.svg)
 
-Single-point **star ground** at the GND bar (P-08). Return classes are kept separate until they meet at the star, and the system bonds to earth at one point.
+Single-point **star ground** at the CobraPin board ground, which is common to its power inputs and connector ground pins. The system bonds to earth at one point.
 
-- **Return classes to the star:** 24 V coil returns (heavy, 18 AWG per coil), LED 5 V return (heavy, ~6 A), logic GNDREF (clean, carries the per-device gate returns), and the 24 V sensor returns. 24 V GND, GNDREF and LED GND meet only at GND★.
-- **Single earth bond:** GND★ bonds to chassis / mains protective earth (PE) at one point; GFCI protection depends on this bond.
-- **Per-device gate return:** each co-located driver's gate reference (GNDREF) pairs with its gate wire back to the controller board and joins the controller's logic GNDREF; the controller makes the single GNDREF tie to the star (conventional remote gate drive). The gate return is kept a separate conductor from the 4.5 A coil return — joined only through that controller tie — so the coil-return drop cannot shift the MOSFET gate reference. (Refines the 2026-11-25 D17 decision, which had GNDREF as a per-device dedicated wire to the star; applies to all co-located drivers.)
-- **Host ground:** the host PC is mains-earthed and powers the Blue Pills over USB (P-07), so its USB ground ties logic GNDREF to the same earth reference. If a ground loop appears, add a USB isolator.
+- **Coil current:** returns through the CobraPin coil outputs to board ground and through J9 to the 24 V supply. No separate coil-return or gate-return wires.
+- **24 V coil wiring:** 18 AWG for drop-target pulse-fire coils (CobraPin coil connectors accept AWG 22–16). Not established for continuous-hold coils.
+- **Switch and sensor returns:** to the ground pin (pin 5) of input connectors J1–J5, and the 24 V sensor supply return to the star.
+- **LED 5 V return:** heavy (~6 A); routing to the star TBD.
+- **Single earth bond:** CobraPin board ground bonds to chassis / mains protective earth (PE) at one point; GFCI protection depends on this bond.
+- **Host ground:** the host PC is mains-earthed and connects to the processor boards over USB (P-07), so its USB ground ties board ground to the same earth reference. If a ground loop appears, add a USB isolator.
 
 ## Board architecture
 
-Coil drivers are **co-located with their device**, not on a shared controller board. The DP-28 controller board (one Blue Pill + 8 on-board drivers + I/O + Neopixel) is superseded for production by two board types:
+All coil drivers are on the controller board. There are no per-device driver boards.
 
-- **Controller board** — Blue Pill (STM32F103, OPP firmware), switch/matrix inputs, Neopixel output + level shifter, 5 V distribution, GNDREF star tie, and one gate-drive output per coil channel.
-- **Per-device coil-driver board** — co-located at each coil: MOSFET (IRLZ44N), gate network (100 Ω series + 10 kΩ pulldown-to-GNDREF + 100 kΩ pulldown-to-source backup), flyback diode, screw terminals ([coil_driver_board.md](system_common_components/coil_driver_board.md)). The gate signal runs from the controller board; the coil-return runs its own wire to the GND★ star, while the gate-return (GNDREF) pairs with the gate wire back to the controller board (conventional remote gate drive) and joins the star only through the controller's single logic-GNDREF tie.
+| ID | Board | Content |
+|---|---|---|
+| DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15; coil power input J9 with surge limiter and capacitors |
+| DP-28B | Expansion board | Preferred: CobraPin SweetLED board (switch inputs and one NeoPixel output). Backup, if SweetLED documentation is not received: CobraPin Satellite board. Pins TBD |
 
-Firing still runs through controller-board firmware (the gate is firmware-driven), so the no-hardware-autofire rule (Machine Master, Electrical) is preserved. The DP-28 OPP reference board and the Cobrapin board are the design references for the custom PCBs; both board types are to be designed, and **DC-06 Drop target (single) is the first prototype**.
+- **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
+- **Firing rule:** a firing input and its coil are on the same processor board.
+- **Coil wiring:** each coil connects between its output pin and the supply (HV) pin of the **same** connector, so the flyback diode returns to that bank.
+- **Source:** CobraPin design files v2.01. The seller supplies v2.02; its changes are not reviewed.
 
 ## I/O map
 
-Controller boards DP-28A, DP-28B, DP-28C; OPP firmware; Blue Pill pins as printed on the board silkscreen. ▶n = coil gate output, OPP solenoid number. Pin = DP-28 controller board J100 pin number.
+DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Connector pins and numbers are from the CobraPin v2.01 design files. Coil numbers and switch numbers are separate MPF number sets (coil 0-0-1 and switch 0-0-1 are different pins).
 
-| Pin | Silk | OPP bit | DP-28A Controller board (lower) | DP-28B Controller board (top) | DP-28C Controller board (right) |
-|---|---|---|---|---|---|
-| **Header 1** | | | | | |
-| 1 | B12 | 1 | DP-09L Flipper button L | DC-01A Pop bumper switch | spare (in) |
-| 2 | B13 | 2 | DP-09R Flipper button R | DC-01B Pop bumper switch | spare (in) |
-| 3 | B14 | 3 | DP-12 Start button | DC-01C Pop bumper switch | DC-06 Drop target (single) Hall |
-| 4 | B15 | 4 | LED data out | LED data out | LED data out |
-| 5 | A8 | 5 | ▶1 DC-02A Slingshot L | ▶1 DC-01A Pop bumper | ▶1 DC-06 Drop target (single) |
-| 6 | A9 | 6 | ▶2 DC-02B Slingshot R | ▶2 DC-01B Pop bumper | spare (out ▶2) |
-| 7 | A10 | 7 | ▶3 DB-03 Ball trough eject | ▶3 DC-01C Pop bumper | spare (out ▶3) |
-| 8 | A11 | none | USB | USB | USB |
-| 9 | A12 | none | USB | USB | USB |
-| 10 | A15 | 8 | DC-02A-sw1 Slingshot L switch 1 | DP-24A Rebound switch | spare (in) |
-| 11 | B3 | 9 | DC-02A-sw2 Slingshot L switch 2 | DP-24B Rebound switch | spare (in) |
-| 12 | B4 | 10 | DC-02B-sw1 Slingshot R switch 1 | DP-19 Standup target (single) | spare (in) |
-| 13 | B5 | 11 | DC-02B-sw2 Slingshot R switch 2 | spare (in) | spare (in) |
-| 14 | B6 | 12 | ▶4 DC-04A Flipper upper-L | ▶4 DC-07 Drop target inline, coil 1 | ▶4 DC-05 Drop target bank, coil 1 |
-| 15 | B7 | 13 | ▶5 DC-04B Flipper lower-L | ▶5 DC-07 Drop target inline, coil 2 | ▶5 DC-05 Drop target bank, coil 2 |
-| 16 | B8 | 14 | ▶6 DC-04C Flipper lower-R | ▶6 DB-01 Scoop eject | ▶6 DC-05 Drop target bank, coil 3 |
-| 17 | B9 | 15 | spare (out ▶7) | spare (out ▶7) | spare (out ▶7) |
-| 18 | 5V | none | power | power | power |
-| 19 | G | none | ground | ground | ground |
-| 20 | 3.3 | none | power | power | power |
-| **Header 2** | | | | | |
-| 21 | VB | none | not assigned | not assigned | not assigned |
-| 22 | C13 | 17 | DP-21 Exit button | spare (in) | spare (in) |
-| 23 | C14 | 18 | spare (in) | spare (in) | spare (in) |
-| 24 | C15 | 19 | spare (in) | spare (in) | DP-01A Standup target |
-| 25 | A0 | 20 | ▶8 DC-03A Outlane save L | spare (in) | DP-01B Standup target |
-| 26 | A1 | 21 | ▶9 DC-03B Outlane save R | spare (in) | DP-01C Standup target |
-| 27 | A2 | 22 | spare (out ▶10) | spare (in) | DP-01D Standup target |
-| 28 | A3 | 23 | spare (out ▶11) | spare (in) | DP-01E Standup target |
-| 29 | A4 | 24 | DP-18D Rollover, L outlane | DC-07A Drop target inline Hall | DP-01F Standup target |
-| 30 | A5 | 25 | DP-18E Rollover, L inlane | DC-07B Drop target inline Hall | DC-05A Drop target bank Hall |
-| 31 | A6 | 26 | DP-18F Rollover, R inlane | DC-07C Drop target inline Hall | DC-05B Drop target bank Hall |
-| 32 | A7 | 27 | DP-18G Rollover, R outlane | DC-07D Drop target inline Hall | DC-05C Drop target bank Hall |
-| 33 | B0 | 28 | DB-03 Ball trough sensor | DP-18A Rollover, top | DC-05D Drop target bank Hall |
-| 34 | B1 | 29 | DB-04 Shooter lane sensor | DP-18B Rollover, top | DC-05E Drop target bank Hall |
-| 35 | B10 | 30 | DP-20L Programmable button L | DP-18C Rollover, top | DC-05F Drop target bank Hall |
-| 36 | B11 | 31 | DP-20R Programmable button R | DB-01 Scoop sensor | DC-05G Drop target bank Hall |
-| 37 | R | none | reset | reset | reset |
-| 38 | 3.3 | none | power | power | power |
-| 39 | G | none | ground | ground | ground |
-| 40 | G | none | ground | ground | ground |
-| **4-pin end header** | | | | | |
-| 41 | GND | none | ST-Link | ST-Link | ST-Link |
-| 42 | SWCLK | 16 | ST-Link | ST-Link | ST-Link |
-| 43 | SWIO | 0 (▶0) | ST-Link | ST-Link | ST-Link |
-| 44 | 3V3 | none | ST-Link | ST-Link | ST-Link |
+### Coil outputs
+
+**J6: bank A, CobraPin F1**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 0-0-14 | B10 | DB-03 Ball trough eject |
+| 2 | 0-0-13 | B1 | DB-01 Scoop eject |
+| 3 | 0-0-12 | B0 | DC-01C Pop bumper |
+| 4 | 0-0-0 | A13 | unwired (kept free) |
+| 5 | 0-0-11 | A3 | DC-01B Pop bumper |
+| 6 | HV_A | — | Coil supply, bank A |
+| 7 | 0-0-10 | A2 | DC-01A Pop bumper |
+| 8 | 0-0-9 | A1 | DC-04C Flipper lower-R |
+| 9 | 0-0-8 | A0 | DC-04A Flipper upper-L |
+
+**J7: bank B, CobraPin F2**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 0-0-1 | A8 | DC-04B Flipper lower-L |
+| 2 | 0-0-2 | A9 | DC-02A Slingshot L |
+| 3 | 0-0-3 | A10 | DC-02B Slingshot R |
+| 4 | 0-0-4 | B6 | DC-03A Outlane save L |
+| 5 | HV_B | — | Coil supply, bank B |
+| 6 | 0-0-5 | B7 | DC-03B Outlane save R |
+| 7 | 0-0-6 | B8 | spare |
+| 8 | 0-0-7 | B9 | spare |
+| 9 | 0-0-15 | B11 | spare |
+
+**J8: bank C, CobraPin F3**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 1-0-1 | A8 | Not for a coil: used by K1 on J15 |
+| 2 | 1-0-2 | A9 | DC-05 Drop target bank, coil 1 |
+| 3 | 1-0-3 | A10 | DC-05 Drop target bank, coil 2 |
+| 4 | HV_C | — | Coil supply, bank C |
+| 5 | 1-0-4 | B6 | DC-05 Drop target bank, coil 3 |
+| 6 | 1-0-5 | B7 | DC-07 Drop target inline, coil 1 |
+| 7 | 1-0-6 | B8 | DC-07 Drop target inline, coil 2 |
+| 8 | 1-0-7 | B9 | DC-06 Drop target (single) |
+| 9 | 1-0-0 | A13 | unwired (kept free) |
+
+**J15: relay control**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 5 V | — | Relay module supply (board 1) |
+| 2 | 1-0-1 | A8 | K1 coil-rail cutoff control (JP10 set for firmware control) |
+| 3 | 1-0-2 | A9 | not used (JP11 left open) |
+| 4 | GND | — | Relay module ground |
+
+### Switch inputs
+
+**J1: board 0**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | — | — | not an input |
+| 2 | 0-0-1 | B12 | DP-09L Flipper button L |
+| 3 | 0-0-2 | B13 | DP-09R Flipper button R |
+| 4 | 0-0-3 | B14 | DC-01A Pop bumper switch |
+| 5 | GND | — | ground |
+| 6 | 0-0-8 | A15 | DC-01B Pop bumper switch |
+| 7 | 0-0-9 | B3 | DC-01C Pop bumper switch |
+| 8 | 0-0-10 | B4 | DC-02A-sw1, -sw2 Slingshot L switches (parallel) |
+| 9 | 0-0-11 | B5 | DP-18D Rollover, L outlane |
+
+**J2: board 0**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 0-0-27 | A7 | DP-24B Rebound switch |
+| 2 | 0-0-26 | A6 | DP-24A Rebound switch |
+| 3 | 0-0-25 | A5 | DP-18G Rollover, R outlane |
+| 4 | 0-0-24 | A4 | DC-02B-sw1, -sw2 Slingshot R switches (parallel) |
+| 5 | GND | — | ground |
+| 6 | 0-0-19 | C15 | DP-20R Programmable button R |
+| 7 | 0-0-18 | C14 | DP-20L Programmable button L |
+| 8 | 0-0-17 | C13 | DP-12 Start button |
+| 9 | 0-0-16 | A14 | unwired (kept free) |
+
+**J3: board 1**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | — | — | not an input |
+| 2 | 1-0-1 | B12 | DC-05A Drop target bank Hall |
+| 3 | 1-0-2 | B13 | DC-05B Drop target bank Hall |
+| 4 | 1-0-3 | B14 | DC-05C Drop target bank Hall |
+| 5 | GND | — | ground |
+| 6 | 1-0-8 | A15 | DC-05D Drop target bank Hall |
+| 7 | 1-0-9 | B3 | DC-05E Drop target bank Hall |
+| 8 | 1-0-10 | B4 | DC-05F Drop target bank Hall |
+| 9 | 1-0-11 | B5 | DC-05G Drop target bank Hall |
+
+**J4: board 1**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 1-0-31 | B11 | DC-07A Drop target inline Hall |
+| 2 | 1-0-30 | B10 | DC-07B Drop target inline Hall |
+| 3 | 1-0-29 | B1 | DC-07C Drop target inline Hall |
+| 4 | 1-0-28 | B0 | DC-07D Drop target inline Hall |
+| 5 | GND | — | ground |
+| 6 | 1-0-27 | A7 | DC-06 Drop target (single) Hall |
+| 7 | 1-0-26 | A6 | DP-18A Rollover, top |
+| 8 | 1-0-25 | A5 | DP-18B Rollover, top |
+| 9 | 1-0-24 | A4 | DP-18C Rollover, top |
+
+**J5: board 1**
+
+| Pin | MPF number | STM32 | Assignment |
+|---|---|---|---|
+| 1 | 1-0-23 | A3 | spare |
+| 2 | 1-0-22 | A2 | DP-18E Rollover, L inlane |
+| 3 | 1-0-21 | A1 | DP-18F Rollover, R inlane |
+| 4 | 1-0-20 | A0 | spare |
+| 5 | GND | — | ground |
+| 6 | 1-0-19 | C15 | DB-01 Scoop sensor |
+| 7 | 1-0-18 | C14 | DB-03 Ball trough sensor |
+| 8 | 1-0-17 | C13 | DB-04 Shooter lane sensor |
+| 9 | 1-0-16 | A14 | unwired (kept free) |
+
+### Expansion inputs
+
+| Input | Location |
+|---|---|
+| DP-01A Standup target | DP-28B, pin TBD |
+| DP-01B Standup target | DP-28B, pin TBD |
+| DP-01C Standup target | DP-28B, pin TBD |
+| DP-01D Standup target | DP-28B, pin TBD |
+| DP-01E Standup target | DP-28B, pin TBD |
+| DP-01F Standup target | DP-28B, pin TBD |
+| DP-19 Standup target (single) | DP-28B, pin TBD |
+| DP-21 Exit button | DP-28B, pin TBD |
+
+### NeoPixel outputs
+
+| Output | Processor | Use |
+|---|---|---|
+| J11 pin 2 | Board 0, B15 | LED group 1 |
+| J12 pin 2 | Board 1, B15 | LED group 2 |
+| DP-28B, TBD | DP-28B | LED group 3 |
 
 ### Wing configuration
 
-OPP direction is set per wing.
+OPP direction is set per wing (CobraPin OPP configuration files for board 0 and board 1, direct inputs).
 
-| Wing | Pins | DP-28A | DP-28B | DP-28C |
-|---|---|---|---|---|
-| W0 | SWIO, B12–B15, A8–A10 | NEO_SOL | NEO_SOL | NEO_SOL |
-| W1 | A15, B3–B9 | SOL | SOL | SOL |
-| W2 | SWCLK, C13–C15, A0–A3 | SOL | INP | INP |
-| W3 | A4–A7, B0, B1, B10, B11 | INP | INP | INP |
+| Wing | Board 0 | Board 1 |
+|---|---|---|
+| W0 | NEO_SOL | NEO_SOL |
+| W1 | SOL | SOL |
+| W2 | SOL | INP |
+| W3 | SOL | INP |
 
 ### Firing links
 
-Input and coil are on the same controller board.
+Input and coil are on processor board 0.
 
 | Input | Coil |
 |---|---|
-| DP-09L Flipper button L | DC-04A Flipper upper-L, DC-04B Flipper lower-L |
-| DP-09R Flipper button R | DC-04C Flipper lower-R |
-| DC-02A-sw1, -sw2 Slingshot L switches | DC-02A Slingshot L |
-| DC-02B-sw1, -sw2 Slingshot R switches | DC-02B Slingshot R |
-| DC-01A, B, C Pop bumper switches | Matching DC-01A, B, C Pop bumper |
+| DP-09L Flipper button L (switch 0-0-1) | DC-04A Flipper upper-L (coil 0-0-8), DC-04B Flipper lower-L (coil 0-0-1) |
+| DP-09R Flipper button R (switch 0-0-2) | DC-04C Flipper lower-R (coil 0-0-9) |
+| DC-02A-sw1, -sw2 in parallel (switch 0-0-10) | DC-02A Slingshot L (coil 0-0-2) |
+| DC-02B-sw1, -sw2 in parallel (switch 0-0-24) | DC-02B Slingshot R (coil 0-0-3) |
+| DC-01A, B, C switches (switches 0-0-3, 0-0-8, 0-0-9) | DC-01A, B, C Pop bumper (coils 0-0-10, 0-0-11, 0-0-12) |
+| DP-18D Rollover, L outlane (switch 0-0-11) | DC-03A Outlane save L (coil 0-0-4) |
+| DP-18G Rollover, R outlane (switch 0-0-25) | DC-03B Outlane save R (coil 0-0-5) |
 
 ### Spare pins
 
-| Board | Spare inputs | Spare outputs |
+| Board | Spare inputs | Spare coil outputs |
 |---|---|---|
-| DP-28A | C14, C15 (2) | B9 ▶7, A2 ▶10, A3 ▶11 (3) |
-| DP-28B | B5, C13, C14, C15, A0–A3 (8) | B9 ▶7 (1) |
-| DP-28C | B12, B13, A15, B3, B4, B5, C13, C14 (8) | A9 ▶2, A10 ▶3, B9 ▶7 (3) |
-| Total | 18 | 7 |
+| DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
+| DP-28A board 1 | 1-0-23, 1-0-20 (2) | none |
+| DP-28B | TBD | — |
 
 ### Not assigned
 
 | Item | Reason |
 |---|---|
-| DP-03 Spinner | Sensor undefined |
+| DP-28B pin numbers | Expansion board documentation not received |
+| DP-03 Spinner | Sensor undefined; expansion board input expected |
 | DP-04 Tilt sensor | Sensor undefined; no analog wing type |
 | DB-02 Ball lock | Quantity 0–1 |
-| K1 coil-rail cutoff, 24 V rail-current detect | No pins assigned; no matching OPP wing type found |
+| 24 V rail-current detect | Implementation TBD |
 | DP-22 Volume control, DP-23 Monitor menu joystick | To host |
 | DP-31 to DP-41 lights | LED chain index not assigned |
 
 ### Open notes
 
 - Assumption: one switch per DC-01 Pop bumpers unit.
-- Assumption: three coils on DC-05 Drop target bank (side-by-side), from the circuit fuse table; bench test confirms.
-- Device-to-board allocation is based on device registry positions.
-- Wiring is not bench tested.
-- C13 (onboard LED) and C14, C15 (32.768 kHz crystal) are untested as switch inputs; DP-01A Standup target is on C15.
-- SWIO (OPP solenoid 0 output) and SWCLK (input) are configured by OPP firmware; leave them unwired to devices.
-- OPP disables SWD while running; ST-Link may need connect-under-reset (R pin) or BOOT0 = 1. Not bench tested.
+- Assumption: three coils on DC-05 Drop target bank (side-by-side); bench test confirms.
+- Device-to-bank allocation is a first allocation; fuse ratings and simultaneous coil firing are not yet evaluated.
+- Pin data is from the CobraPin v2.01 design files and mapping document; not checked against a physical board. Wiring is not bench tested.
+- C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
+- A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.
+- OPP firmware version 3.0.0.1 compatibility with CobraPin is not verified.
+- LED data from J11 and J12 may be driven while the LED 5 V supply is off (each on-board level translator is powered from its processor board's USB 5 V); not evaluated.

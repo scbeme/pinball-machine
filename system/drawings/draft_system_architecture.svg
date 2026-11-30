@@ -1,126 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 740" width="1500" height="740" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="1500" height="740" fill="#fff"/>
-<defs><marker id="m7a3fb0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker><marker id="mc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="m555555" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker><marker id="m1a1a1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
-<text x="20" y="24" font-size="15" fill="#111" text-anchor="start" font-weight="bold">System Architecture — controls, playfield devices, controller boards, host computer, monitor</text>
-<text x="20" y="48" font-size="11" fill="#111" text-anchor="start" font-weight="bold">Legend:</text>
-<line x1="75" y1="44" x2="115" y2="44" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="120" y="48" font-size="11" fill="#333" text-anchor="start">signal / data</text>
-<line x1="215" y1="44" x2="255" y2="44" stroke="#c0392b" stroke-width="2" marker-end="url(#mc0392b)"/>
-<text x="260" y="48" font-size="11" fill="#333" text-anchor="start">coil drive (24 V coils)</text>
-<line x1="420" y1="44" x2="460" y2="44" stroke="#555555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m555555)"/>
-<text x="465" y="48" font-size="11" fill="#333" text-anchor="start">not defined (TBD)</text>
-<rect x="20" y="70" width="330" height="82" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="28" y="87" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Player controls</text>
-<text x="28" y="104" font-size="11" fill="#333" text-anchor="start">DP-09 Flipper buttons, DP-12 Game setup/start button,</text>
-<text x="28" y="118" font-size="11" fill="#333" text-anchor="start">DP-20 Programmable button, DP-21 Exit button,</text>
-<text x="28" y="132" font-size="11" fill="#333" text-anchor="start">DP-22 Volume control, DP-23 Monitor menu joystick</text>
-<rect x="20" y="162" width="330" height="150" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="28" y="179" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Playfield switches and sensors</text>
-<text x="28" y="196" font-size="11" fill="#333" text-anchor="start">DP-01 Standup targets, DP-19 Standup target (single),</text>
-<text x="28" y="209" font-size="11" fill="#333" text-anchor="start">DP-03 Spinner, DP-18 Rollover sensor,</text>
-<text x="28" y="222" font-size="11" fill="#333" text-anchor="start">DP-24 Rebound switch, DP-04 Tilt sensor,</text>
-<text x="28" y="235" font-size="11" fill="#333" text-anchor="start">DB-01 Scoop/hole, DB-03 Ball Trough,</text>
-<text x="28" y="248" font-size="11" fill="#333" text-anchor="start">DB-04 Shooter lane ball-present sensor,</text>
-<text x="28" y="261" font-size="11" fill="#333" text-anchor="start">Hall sensors: DC-05 Drop target bank (side-by-side),</text>
-<text x="28" y="274" font-size="11" fill="#333" text-anchor="start">DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)</text>
-<text x="28" y="287" font-size="11" fill="#333" text-anchor="start">Device switches: DC-01 Pop bumpers, DC-02 Slingshots,</text>
-<text x="28" y="300" font-size="11" fill="#333" text-anchor="start">DC-04 Flipper assembly</text>
-<rect x="20" y="322" width="330" height="118" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="28" y="339" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Playfield coils (18)</text>
-<text x="28" y="356" font-size="11" fill="#333" text-anchor="start">DC-01 Pop bumpers, DC-02 Slingshots,</text>
-<text x="28" y="370" font-size="11" fill="#333" text-anchor="start">DC-03 Outlane save gate/deflector,</text>
-<text x="28" y="384" font-size="11" fill="#333" text-anchor="start">DC-04 Flipper assembly, DC-06 Drop target (single),</text>
-<text x="28" y="398" font-size="11" fill="#333" text-anchor="start">DC-05 Drop target bank (side-by-side),</text>
-<text x="28" y="412" font-size="11" fill="#333" text-anchor="start">DC-07 Drop target 4-blade (inline),</text>
-<text x="28" y="426" font-size="11" fill="#333" text-anchor="start">DB-01 Scoop/hole, DB-03 Ball Trough ejects</text>
-<rect x="20" y="450" width="330" height="118" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="28" y="467" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Lights (WS2812B addressable RGB LEDs)</text>
-<text x="28" y="484" font-size="10" fill="#333" text-anchor="start">DP-31 Bonus rack lights, DP-32 Drop-target ball lamps,</text>
-<text x="28" y="496" font-size="10" fill="#333" text-anchor="start">DP-33 DELUXE letter lights, DP-34 ABCD lane feature lights,</text>
-<text x="28" y="508" font-size="10" fill="#333" text-anchor="start">DP-35 Left-lane feature lights, DP-36 Bank shot value lights,</text>
-<text x="28" y="520" font-size="10" fill="#333" text-anchor="start">DP-37 DELUXE value lights, DP-40 Pop bumper lights,</text>
-<text x="28" y="532" font-size="10" fill="#333" text-anchor="start">DP-38 8-ball saucer chain and outlane special lights,</text>
-<text x="28" y="544" font-size="10" fill="#333" text-anchor="start">DP-39 Bonus, multiplier and shoot-again lights,</text>
-<text x="28" y="556" font-size="10" fill="#333" text-anchor="start">DP-41 General illumination lights</text>
-<rect x="20" y="581" width="330" height="100" rx="4" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="28" y="598" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Terms</text>
-<text x="28" y="615" font-size="10" fill="#333" text-anchor="start">Host: DP-27 Host computer (runs MPF + GMC)</text>
-<text x="28" y="627" font-size="10" fill="#333" text-anchor="start">Controller: DP-28A controller board (primary board,</text>
-<text x="28" y="639" font-size="10" fill="#333" text-anchor="start">   lowest chain address)</text>
-<text x="28" y="651" font-size="10" fill="#333" text-anchor="start">Node: DP-28B controller board, DP-28C controller board</text>
-<text x="28" y="663" font-size="10" fill="#333" text-anchor="start">Board: any DP-28 controller board (controller or node);</text>
-<text x="28" y="675" font-size="10" fill="#333" text-anchor="start">   rules apply to every board</text>
-<rect x="470" y="70" width="340" height="540" rx="6" fill="#f6f8fc" stroke="#2b4b7a" stroke-width="2"/>
-<text x="480" y="86" font-size="12" fill="#111" text-anchor="start" font-weight="bold">DP-28 controller boards (3 identical)</text>
-<text x="480" y="100" font-size="11" fill="#333" text-anchor="start">DP-28A Controller, DP-28B Node, DP-28C Node</text>
-<rect x="490" y="110" width="300" height="125" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="498" y="127" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Switch inputs</text>
-<text x="498" y="144" font-size="11" fill="#333" text-anchor="start">8 direct inputs per board; the matrix header can</text>
-<text x="498" y="158" font-size="11" fill="#333" text-anchor="start">add 16 more direct inputs (24 direct), or be used</text>
-<text x="498" y="172" font-size="11" fill="#333" text-anchor="start">as an 8x8 matrix</text>
-<text x="498" y="186" font-size="11" fill="#333" text-anchor="start"></text>
-<text x="498" y="200" font-size="11" fill="#333" text-anchor="start">Input assignments are not decided (TBD)</text>
-<rect x="490" y="262" width="300" height="108" rx="4" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="498" y="279" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Blue Pill STM32F103C8T6 board firmware</text>
-<text x="498" y="296" font-size="11" fill="#333" text-anchor="start">Local fire path: reads its own co-located switches and</text>
-<text x="498" y="310" font-size="11" fill="#333" text-anchor="start">commands pulse + PWM hold to its own coil drivers</text>
-<text x="498" y="324" font-size="11" fill="#333" text-anchor="start">No hardware autofire (safety)</text>
-<text x="498" y="338" font-size="11" fill="#333" text-anchor="start">Identical OPP firmware on all boards;</text>
-<text x="498" y="352" font-size="11" fill="#333" text-anchor="start">unique chain address per board</text>
-<rect x="490" y="398" width="300" height="92" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="498" y="415" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Solenoid drivers</text>
-<text x="498" y="432" font-size="11" fill="#333" text-anchor="start">8 low-side MOSFET coil drivers per board</text>
-<text x="498" y="446" font-size="11" fill="#333" text-anchor="start">(IRLZ44NPbF)</text>
-<text x="498" y="460" font-size="11" fill="#333" text-anchor="start">18 coils = 3 boards</text>
-<text x="498" y="474" font-size="11" fill="#333" text-anchor="start">Device-to-driver assignments not decided (TBD)</text>
-<rect x="490" y="515" width="300" height="70" rx="4" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="498" y="532" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Neopixel output</text>
-<text x="498" y="549" font-size="11" fill="#333" text-anchor="start">Via level shifter; up to 256 LEDs per board</text>
-<line x1="640" y1="235" x2="640" y2="262" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="650" y="252" font-size="10" fill="#7a3fb0" text-anchor="start">switch state</text>
-<line x1="640" y1="370" x2="640" y2="398" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="650" y="388" font-size="10" fill="#7a3fb0" text-anchor="start">gate drive</text>
-<line x1="350" y1="130" x2="490" y2="130" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="420" y="122" font-size="10" fill="#7a3fb0" text-anchor="middle">switch inputs</text>
-<line x1="350" y1="220" x2="490" y2="220" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="420" y="212" font-size="10" fill="#7a3fb0" text-anchor="middle">switch inputs</text>
-<line x1="490" y1="420" x2="350" y2="420" stroke="#c0392b" stroke-width="2" marker-end="url(#mc0392b)"/>
-<text x="420" y="412" font-size="10" fill="#c0392b" text-anchor="middle">low-side drive</text>
-<line x1="490" y1="525" x2="350" y2="525" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="420" y="517" font-size="10" fill="#7a3fb0" text-anchor="middle">Neopixel data</text>
-<rect x="1000" y="70" width="480" height="285" rx="6" fill="#f6f1fb" stroke="#7a3fb0" stroke-width="2"/>
-<text x="1010" y="90" font-size="12" fill="#111" text-anchor="start" font-weight="bold">DP-27 Host computer (x86_64, Linux)</text>
-<rect x="1020" y="110" width="440" height="100" rx="4" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
-<text x="1028" y="127" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Mission Pinball Framework (MPF) v0.80+</text>
-<text x="1028" y="144" font-size="11" fill="#333" text-anchor="start">Rules engine: game logic, scoring, game scenarios,</text>
-<text x="1028" y="158" font-size="11" fill="#333" text-anchor="start">game setup parameters; MPF config (not firmware)</text>
-<text x="1028" y="172" font-size="11" fill="#333" text-anchor="start">defines game scenario behavior</text>
-<text x="1028" y="188" font-size="11" fill="#333" text-anchor="start">Receives trigger notices; can enable/disable devices;</text>
-<text x="1028" y="202" font-size="11" fill="#333" text-anchor="start">not in the solenoid fire path</text>
-<rect x="1020" y="255" width="440" height="80" rx="4" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
-<text x="1028" y="272" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Godot Media Controller (GMC)</text>
-<text x="1028" y="289" font-size="11" fill="#333" text-anchor="start">Audio, video and monitor display</text>
-<text x="1028" y="303" font-size="11" fill="#333" text-anchor="start">(asset management for game scenarios)</text>
-<line x1="1240.0" y1="210" x2="1240.0" y2="255" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)" marker-start="url(#m7a3fb0)"/>
-<path d="M790 316 H880 V200 H1000" fill="none" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)" marker-start="url(#m7a3fb0)"/>
-<text x="888" y="228" font-size="10" fill="#7a3fb0" text-anchor="start">USB serial</text>
-<text x="888" y="241" font-size="10" fill="#7a3fb0" text-anchor="start">(OPP protocol)</text>
-<text x="888" y="260" font-size="10" fill="#7a3fb0" text-anchor="start">one cable per</text>
-<text x="888" y="273" font-size="10" fill="#7a3fb0" text-anchor="start">board (x3)</text>
-<rect x="1000" y="380" width="480" height="80" rx="4" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
-<text x="1008" y="397" font-size="12" fill="#111" text-anchor="start" font-weight="bold">DP-25 Display monitor</text>
-<text x="1008" y="414" font-size="11" fill="#333" text-anchor="start">22–24 in color LCD, 1920x1080 (16:9), HDMI input;</text>
-<text x="1008" y="428" font-size="11" fill="#333" text-anchor="start">detached, tabletop-positioned</text>
-<line x1="1240.0" y1="355" x2="1240.0" y2="380" stroke="#7a3fb0" stroke-width="2" marker-end="url(#m7a3fb0)"/>
-<text x="1248.0" y="372" font-size="10" fill="#7a3fb0" text-anchor="start">HDMI video</text>
-<rect x="1000" y="500" width="480" height="80" rx="4" fill="#f2f2f2" stroke="#555555" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="1008" y="517" font-size="12" fill="#111" text-anchor="start" font-weight="bold">DP-26 Speakers</text>
-<text x="1008" y="534" font-size="11" fill="#333" text-anchor="start">Internal monitor speakers preferred; powered external</text>
-<text x="1008" y="548" font-size="11" fill="#333" text-anchor="start">speakers if internal quality is poor. Part TBD</text>
-<line x1="1240.0" y1="460" x2="1240.0" y2="500" stroke="#555555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m555555)"/>
-<text x="1248.0" y="485" font-size="10" fill="#555555" text-anchor="start">audio path TBD</text>
-<rect x="1000" y="620" width="480" height="90" rx="4" fill="#f2f2f2" stroke="#555555" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="1008" y="637" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Power</text>
-<text x="1008" y="654" font-size="11" fill="#333" text-anchor="start">DP-13 Master power switch -&gt; DP-29 24 V coil supply and DP-30 5 V supply:</text>
-<text x="1008" y="668" font-size="11" fill="#333" text-anchor="start">see Electrical block diagram.</text>
-<text x="1008" y="682" font-size="11" fill="#333" text-anchor="start">Mains supply to DP-27 and DP-25: not defined (TBD)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="1500" height="900" fill="#fff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7a2e"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker></defs>
+<text x="20" y="28" font-size="17" fill="#111" font-weight="bold">System Architecture — controls, playfield devices, controller boards, host computer, monitor</text>
+<text x="20" y="52" font-size="11" fill="#111" font-weight="bold">Legend:</text>
+<polyline points="75,48 115,48" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<text x="122" y="52" font-size="11" fill="#111">signal / data</text>
+<polyline points="220,48 260,48" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="267" y="52" font-size="11" fill="#111">coil drive (24 V coils)</text>
+<polyline points="420,48 460,48" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<text x="467" y="52" font-size="11" fill="#111">not defined (TBD)</text>
+<rect x="20" y="70" width="360" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="30" y="88" font-size="12" fill="#111" font-weight="bold">Processor board 0 inputs: 16 devices, 14 pins</text>
+<text x="30" y="103" font-size="11" fill="#333">DP-09 Flipper buttons, DP-12 Game setup/start button,</text>
+<text x="30" y="118" font-size="11" fill="#333">DP-20 Programmable button,</text>
+<text x="30" y="133" font-size="11" fill="#333">DC-01 Pop bumpers and DC-02 Slingshots switches,</text>
+<text x="30" y="148" font-size="11" fill="#333">DP-24 Rebound switch; DP-18 outlane Rollover sensors (2)</text>
+<rect x="20" y="195" width="360" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="30" y="213" font-size="12" fill="#111" font-weight="bold">Sensors for processor board 1 (20)</text>
+<text x="30" y="228" font-size="11" fill="#333">Hall: DC-05 Drop target bank (side-by-side),</text>
+<text x="30" y="243" font-size="11" fill="#333">DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)</text>
+<text x="30" y="258" font-size="11" fill="#333">Inductive: DP-18 Rollover sensor (5), DB-01 Scoop/hole,</text>
+<text x="30" y="273" font-size="11" fill="#333">DB-03 Ball trough, DB-04 Shooter lane ball-present sensor</text>
+<rect x="20" y="320" width="360" height="80" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="30" y="338" font-size="12" fill="#111" font-weight="bold">Inputs for DP-28B expansion board (8)</text>
+<text x="30" y="353" font-size="11" fill="#333">DP-01 Standup targets, DP-19 Standup target (single),</text>
+<text x="30" y="368" font-size="11" fill="#333">DP-21 Exit button</text>
+<rect x="20" y="415" width="360" height="62" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30" y="433" font-size="12" fill="#111" font-weight="bold">Not assigned</text>
+<text x="30" y="448" font-size="11" fill="#333">DP-03 Spinner, DP-04 Tilt sensor (sensors undefined)</text>
+<rect x="20" y="495" width="360" height="92" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="30" y="513" font-size="12" fill="#111" font-weight="bold">Coils on processor board 0 (12)</text>
+<text x="30" y="528" font-size="11" fill="#333">J6, J7: DC-04 Flipper assembly, DC-01 Pop bumpers,</text>
+<text x="30" y="543" font-size="11" fill="#333">DC-02 Slingshots, DC-03 Outlane save gate/deflector,</text>
+<text x="30" y="558" font-size="11" fill="#333">DB-01 Scoop/hole and DB-03 Ball trough ejects</text>
+<rect x="20" y="600" width="360" height="80" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="30" y="618" font-size="12" fill="#111" font-weight="bold">Coils on processor board 1 (6)</text>
+<text x="30" y="633" font-size="11" fill="#333">J8: DC-05 Drop target bank, DC-07 Drop target 4-blade,</text>
+<text x="30" y="648" font-size="11" fill="#333">DC-06 Drop target (single)</text>
+<rect x="20" y="695" width="360" height="120" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
+<text x="30" y="713" font-size="12" fill="#111" font-weight="bold">Lights (WS2812B addressable RGB LEDs, ~103)</text>
+<text x="30" y="728" font-size="11" fill="#333">LED group 1: J11 (board 0)</text>
+<text x="30" y="743" font-size="11" fill="#333">LED group 2: J12 (board 1)</text>
+<text x="30" y="758" font-size="11" fill="#333">LED group 3: DP-28B</text>
+<text x="30" y="773" font-size="11" fill="#333">DP-31 to DP-41; chain index not assigned</text>
+<rect x="510" y="70" width="450" height="620" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="2"/>
+<text x="525" y="92" font-size="14" fill="#111" font-weight="bold">DP-28A CobraPin Pinball Controller</text>
+<text x="525" y="110" font-size="11" fill="#333">One board, two plug-in Blue Pill STM32F103 processors</text>
+<rect x="525" y="125" width="420" height="205" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="535" y="143" font-size="12" fill="#111" font-weight="bold">Processor board 0 — Controller (serial number 0)</text>
+<text x="535" y="158" font-size="11" fill="#333">OPP firmware, board 0 configuration</text>
+<text x="535" y="173" font-size="11" fill="#333">Local fire path: its own switches fire its own coils</text>
+<text x="535" y="188" font-size="11" fill="#333">(flippers, pop bumpers, slingshots, outlane save)</text>
+<text x="535" y="203" font-size="11" fill="#333">No hardware autofire (safety)</text>
+<text x="535" y="218" font-size="11" fill="#333">Inputs J1, J2</text>
+<text x="535" y="233" font-size="11" fill="#333">Coil outputs J6, J7</text>
+<text x="535" y="248" font-size="11" fill="#333">NeoPixel output J11</text>
+<rect x="525" y="345" width="420" height="190" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="535" y="363" font-size="12" fill="#111" font-weight="bold">Processor board 1 — Node (serial number 1)</text>
+<text x="535" y="378" font-size="11" fill="#333">Same OPP base firmware, board 1 configuration</text>
+<text x="535" y="393" font-size="11" fill="#333">Inputs J3, J4, J5</text>
+<text x="535" y="408" font-size="11" fill="#333">Coil outputs J8</text>
+<text x="535" y="423" font-size="11" fill="#333">NeoPixel output J12</text>
+<text x="535" y="438" font-size="11" fill="#333">Relay output J15 → K1 coil-rail cutoff</text>
+<text x="535" y="453" font-size="11" fill="#333">Firmware fire path only; no hardware autofire</text>
+<rect x="525" y="550" width="420" height="125" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="535" y="568" font-size="12" fill="#111" font-weight="bold">On-board drive and protection</text>
+<text x="535" y="583" font-size="11" fill="#333">24 MOSFET coil outputs in 3 fused banks (F1–F3)</text>
+<text x="535" y="598" font-size="11" fill="#333">18 coils used; K1 uses 1 output; 3 spare; 2 pins kept free</text>
+<text x="535" y="613" font-size="11" fill="#333">Gate resistor, gate pulldown, flyback diode per output</text>
+<text x="535" y="628" font-size="11" fill="#333">Switch inputs: resettable fuse, 3.3 V clamp</text>
+<rect x="510" y="705" width="450" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="520" y="723" font-size="12" fill="#111" font-weight="bold">DP-28B Expansion board (Node)</text>
+<text x="520" y="738" font-size="11" fill="#333">Preferred: CobraPin SweetLED board</text>
+<text x="520" y="753" font-size="11" fill="#333">Backup: CobraPin Satellite board</text>
+<text x="520" y="768" font-size="11" fill="#333">Switch inputs and one NeoPixel output; pins TBD</text>
+<text x="520" y="783" font-size="11" fill="#333">Firmware not verified</text>
+<polyline points="380,125 524,125" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="380,250 450,250 450,410 524,410" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="380,360 430,360 430,735 509,735" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="525,280 480,280 480,525 381,525" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="525,480 495,480 495,640 381,640" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<polyline points="509,760 381,760" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="525,310 465,310 465,720 381,720" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<polyline points="525,515 455,515 455,740 381,740" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<text x="392" y="712" font-size="10" fill="#7a3fb0">NeoPixel</text>
+<text x="392" y="117" font-size="10" fill="#7a3fb0">switch inputs</text>
+<text x="392" y="242" font-size="10" fill="#7a3fb0">inputs</text>
+<text x="392" y="517" font-size="10" fill="#c0392b">coil drive</text>
+<text x="392" y="632" font-size="10" fill="#c0392b">coil drive</text>
+<rect x="1070" y="70" width="410" height="320" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="2"/>
+<text x="1085" y="92" font-size="14" fill="#111" font-weight="bold">DP-27 Host computer (x86_64, Linux)</text>
+<rect x="1090" y="112" width="370" height="125" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1100" y="130" font-size="12" fill="#111" font-weight="bold">Mission Pinball Framework (MPF) v0.80+</text>
+<text x="1100" y="145" font-size="11" fill="#333">Rules engine: game logic, scoring, game scenarios,</text>
+<text x="1100" y="160" font-size="11" fill="#333">game setup parameters; MPF config (not firmware)</text>
+<text x="1100" y="175" font-size="11" fill="#333">defines game scenario behavior</text>
+<text x="1100" y="190" font-size="11" fill="#333">Receives trigger notices; can enable/disable devices;</text>
+<text x="1100" y="205" font-size="11" fill="#333">not in the solenoid fire path</text>
+<rect x="1090" y="272" width="370" height="90" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1100" y="290" font-size="12" fill="#111" font-weight="bold">Godot Media Controller (GMC)</text>
+<text x="1100" y="305" font-size="11" fill="#333">Audio, video and monitor display</text>
+<text x="1100" y="320" font-size="11" fill="#333">(asset management for game scenarios)</text>
+<polyline points="1275,238 1275,271" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
+<polyline points="946,180 1069,180" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
+<polyline points="946,440 1010,440 1010,220 1069,220" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
+<polyline points="961,760 1040,760 1040,350 1069,350" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<text x="970" y="172" font-size="10" fill="#7a3fb0">USB (OPP)</text>
+<text x="965" y="456" font-size="10" fill="#7a3fb0">USB (OPP)</text>
+<text x="970" y="778" font-size="10" fill="#555">USB TBD</text>
+<rect x="1070" y="430" width="410" height="62" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1080" y="448" font-size="12" fill="#111" font-weight="bold">DP-22 Volume control, DP-23 Monitor menu joystick</text>
+<text x="1080" y="463" font-size="11" fill="#333">To host</text>
+<polyline points="1275,430 1275,391" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<rect x="1070" y="515" width="410" height="76" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
+<text x="1080" y="533" font-size="12" fill="#111" font-weight="bold">DP-25 Display monitor</text>
+<text x="1080" y="548" font-size="11" fill="#333">22–24 in color LCD, 1920x1080 (16:9), HDMI input;</text>
+<text x="1080" y="563" font-size="11" fill="#333">detached, tabletop-positioned</text>
+<polyline points="1480,360 1492,360 1492,553 1481,553" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<text x="1470" y="508" font-size="10" fill="#7a3fb0" text-anchor="end">HDMI video</text>
+<rect x="1070" y="615" width="410" height="76" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1080" y="633" font-size="12" fill="#111" font-weight="bold">DP-26 Speakers</text>
+<text x="1080" y="648" font-size="11" fill="#333">Internal monitor speakers preferred; powered external</text>
+<text x="1080" y="663" font-size="11" fill="#333">speakers if internal quality is poor. Part TBD</text>
+<polyline points="1275,592 1275,614" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<text x="1285" y="608" font-size="10" fill="#555">audio path TBD</text>
+<rect x="1070" y="712" width="410" height="76" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1080" y="730" font-size="12" fill="#111" font-weight="bold">Power</text>
+<text x="1080" y="745" font-size="11" fill="#333">DP-13 Master power switch → DP-29 24 V coil supply and</text>
+<text x="1080" y="760" font-size="11" fill="#333">DP-30 5 V supply: see Electrical block diagram.</text>
+<text x="1080" y="775" font-size="11" fill="#333">Mains supply to DP-27 and DP-25: not defined (TBD)</text>
+<rect x="20" y="830" width="1460" height="58" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="30" y="848" font-size="12" fill="#111" font-weight="bold">Terms</text>
+<text x="30" y="863" font-size="11" fill="#333">Host: DP-27 Host computer (MPF + GMC). Controller: DP-28A processor board 0 (serial number 0). Node: DP-28A processor board 1 (serial number 1) and the DP-28B processor.</text>
+<text x="30" y="878" font-size="11" fill="#333">Board: one processor board (controller or node) on a DP-28 board; rules written for a board apply to every board.</text>
 </svg>

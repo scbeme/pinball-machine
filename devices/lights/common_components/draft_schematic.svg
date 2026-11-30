@@ -32,12 +32,13 @@
 <polygon points="700,225 708,217 750,217 750,233 708,233" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="727.0" y="229" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a1a">DOUT</text>
 <text x="300" y="252" text-anchor="end" font-size="10" fill="#555">from previous LED DOUT</text>
-<text x="300" y="265" text-anchor="end" font-size="10" fill="#555">or controller-board Neo5</text>
+<text x="300" y="265" text-anchor="end" font-size="10" fill="#555">or CobraPin J11 / J12 (groups 1, 2)</text>
+<text x="300" y="278" text-anchor="end" font-size="10" fill="#555">or expansion board (group 3, TBD)</text>
 <text x="700" y="252" font-size="10" fill="#555">to next LED DIN</text>
 <text x="20" y="450" font-size="13" font-weight="bold" fill="#1a1a1a">Net table</text>
-<text x="30" y="472" font-size="12" font-weight="bold" fill="#1a1a1a">+5V</text><text x="120" y="472" font-size="12" fill="#1a1a1a">U1 pin 1 (VDD), C1 +; 5 V rail (controller-board +5V)</text>
+<text x="30" y="472" font-size="12" font-weight="bold" fill="#1a1a1a">+5V</text><text x="120" y="472" font-size="12" fill="#1a1a1a">U1 pin 1 (VDD), C1 +; 5 V lighting rail: J11, J12 head feed, J14 injection (fuse F4); group 3 feed TBD</text>
 <text x="30" y="490" font-size="12" font-weight="bold" fill="#1a1a1a">GNDREF</text><text x="120" y="490" font-size="12" fill="#1a1a1a">U1 pin 3 (VSS), C1 −; ground reference</text>
-<text x="30" y="508" font-size="12" font-weight="bold" fill="#1a1a1a">DIN</text><text x="120" y="508" font-size="12" fill="#1a1a1a">U1 pin 4; previous LED DOUT, or controller-board Neopixel output Neo5 for the first LED in the chain</text>
+<text x="30" y="508" font-size="12" font-weight="bold" fill="#1a1a1a">DIN</text><text x="120" y="508" font-size="12" fill="#1a1a1a">U1 pin 4; previous LED DOUT; first LED: CobraPin J11 or J12 pin 2; group 3: expansion board, TBD</text>
 <text x="30" y="526" font-size="12" font-weight="bold" fill="#1a1a1a">DOUT</text><text x="120" y="526" font-size="12" fill="#1a1a1a">U1 pin 2; next LED DIN (open at the last LED in the chain)</text>
 <text x="20" y="570" font-size="13" font-weight="bold" fill="#1a1a1a">Parts table</text>
 <text x="30" y="592" font-size="11" font-weight="bold" fill="#1a1a1a">Ref</text>
@@ -50,7 +51,7 @@
 <text x="30" y="649" font-size="11" fill="#1a1a1a">C1</text><text x="100" y="649" font-size="11" fill="#1a1a1a">Ceramic capacitor</text><text x="300" y="649" font-size="11" fill="#1a1a1a">100 nF</text>
 <text x="420" y="649" font-size="11" fill="#1a1a1a">Datasheet typical circuit, one per LED, VDD to VSS</text>
 <text x="420" y="664" font-size="11" fill="#1a1a1a">Whether the disk board includes it: Not recorded</text>
-<text x="30" y="686" font-size="11" fill="#1a1a1a">—</text><text x="100" y="686" font-size="11" fill="#1a1a1a">Data-line series resistor</text><text x="300" y="686" font-size="11" fill="#1a1a1a">Not recorded</text>
-<text x="420" y="686" font-size="11" fill="#1a1a1a">Not shown; not defined in the design</text>
+<text x="30" y="686" font-size="11" fill="#1a1a1a">—</text><text x="100" y="686" font-size="11" fill="#1a1a1a">Data-line series resistor</text><text x="300" y="686" font-size="11" fill="#1a1a1a">68 Ω</text>
+<text x="420" y="686" font-size="11" fill="#1a1a1a">On CobraPin ahead of J11 and J12, not on this node; group 3: TBD</text>
 <text x="20" y="728" font-size="11" fill="#555">Source: Worldsemi WS2812B datasheet (pin configuration; typical application circuit with C1 104 = 100 nF).</text>
 </svg>

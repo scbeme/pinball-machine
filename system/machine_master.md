@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261125-01 · **Date:** 2026-11-25
+**Revision:** 20261129-03 · **Date:** 2026-11-29
 
 ## System overview
 
@@ -26,18 +26,18 @@
 
 | # | Item | Description |
 |---|---|---|
-| 1 | Time-critical devices | All solenoid firing runs through the firmware of the board that owns the coil (fire pulse, then PWM hold where used). No hardware autofire (safety): no switch-to-driver path that bypasses board firmware. Local switch-triggered firing by the board's own firmware is permitted. The switches for DC-01 Pop bumpers, DC-02 Slingshots and DC-04 Flipper Assembly are on the same controller board as their coils |
+| 1 | Time-critical devices | All solenoid firing runs through the firmware of the board that owns the coil (fire pulse, then PWM hold where used). No hardware autofire (safety): no switch-to-driver path that bypasses board firmware. Local switch-triggered firing by the board's own firmware is permitted. The switches for DC-01 Pop bumpers, DC-02 Slingshots, DC-03 Outlane save gate/deflector (DP-18D, DP-18G) and DC-04 Flipper Assembly are on the same processor board as their coils |
 | 2 | Non-time-critical devices | Digital switches connected via controller board's onboard direct/matrix switch inputs |
 | 3 | Rules engine & asset management | Computer supporting MPF + Godot Media Controller (GMC) running Mission Pinball Framework (MPF) — game logic, scoring, game scenarios; GMC for audio/video/monitor display |
 | 4 | Comm bus | USB serial between host and controller board(s) |
-| 5 | Coil driver location | Production coil drivers are co-located with each device (MOSFET, gate network, flyback at the coil), gated over a wire from the controller board; the DP-28 controller board is the reference. See Electrical Master, Board architecture |
+| 5 | Coil driver location | Coil drivers are on the DP-28A CobraPin controller board; each coil connects to a bank output and that bank's supply pin. See Electrical Master, Board architecture |
 
 
 ### Software
 
 | # | Item | Description |
 |---|---|---|
-| 1 | Firmware | Identical OPP firmware flashed to all controller boards (same STM32F103 processor as standard OPP), distinguished by board address; MPF config (not firmware) defines game scenario behavior |
+| 1 | Firmware | Same OPP base firmware on both CobraPin processor boards (same STM32F103 processor as standard OPP); each holds its own configuration and serial number (0, 1). Expansion board firmware not verified. MPF config (not firmware) defines game scenario behavior |
 | 2 | Game scenarios | A game scenario is defined by populating a Game Scenario Framework — requires no firmware changes |
 | 3 | Playing field devices | <b>Primitive</b> — single physical switch/coil/sensor, no sub-components, assigned unique ID.<br><b>Composite</b> — 2 or more primitives combined to perform one coordinated physical action, e.g., button + coil + EOS sensor = flipper assembly.<br><b>Ball-state Device</b> — tracks ongoing ball location/count/presence as persistent state, e.g., scoop, ball lock, or trough |
 | 4 | Game setup | Players select game preferences before starting a game. Setup parameters include standard parameters applicable to all scenarios + scenario-specific parameters |
@@ -48,11 +48,11 @@
 | Term | Definition |
 |---|---|
 | Host | DP-27 Host computer, running MPF + Godot Media Controller (GMC) |
-| Controller | DP-28A controller board: the primary board (lowest chain address) |
-| Node | DP-28B controller board and DP-28C controller board: the additional smart boards |
-| Board | Any DP-28 controller board (controller or node); rules written for a board apply to every board |
+| Controller | DP-28A CobraPin processor board 0 (serial number 0): the primary board |
+| Node | DP-28A CobraPin processor board 1 (serial number 1), and the DP-28B expansion board processor: the additional smart boards |
+| Board | One processor board (controller or node) on a DP-28 board; rules written for a board apply to every board |
 
-Hardware and firmware are identical on all boards; controller and node are roles by chain address only. Each board has its own USB link to the host.
+Controller and node are roles only; boards are identified by serial number. Each board has its own USB link to the host.
 
 
 ## Requirements
@@ -171,10 +171,9 @@ Hardware and firmware are identical on all boards; controller and node are roles
 | DP-26A |  |  |  |  |
 | DP-26B |  |  |  |  |
 | DP-27 | Host computer | System | 1 | Y |
-| DP-28 | controller board (reference; production co-locates coil drivers — see Electrical Master) | System | 3 | Y |
+| DP-28 | Controller board (DP-28A CobraPin controller; DP-28B expansion; DP-28C retired, not reused) | System | 2 | Y |
 | DP-28A |  |  |  |  |
 | DP-28B |  |  |  |  |
-| DP-28C |  |  |  |  |
 | DP-29 | 24 V coil supply | System | 1 | Y |
 | DP-30 | 5 V supply | System | 1 | Y |
 | DP-31 | Bonus rack lights | Primitive | 15 | Y |

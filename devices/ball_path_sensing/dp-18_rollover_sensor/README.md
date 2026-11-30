@@ -1,6 +1,6 @@
 # DP-18 Rollover sensor
 
-**Revision:** 20261106-01 · **CAD base name:** ball-path-sensing
+**Revision:** 20261129-01 · **CAD base name:** ball-path-sensing
 
 ## 1. Requirements
 
@@ -21,7 +21,8 @@ Geometry and positions: CAD (`ball-path-sensing`).
 | Item | Design solution |
 |---|---|
 | Sensor | GoHz M12 inductive proximity sensor, unshielded, NPN NO, 4 mm; specifications in [GoHz M12 inductive proximity sensor](../../../system/system_common_components/gohz_m12_inductive_sensor.md) |
-| Wiring | 24 V Vcc; NPN output to STM32 direct/matrix switch input; GND to GNDREF |
+| Wiring | 24 V supply; NPN output to a CobraPin direct switch input; sensor 0 V to the input connector ground pin (pin 5); see the [input interface](../../../system/system_common_components/gohz_m12_inductive_sensor.md#input-interface-24-v-sensor-to-cobrapin-33-v-input) |
+| Pin assignments | [Electrical Master I/O map](../../../system/electrical_master.md#io-map): DP-18D and DP-18G (outlanes) on processor board 0, the others on board 1 |
 | Isolation | Inductive sensing is immune to magnetic fields from nearby solenoids and magnets; no shielding or magnetic keep-out distance required |
 
 ## 4. Software

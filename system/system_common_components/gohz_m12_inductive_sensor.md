@@ -1,8 +1,8 @@
 # GoHz M12 inductive proximity sensor (common component)
 
-**Revision:** 20261125-01 · **Used by:** DP-18 Rollover sensor (including the outlane sensors that trigger DC-03 Outlane save gate/deflector), DB-01 Scoop/hole, DB-03 Ball trough, DB-04 Shooter lane ball-present sensor
+**Revision:** 20261129-01 · **Used by:** DP-18 Rollover sensor (including the outlane sensors that trigger DC-03 Outlane save gate/deflector), DB-01 Scoop/hole, DB-03 Ball trough, DB-04 Shooter lane ball-present sensor
 
-Common electrical interface: 24 V supply, NPN NO (sinking) output to an STM32 direct (or matrix) switch input, GND to GNDREF. Inductive sensing is immune to magnetic fields from nearby solenoids and magnets, so no shielding or magnetic keep-out distance is required.
+Common electrical interface: 24 V supply; NPN NO (sinking) output to a CobraPin direct switch input (J1–J5); sensor 0 V to the connector ground pin (pin 5). Inductive sensing is immune to magnetic fields from nearby solenoids and magnets, so no shielding or magnetic keep-out distance is required.
 
 | Spec | Value |
 |---|---|
@@ -33,15 +33,21 @@ Common electrical interface: 24 V supply, NPN NO (sinking) output to an STM32 di
 | Minimum sensor-to-sensor spacing | Not recorded |
 | Metal-free zone around sensing face | Not recorded |
 
-## Input conditioning (24 V sensor to 3.3 V STM32 input)
+## Input interface (24 V sensor to CobraPin 3.3 V input)
 
-The NPN output only sinks to GND when a target is present, so with a pull-up the HIGH level is set by the 3.3 V rail and no 24 V ever reaches the MCU pin. Required at the receiving (controller) board, one stage per input:
+The NPN output only sinks to ground when a target is present. No external components are fitted: each input uses the CobraPin on-board circuit and the processor pull-up, so the HIGH level is set by the 3.3 V rail.
 
-| Element | Value | Purpose |
+| Element | Location | Purpose |
 |---|---|---|
-| Pull-up, output node to 3.3 V | 4.7 kΩ | Sets HIGH; stiff enough for a long playfield run (not the STM32 weak internal pull-up) |
-| Series R, node to MCU pin | 1 kΩ | Limits injected current; protects the pin |
-| Filter cap, pin to GND | 10 nF | RC debounce/noise filter (~16 kHz corner; sensor is 1 kHz) |
-| Clamp (optional) | 3.3 V TVS/Zener at the pin | Spike margin (internal clamps + the sensor's surge absorption may suffice) |
+| Resettable fuse, in series | CobraPin | Limits fault current |
+| Clamp diodes to 3.3 V and ground | CobraPin | Holds the processor pin within the 3.3 V rail |
+| Pull-up to 3.3 V | STM32 internal (weak), enabled by OPP firmware (setting not verified) | Sets HIGH |
 
-Shared ground required: sensor 0 V (blue) to GNDREF/GND★. Firmware logic is active-LOW (target present = 0).
+Wiring: output (black) to the input pin; sensor 0 V (blue) to the ground pin (pin 5) of the same input connector; 24 V sensor supply return to the star ground. Firmware logic is active-LOW (target present = 0).
+
+## Bench checks
+
+| Check | Pass criterion | Result |
+|---|---|---|
+| Output voltage, measured before the first connection to CobraPin | Output sources no voltage, with and without a target | Not run |
+| Full cable run connected to a CobraPin input | No false triggers | Not run |

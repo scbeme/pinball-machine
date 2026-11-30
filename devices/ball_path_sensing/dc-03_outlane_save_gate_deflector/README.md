@@ -1,12 +1,12 @@
 # DC-03 Outlane save gate/deflector
 
-**Revision:** 20261106-01 · **CAD base name:** ball-path-sensing
+**Revision:** 20261129-01 · **CAD base name:** ball-path-sensing
 
 ## 1. Requirements
 
 | Tier | Qty | Requirements |
 |---|---|---|
-| Composite Mech | 2 (1 per outlane) | **Function:** Automatic ball-save: a sensor detects the ball in the outlane, MPF logic (enable/grace-period) fires a solenoid kickback to return the ball to play; no player control (replaces the earlier player-button gate concept) |
+| Composite Mech | 2 (1 per outlane) | **Function:** Automatic ball-save: a sensor detects the ball in the outlane, MPF logic (enable/grace-period) enables a solenoid kickback to return the ball to play; no player control (replaces the earlier player-button gate concept) |
 
 ## 2. Mechanical
 
@@ -16,13 +16,18 @@ Geometry and positions: CAD (`ball-path-sensing`). Mounting and bracket parts: T
 
 | Item | Design solution |
 |---|---|
-| Sensor | Triggers from the two outlane DP-18 Rollover sensors (no separate sensors); see [DP-18](../dp-18_rollover_sensor/README.md) |
+| Sensor | Triggers from the two outlane DP-18 Rollover sensors, DP-18D (left) and DP-18G (right); no separate sensors. Both are wired to CobraPin processor board 0, the board that drives the coils; see [DP-18](../dp-18_rollover_sensor/README.md) |
 | Actuator | Solenoid, kickback-style; fires on sensor trigger, subject to MPF ball-save enable/grace-period logic. Part TBD |
+| Driver | CobraPin on-board MOSFET LSGG10R085W3 (TO-252), one per coil output; 3.3 V gate drive through 100 Ω, 10 kΩ gate pulldown. Ratings not verified against a manufacturer datasheet |
+| Protection | CobraPin on-board flyback diode per coil output; coil supply (HV) pin wired |
+| Fusing | Bank fuse CobraPin F2 (DC-03A, DC-03B), rating TBD |
+| Coil terminals | Two connections per coil: coil output and bank coil supply (HV). Connector type TBD |
+| Pin assignments | [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
 | Reference | Daniele Tartaglia commercial-build reference (sensor + solenoid outlane save) |
 
 ## 4. Software
 
-See [control_logic.md](control_logic.md).
+See [draft_control_logic.md](draft_control_logic.md).
 
 ## 5. Acceptance Criteria
 
@@ -31,3 +36,4 @@ See [control_logic.md](control_logic.md).
 | Qty | 2 (1 per outlane) |
 | Solenoid part | TBD |
 | Fire pulse width and rate | TBD |
+| Bank fuse rating (CobraPin F2) | TBD |

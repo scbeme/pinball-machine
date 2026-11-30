@@ -12,6 +12,6 @@ Scaled (82%) pinball machine. A portable hybrid machine: a static playing field 
 | `dashboard/` | The dashboard app and `scan.py`, which checks names and links and derives status |
 | `.github/` | `github_workflow.md` (project workflow rules) and `workflows/` (GitHub Actions) |
 
-Names are lowercase with no spaces (only `README.md` keeps capitals). A `draft_` prefix on a file or folder means In Progress; an `interim_` prefix marks a drawing that is not a deliverable.
+Names are lowercase with no spaces (only `README.md` keeps capitals). A `draft_` prefix on a file or folder means In Progress; an `interim_` prefix marks a drawing or photo that is not a deliverable.
 
 Project workflow rules: [`.github/github_workflow.md`](.github/github_workflow.md)

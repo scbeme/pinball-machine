@@ -1,6 +1,6 @@
 # Lights — common components (DP-31 to DP-41)
 
-**Revision:** 20261118-01 · **CAD base name:** light (variants: light-recessed, light-post)
+**Revision:** 20261129-01 · **CAD base name:** light (variants: light-recessed, light-post)
 
 ## 1. Requirements
 
@@ -28,8 +28,9 @@ Geometry is defined by CAD (Scott's STEP export, 2026-11-14; not stored in the r
 |---|---|
 | LED | BTF-LIGHTING WS2812B, 10 mm, 5 V disk |
 | Connection | Female-header connector |
-| Data in / out | DIN from the previous LED's DOUT (first LED of each group from its controller board Neopixel output, 5 V via the board's level shifter); DOUT to the next LED's DIN |
-| Data topology | 3 LED groups, one per controller board (the design uses 3 controller boards). Each group is one daisy chain on that board's Neopixel output (PB15 to J6) |
+| Data in / out | DIN from the previous LED's DOUT (first LED of each group from a controller NeoPixel output, see Data topology); DOUT to the next LED's DIN |
+| Data topology | 3 LED groups, each one daisy chain: group 1 on DP-28A CobraPin J11 (processor board 0), group 2 on J12 (processor board 1), group 3 on the DP-28B expansion board, output TBD |
+| Level shifting | Groups 1 and 2: CobraPin on-board level translator (3.3 V to 5 V) and 68 Ω series resistor to J11 and J12; the translator 5 V supply is the processor board's USB-powered 5 V pin (from the design files; not verified on the board). Group 3: TBD, pending the expansion board output voltage |
 | Schematic | [draft_schematic.svg](draft_schematic.svg) (single WS2812B LED) |
 
 **WS2812B disk specifications (BTF-LIGHTING WS2812BLEDW-W100pcs)**
@@ -58,7 +59,7 @@ Source: Amazon listing "Product information" and "Parameter Table" (ASIN B01DC0J
 | White brightness | 1750 lumens. Basis not stated; not used in the design | Unverified |
 | Per-LED current at full white | 60 mA design value (not from the listing) | Unverified |
 | Per-LED decoupling capacitor | 0.1 µF per assembly (Scott; part number and type not recorded). Whether the disk board includes one: Not recorded | Unverified |
-| Data-line series resistor | Not recorded | TBD |
+| Data-line series resistor | 68 Ω on CobraPin ahead of J11 and J12; group 3 TBD | Unverified |
 | Supply voltage range, data input thresholds, data rate, bit timing, reset time, absolute maximum input voltage | Not in the listing | TBD |
 | Disk diameter and thickness | Not in the listing (CAD uses Ø9.5 mm × 2.6 mm on a 1.2 mm PCB) | TBD |
 
@@ -114,17 +115,18 @@ Source: seller listing and drawings (Amazon, "2.54mm 0.1" Pitch PCB Mount Screw 
 | Terminal use | One 4-position block per LED node. The 5V position takes both the incoming and outgoing 5V wires; the GND position takes both the incoming and outgoing GND wires | Scott |
 | Wire size at the terminal | 22 AWG for 5V and GND (largest that fits two per opening) | Unverified, pending test fit |
 | DIN / DOUT wire | 24–26 AWG | Unverified |
-| Drop budget | 0.25 V round trip from the 5.0 V rail to any LED. Reason: VI maximum is VDD + 0.5 V (Worldsemi chip reference; unverified for the disk). The 74AHCT125N drives data at 5.0 V | Unverified |
+| Drop budget | 0.25 V round trip from the 5.0 V rail to any LED. Reason: VI maximum is VDD + 0.5 V (Worldsemi chip reference; unverified for the disk). Data is driven at the processor board 5 V level | Unverified |
 | Current entering a segment | LEDs downstream × 60 mA design value (for example 30 LEDs = 1.8 A) | Unverified |
 | LEDs downstream of any terminal | 30 or fewer, so pass-through current stays at or below the 2 A design limit per pin | Unverified |
 | Segment limit, 22 AWG | 2.4 A·m for the 0.25 V drop budget | Unverified |
-| Group count | 3, one per controller board | Scott |
+| Group count | 3: two on DP-28A CobraPin (J11, J12), one on the DP-28B expansion board | Scott |
 | LEDs per group | About 34 (101 to 103 LEDs divided by 3); exact balance TBD | Unverified |
-| 5V feed points per group | At least 2: a head feed plus one mid-group injection, so no segment carries more than 30 LEDs downstream (34 LEDs at 60 mA is 2.04 A, over the 2 A per-pin design limit). Feed locations TBD | Unverified |
+| 5V feed points per group | At least 2: a head feed (J11 or J12 for groups 1 and 2) plus one mid-group injection from J14 (fused by F4; J14 pin rating 7 A per MPF CobraPin documentation), so no segment carries more than 30 LEDs downstream (34 LEDs at 60 mA is 2.04 A, over the 2 A per-pin design limit). Group 3 feed and all feed locations TBD | Unverified |
 | Feeder wire size | TBD (an 18 AWG feeder cannot share an opening with a second wire) | TBD |
-| Group-to-board assignment | TBD (each group to be a physical region; assignment by device group DP-31 to DP-41 TBD) | TBD |
+| Group-to-output assignment (J11, J12, expansion) | TBD (each group to be a physical region; assignment by device group DP-31 to DP-41 TBD) | TBD |
 | Chain order within each group | TBD | TBD |
-| MPF/OPP light numbering across 3 boards | TBD (forum examples show card-based numbering such as 1-0-0; not verified against OPP documentation) | Unverified |
+| MPF light numbering | J11: 0-0-0 upward; J12: 1-0-0 upward (MPF CobraPin documentation). Expansion board: TBD | Unverified |
+| CobraPin F4 load | About 6.2 A if all 103 LEDs run full white through F4 (103 × 60 mA, calculated). Fuse rating TBD; fuse holder 10 A | Unverified |
 | Firmware brightness cap | TBD | TBD |
 
 ## 4. Software

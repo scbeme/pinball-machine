@@ -1,6 +1,6 @@
 # Drop Targets — Common Components
 
-**Revision:** 20261124-01 · Header added 2026-11-21; A3144 alternate Hall sensor design added 2026-11-24 (Scott approved in chat)
+**Revision:** 20261129-01 · CobraPin controller connections; coil board removed
 
 **Applies to:** DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)
 
@@ -11,7 +11,7 @@
 | Item | Value |
 |---|---|
 | Function | Target drops on a ball hit; resets via a solenoid-driven lifter arm |
-| Supply | Sensors 5 V (P-06) through the Hall board; solenoids 24 V (P-02) |
+| Supply | Sensors 5 V (P-06, fuse F_5V_LOGIC) through the Hall board; solenoids 24 V (P-02) switched by the CobraPin coil outputs |
 | Sensor | Melexis US5781LUA-AAA-000-BU Hall-effect switch (TO-92), one per blade, in the bracket floor; ~2 mm nominal flush gap; one Hall board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). The US5781 design is the preferred design; a generic A3144 alternate design is defined under Alternate Hall sensor design (A3144). Both designs use the 5 V supply (P-06) |
 | Magnet position | In the blade bottom tab, south pole toward the sensor branded face |
 | Actuator | JF-1039B, 12 V-rated, 10 mm stroke, push-pull; solenoids lift through one common rod and share the load equally |
@@ -23,8 +23,19 @@
 | Return spring (catalog data) | McMaster-Carr 9665K84 cut-to-length extension spring: 302 stainless steel, 0.25" OD, 0.015" wire, 20" stock; catalog minimum load 0.04 lb, rate 0.004 lbf/in at 20". Cut length per device |
 | Spring attachment | 3D-printed cutout pegs; spring end loops slip over the pegs; peg positions follow the actual spring length |
 | Forward bias | [Stainless cable tie](../../../system/system_common_components/houocon_stainless_cable_tie.md), cantilever flexure acting on blade near lip height; target 0.03–0.05 lbf forward force |
-| Protection | 1N4007, one per solenoid, across its own coil on the coil board; band toward +24 V |
-| Coil termination | Coil board at the solenoid end of the bracket, away from the Hall board; one terminal connector, type TBD (TERM 1 = +24 V shared by all solenoids; TERM 2 onward = one DRAIN terminal per solenoid, each to the drain of that solenoid's own MOSFET); solenoid circuits (solenoid, diode, DRAIN terminal) are added or removed to match the device |
+| Protection | CobraPin on-board flyback diode on each coil output; no diode at the solenoid. The wire to the supply (HV) pin of the same connector is mandatory: [Coil flyback](../../../system/system_common_components/README.md) |
+| Coil termination | Terminal connector at the solenoid end of the bracket, away from the Hall board; no diodes; type TBD. TERM 1 = bank supply (HV), shared by all solenoids; TERM 2 onward = one coil output per solenoid. Solenoids and output terminals are added or removed to match the device |
+
+## Controller connections
+
+Pin assignments: [Electrical Master I/O map](../../../system/electrical_master.md#io-map).
+
+| Connection | Requirement |
+|---|---|
+| Coil outputs and supply | DP-28A CobraPin bank C (J8). The J8 supply (HV) pin is shared by DC-05, DC-06 and DC-07; distribution wiring TBD |
+| Sensor outputs | CobraPin switch inputs J3 and J4, one input per Hall output; STM32 internal pull-up (setting not verified); no external conditioning |
+| Sensor ground | Hall board GND to the ground pin (pin 5) of its input connector; 5 V supply return connection point TBD |
+| Sensor supply | 5 V from fuse F_5V_LOGIC |
 
 ## Magnet and Hall switch specifications
 
@@ -80,15 +91,15 @@ Reason for the different D1: the A3144 operating supply minimum is 4.5 V, above 
 | Magnet (DC-07) | Generic 4×4 mm rare-earth | Amazon | None |
 | Solenoid | JF-1039B, coil about 5.2–5.4 Ω | Not recorded | None; no manufacturer datasheet |
 | Return spring | McMaster-Carr 9665K84 | McMaster-Carr | [9665K84](https://www.mcmaster.com/9665K84/) |
-| Diode (coil board D, Hall board D1) | 1N4007 (1N4001 acceptable substitute on the Hall board) | Not recorded | [Vishay 1N4001–1N4007](https://www.vishay.com/docs/88503/1n4001.pdf) |
+| Diode (Hall board D1) | 1N4007 (1N4001 acceptable substitute on the Hall board) | Not recorded | [Vishay 1N4001–1N4007](https://www.vishay.com/docs/88503/1n4001.pdf) |
 | Hall-effect switch (A3144 alternate design) | Generic A3144 (TO-92); ALLECIN ALL-3144 | Amazon | [Allegro A3141–A3144](https://www.allegromicro.com/~/media/Files/Datasheets/A3141-2-3-4-Datasheet.ashx) (manufacturer datasheet for the A3144 device type; the generic part is not verified against it) |
 | Diode (Hall board D1, A3144 alternate design) | 1N5817 (DO-41, 20 V) | Not recorded | [onsemi 1N5817–1N5819](https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf) |
 | Hall board connector J1 | 9-position screw terminal, 5.08 mm pitch | Not recorded | None |
-| Coil board connector TERM | Type TBD | — | — |
+| Coil terminal connector TERM | Type TBD | — | — |
 
 ## Schematics
 
-Interim drawings, not deliverables. Each of DC-05, DC-06 and DC-07 gets its own KiCad schematic (Hall and solenoid circuits, connector pin assignments); KiCad work not started.
+Interim drawing, not a deliverable. Each of DC-05, DC-06 and DC-07 gets its own KiCad schematic (Hall and solenoid circuits, connector pin assignments); KiCad work not started.
 
 ### Hall board (5 V, 7 channels)
 
@@ -114,22 +125,3 @@ One board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). Chann
 | J1 | 1 | 9-position screw terminal, 5.08 mm pitch | 1 = +5V, 2 = GND, 3–9 = OUT1–OUT7 |
 
 Alternate A3144 design: U1–U7 are A3144 sensors (same pins) and D1 is a 1N5817 (band on the sensor side); everything else is unchanged. The interim drawing above shows the preferred US5781 design.
-
-### Coil board (generic)
-
-One drawing serves all three drop targets; the number of solenoid circuits is set per device. Three solenoid circuits are shown.
-
-![Coil board schematic](interim_coil_board_schematic.svg)
-
-| Net | Connects |
-|---|---|
-| +24V | TERM 1, top lead of SOL A, SOL B and SOL C, DA, DB and DC bands |
-| DRAIN A | TERM 2, SOL A bottom lead, DA anode; to the drain of solenoid A's own MOSFET |
-| DRAIN B | TERM 3, SOL B bottom lead, DB anode; to the drain of solenoid B's own MOSFET |
-| DRAIN C | TERM 4, SOL C bottom lead, DC anode; to the drain of solenoid C's own MOSFET |
-
-| Part | Qty | Value | Notes |
-|---|---|---|---|
-| TERM 1–4 | 4 | Terminal connector, type TBD | 1 = +24V, 2 = DRAIN A, 3 = DRAIN B, 4 = DRAIN C |
-| DA, DB, DC | 3 | 1N4007 | One per solenoid, across its own coil; band toward +24V |
-| SOL A, SOL B, SOL C | 3 | JF-1039B | Coil about 5.2–5.4 Ω |
