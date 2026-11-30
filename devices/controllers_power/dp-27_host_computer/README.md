@@ -85,4 +85,4 @@ Any failure → return via eBay within window.
 
 ## 6. Open items
 
-See Open Items in the current session notes.
+None in session notes. Burn-in on receipt and OS selection carried in this document only.

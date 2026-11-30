@@ -10,8 +10,6 @@
 | OI-01 | Move DC-07 Drop target 4-blade (inline) Hall perf board fire LED downstream of D1 | Scott | Open | — |
 | OI-03 | Submit the SweetLED expansion board documentation request on the Pinside forum, 2026-12-02 | Scott | Open | — |
 | OI-08 | Update the solenoid heating test rig and test card for CobraPin | Claude | Closed | — |
-| OI-10 | DP-27 Host computer burn-in test on receipt (per device README section 5), within 14-day eBay return window | Scott | Open | DP-27 unit arrival |
-| OI-11 | DP-27 Host computer OS selection: Windows 11 Home (as installed), Ubuntu lightweight variant, or Linux Mint. Deferred to installation phase; decision after MPF + GMC integration testing | Scott | Open | OI-10 |
 
 ## 2. Session scope
 
@@ -37,7 +35,7 @@ System-level design: solenoid heating test card for CobraPin, coil stuck-on prot
 | Solenoid heating test card and rig drawing revised for CobraPin; DC-04 hold pattern wording | PR #66 · v2026.11.30.1 |
 | DC-05 test card and circuit drawing added | PR #67 · v2026.11.30.2 |
 | DP-27 Host computer: requirements, part selection (Beelink Mini S12 N95), procurement, burn-in plan, OS deferral — `devices/controllers_power/dp-27_host_computer/README.md` added; `system/machine_master.md` linked (rev 20261130-01) | PR TBD |
-| Open Items: OI-04, OI-05, OI-06, OI-07 and OI-09 deleted; OI-08 closed; OI-10 and OI-11 added | — |
+| Open Items: OI-04, OI-05, OI-06, OI-07 and OI-09 deleted; OI-08 closed | — |
 
 ## 5. Limits and deferred items
 
