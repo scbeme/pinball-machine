@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-03 · **Date:** 2026-11-29
+**Revision:** 20261129-04 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -154,8 +154,8 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 5 | GND | — | ground |
 | 6 | 0-0-8 | A15 | DC-01B Pop bumper switch |
 | 7 | 0-0-9 | B3 | DC-01C Pop bumper switch |
-| 8 | 0-0-10 | B4 | DC-02A-sw1 Slingshot L switch 1 |
-| 9 | 0-0-11 | B5 | DC-02A-sw2 Slingshot L switch 2 |
+| 8 | 0-0-10 | B4 | DC-02A-sw1, -sw2 Slingshot L switches (parallel) |
+| 9 | 0-0-11 | B5 | spare |
 
 **J2: board 0**
 
@@ -163,8 +163,8 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 |---|---|---|---|
 | 1 | 0-0-27 | A7 | DP-24B Rebound switch |
 | 2 | 0-0-26 | A6 | DP-24A Rebound switch |
-| 3 | 0-0-25 | A5 | DC-02B-sw2 Slingshot R switch 2 |
-| 4 | 0-0-24 | A4 | DC-02B-sw1 Slingshot R switch 1 |
+| 3 | 0-0-25 | A5 | spare |
+| 4 | 0-0-24 | A4 | DC-02B-sw1, -sw2 Slingshot R switches (parallel) |
 | 5 | GND | — | ground |
 | 6 | 0-0-19 | C15 | DP-20R Programmable button R |
 | 7 | 0-0-18 | C14 | DP-20L Programmable button L |
@@ -253,15 +253,15 @@ Input and coil are on processor board 0.
 |---|---|
 | DP-09L Flipper button L (switch 0-0-1) | DC-04A Flipper upper-L (coil 0-0-8), DC-04B Flipper lower-L (coil 0-0-1) |
 | DP-09R Flipper button R (switch 0-0-2) | DC-04C Flipper lower-R (coil 0-0-9) |
-| DC-02A-sw1, -sw2 (switches 0-0-10, 0-0-11) | DC-02A Slingshot L (coil 0-0-2) |
-| DC-02B-sw1, -sw2 (switches 0-0-24, 0-0-25) | DC-02B Slingshot R (coil 0-0-3) |
+| DC-02A-sw1, -sw2 in parallel (switch 0-0-10) | DC-02A Slingshot L (coil 0-0-2) |
+| DC-02B-sw1, -sw2 in parallel (switch 0-0-24) | DC-02B Slingshot R (coil 0-0-3) |
 | DC-01A, B, C switches (switches 0-0-3, 0-0-8, 0-0-9) | DC-01A, B, C Pop bumper (coils 0-0-10, 0-0-11, 0-0-12) |
 
 ### Spare pins
 
 | Board | Spare inputs | Spare coil outputs |
 |---|---|---|
-| DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
+| DP-28A board 0 | 0-0-11, 0-0-25 (2) | 0-0-6, 0-0-7, 0-0-15 (3) |
 | DP-28A board 1 | none | none |
 | DP-28B | TBD | — |
 

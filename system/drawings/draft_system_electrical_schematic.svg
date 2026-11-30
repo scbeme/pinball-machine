@@ -283,7 +283,7 @@
 <text x="1200" y="1058" font-size="12" fill="#111" font-weight="bold">J1, J2 — inputs, board 0 (pin 5 ground)</text>
 <text x="1200" y="1072.5" font-size="10.5" fill="#333">DP-09L, DP-09R Flipper buttons</text>
 <text x="1200" y="1087.0" font-size="10.5" fill="#333">DC-01A, B, C Pop bumper switches</text>
-<text x="1200" y="1101.5" font-size="10.5" fill="#333">DC-02A-sw1, -sw2, DC-02B-sw1, -sw2 Slingshot switches</text>
+<text x="1200" y="1101.5" font-size="10.5" fill="#333">DC-02A, B Slingshot switches (each pair in parallel)</text>
 <text x="1200" y="1116.0" font-size="10.5" fill="#333">DP-24A, B Rebound switches; DP-12 Start button</text>
 <text x="1200" y="1130.5" font-size="10.5" fill="#333">DP-20L, R Programmable buttons</text>
 <rect x="1190" y="1180" width="470" height="112" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
