@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-04 · **Date:** 2026-11-29
+**Revision:** 20261129-05 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -286,3 +286,4 @@ Input and coil are on processor board 0.
 - C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
 - A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.
 - OPP firmware version 3.0.0.1 compatibility with CobraPin is not verified.
+- LED data from J11 and J12 may be driven while the LED 5 V supply is off (each on-board level translator is powered from its processor board's USB 5 V); not evaluated.
