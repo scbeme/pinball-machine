@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261130-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261130-02 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -16,7 +16,7 @@
 | Jumpers | JP9 open (surge-limiter thermistor TH1 active). JP10 and JP11 open (relay output J15 not used) |
 | Coil flyback | On-board diode per coil output; no diode at the coil. The wire to the supply (HV) pin of the same connector is mandatory: [Coil flyback](../../../system/system_common_components/README.md) |
 | Grounds | Single star ground at the CobraPin board ground: [Electrical Master](../../../system/electrical_master.md#grounding-architecture) |
-| Board identification | Each processor board is identified by its serial number (board 0 = serial 0, board 1 = serial 1), verified before coil power is connected |
+| Board identification | Each processor board is identified by its serial number (board 0 = serial 0, board 1 = serial 1). Verified with J9 unplugged and the capacitors discharged, at setup and after any processor board is replaced, reflashed or removed from its socket |
 | Wiring | Coil wire: Electrical Master. Connector mating parts TBD |
 
 ## 2. Mechanical
