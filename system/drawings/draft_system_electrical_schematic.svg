@@ -76,23 +76,18 @@
 <text x="746.0" y="172" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
 <text x="810" y="217" font-size="10" fill="#c0392b" font-weight="bold">+24V_COIL</text>
 <circle cx="900" cy="225" r="3.2" fill="#c0392b"/>
-<polyline points="900,225 900,321" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6 4"/>
-<rect x="822" y="322" width="190" height="62" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="900,225 900,321" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<rect x="822" y="322" width="190" height="66" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
 <text x="832" y="340" font-size="12" fill="#111" font-weight="bold">P-04 bleeder + charge LED</text>
-<text x="832" y="355" font-size="11" fill="#333">posted wait-time label</text>
-<text x="832" y="370" font-size="11" fill="#333">value, connection point TBD</text>
+<text x="832" y="355" font-size="11" fill="#333">across J9 +24 V and GND</text>
+<text x="832" y="370" font-size="11" fill="#333">wait-time label; values TBD</text>
 <rect x="1016" y="344" width="52" height="16" rx="8" fill="#b03a2e"/>
 <text x="1042.0" y="356" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
-<polyline points="900,384 900,396" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="891.0,396 909.0,396" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="894.0,401 906.0,401" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="897.0,406 903.0,406" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="914" y="406" font-size="10" fill="#111" font-weight="bold">GND★</text>
-<rect x="590" y="396" width="210" height="52" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="600" y="414" font-size="12" fill="#111" font-weight="bold">P-03 bulk filter capacitor</text>
-<text x="600" y="429" font-size="11" fill="#333">value and location TBD</text>
-<rect x="742" y="426" width="52" height="16" rx="8" fill="#b03a2e"/>
-<text x="768.0" y="438" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
+<polyline points="900,388 900,400" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="891.0,400 909.0,400" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="894.0,405 906.0,405" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="897.0,410 903.0,410" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="914" y="410" font-size="10" fill="#111" font-weight="bold">GND★</text>
 <rect x="860" y="424" width="230" height="66" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="870" y="442" font-size="12" fill="#111" font-weight="bold">Rail-current stuck-on detect</text>
 <text x="870" y="457" font-size="11" fill="#333">implementation TBD</text>
@@ -107,7 +102,7 @@
 <polyline points="550,225 550,540" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <rect x="590" y="533" width="46" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="590,540 636,540" fill="none" stroke="#c0392b" stroke-width="1.2"/>
-<text x="613" y="527" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F8</text>
+<text x="613" y="527" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F_SENS</text>
 <text x="613" y="561" font-size="10" fill="#555" text-anchor="middle">rating TBD</text>
 <rect x="587" y="496" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="613.0" y="508" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
@@ -182,7 +177,7 @@
 <text x="1144" y="360" font-size="10" fill="#111" font-weight="bold">GND★</text>
 <rect x="1360" y="234" width="150" height="50" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="1370" y="252" font-size="12" fill="#111" font-weight="bold">2 × 10,000 µF</text>
-<text x="1370" y="266" font-size="10" fill="#333">+ bank LEDs</text>
+<text x="1370" y="266" font-size="10" fill="#333">bulk filter; bank LEDs</text>
 <polyline points="1190,225 1210,225 1210,233" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1340,259 1359,259" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1510,259 1530,259 1530,695" fill="none" stroke="#c0392b" stroke-width="1.6"/>
@@ -269,7 +264,7 @@
 <text x="2198.0" y="779" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
 <rect x="1190" y="790" width="320" height="106" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="1200" y="808" font-size="12" fill="#111" font-weight="bold">J15 — relay control, board 1</text>
-<text x="1200" y="822.5" font-size="10.5" fill="#333">pin 1: +5 V</text>
+<text x="1200" y="822.5" font-size="10.5" fill="#333">pin 1: +5 V (processor board, USB)</text>
 <text x="1200" y="837.0" font-size="10.5" fill="#333">pin 2: 1-0-1 K1 control (JP10 firmware)</text>
 <text x="1200" y="851.5" font-size="10.5" fill="#333">pin 3: not used (JP11 open)</text>
 <text x="1200" y="866.0" font-size="10.5" fill="#333">pin 4: GND</text>
@@ -351,10 +346,10 @@
 <text x="82" y="1396" font-size="11.5" fill="#111">F_AC, DP-13, chassis earth bond, GFCI: whole machine</text>
 <rect x="20" y="1408" width="52" height="16" rx="8" fill="#b03a2e"/>
 <text x="46.0" y="1420" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 1</text>
-<text x="82" y="1420" font-size="11.5" fill="#111">F_MAIN, K1, rail-current detect, bulk capacitor + bleeder: 24 V coil rail</text>
+<text x="82" y="1420" font-size="11.5" fill="#111">F_MAIN, K1, rail-current detect, bleeder: 24 V coil rail</text>
 <rect x="20" y="1432" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="46.0" y="1444" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
-<text x="82" y="1444" font-size="11.5" fill="#111">CobraPin F1–F4, F8, F_5V_LOGIC, F_5V_LED: one branch each</text>
+<text x="82" y="1444" font-size="11.5" fill="#111">CobraPin F1–F4, F_SENS, F_5V_LOGIC, F_5V_LED: one branch each</text>
 <rect x="20" y="1456" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="46.0" y="1468" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
 <text x="82" y="1468" font-size="11.5" fill="#111">Device fail-safe: gate pulldown, flyback diode, input fuse + clamp, LEDs off without 5 V, star ground</text>
@@ -374,7 +369,7 @@
 <rect x="20" y="1617" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1630.5" font-size="10.5" fill="#111">+24V</text>
 <text x="136" y="1630.5" font-size="10.5" fill="#111">Supply output</text>
-<text x="366" y="1630.5" font-size="10.5" fill="#111">DP-29 → F_MAIN and F8</text>
+<text x="366" y="1630.5" font-size="10.5" fill="#111">DP-29 → F_MAIN and F_SENS</text>
 <rect x="20" y="1636" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1649.5" font-size="10.5" fill="#111">+24V_COIL</text>
 <text x="136" y="1649.5" font-size="10.5" fill="#111">Switched coil rail, wire gauge TBD</text>
@@ -390,7 +385,7 @@
 <rect x="20" y="1693" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1706.5" font-size="10.5" fill="#111">+24V_SENS</text>
 <text x="136" y="1706.5" font-size="10.5" fill="#111">Sensor feed, not cut by K1</text>
-<text x="366" y="1706.5" font-size="10.5" fill="#111">F8 → inductive sensors x10</text>
+<text x="366" y="1706.5" font-size="10.5" fill="#111">F_SENS → inductive sensors x10</text>
 <rect x="20" y="1712" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1725.5" font-size="10.5" fill="#111">+5V_LOGIC</text>
 <text x="136" y="1725.5" font-size="10.5" fill="#111">5 V logic</text>
@@ -438,12 +433,12 @@
 <text x="1216" y="1649.5" font-size="10.5" fill="#111">1</text>
 <text x="1286" y="1649.5" font-size="10.5" fill="#111">Part and rating TBD</text>
 <rect x="780" y="1655" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
-<text x="786" y="1668.5" font-size="10.5" fill="#111">P-03 / P-04</text>
-<text x="966" y="1668.5" font-size="10.5" fill="#111">Bulk capacitor / bleeder + charge LED</text>
-<text x="1216" y="1668.5" font-size="10.5" fill="#111">—</text>
-<text x="1286" y="1668.5" font-size="10.5" fill="#111">Values TBD</text>
+<text x="786" y="1668.5" font-size="10.5" fill="#111">P-04</text>
+<text x="966" y="1668.5" font-size="10.5" fill="#111">Bleeder + charge LED</text>
+<text x="1216" y="1668.5" font-size="10.5" fill="#111">1</text>
+<text x="1286" y="1668.5" font-size="10.5" fill="#111">Across J9; values TBD</text>
 <rect x="780" y="1674" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
-<text x="786" y="1687.5" font-size="10.5" fill="#111">F8, F_5V_LOGIC, F_5V_LED</text>
+<text x="786" y="1687.5" font-size="10.5" fill="#111">F_SENS, F_5V_LOGIC, F_5V_LED</text>
 <text x="966" y="1687.5" font-size="10.5" fill="#111">Circuit fuses</text>
 <text x="1216" y="1687.5" font-size="10.5" fill="#111">3</text>
 <text x="1286" y="1687.5" font-size="10.5" fill="#111">Ratings TBD</text>

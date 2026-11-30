@@ -1,409 +1,628 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1010" width="1900" height="1010" font-family="Arial, Helvetica, sans-serif" font-size="11"><rect width="1900" height="1010" fill="#fff"/>
-<text x="20" y="22" font-size="14" font-weight="bold" fill="#1a1a1a">controller-board OPP Solenoid, Neopixel &amp; Switches Board, Rev 1.1 (12 Jun 2026), as used — with pin map. All 3 boards (DP-28A to DP-28C) are identical hardware.</text>
-<text x="20" y="38" font-size="11" fill="#555">Same net name = same net. Yellow flag = signal net; blue flag = power/ground net. On each J100 pin: pin no. + GPIO inside the socket; LQFP48 pin / timer output / 5 V tolerance beside it (pin data per ST DS5319 Rev 20 Table 5).</text>
-<rect x="420" y="100" width="230" height="458" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="535.0" y="118" text-anchor="middle" font-weight="bold" font-size="12">J100 Blue Pill socket</text><text x="535.0" y="132" text-anchor="middle" font-size="9">STM32F103C8T6 (KiCad: YAAJ_BluePill_SWD_2)</text>
-<line x1="410" y1="160" x2="420" y2="160" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="164" font-size="10">1  PB12</text>
-<polygon points="410,160 403,152.5 376,152.5 376,167.5 403,167.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="163.5" text-anchor="middle" font-size="10" font-weight="bold">Sw1</text>
-<text x="320" y="163.5" text-anchor="end" font-size="9" fill="#555">LQFP25 · 5 V tol.</text>
-<line x1="410" y1="182" x2="420" y2="182" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="186" font-size="10">2  PB13</text>
-<polygon points="410,182 403,174.5 376,174.5 376,189.5 403,189.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="185.5" text-anchor="middle" font-size="10" font-weight="bold">Sw2</text>
-<text x="320" y="185.5" text-anchor="end" font-size="9" fill="#555">LQFP26 · 5 V tol.</text>
-<line x1="410" y1="204" x2="420" y2="204" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="208" font-size="10">3  PB14</text>
-<polygon points="410,204 403,196.5 376,196.5 376,211.5 403,211.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="207.5" text-anchor="middle" font-size="10" font-weight="bold">Sw3</text>
-<text x="320" y="207.5" text-anchor="end" font-size="9" fill="#555">LQFP27 · 5 V tol.</text>
-<line x1="410" y1="226" x2="420" y2="226" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="230" font-size="10">4  PB15</text>
-<polygon points="410,226 403,218.5 372,218.5 372,233.5 403,233.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="229.5" text-anchor="middle" font-size="10" font-weight="bold">Neo3</text>
-<text x="320" y="229.5" text-anchor="end" font-size="9" fill="#555">LQFP28 · 5 V tol.</text>
-<line x1="410" y1="248" x2="420" y2="248" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="252" font-size="10">5  PA8</text>
-<polygon points="410,248 403,240.5 372,240.5 372,255.5 403,255.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="251.5" text-anchor="middle" font-size="10" font-weight="bold">sol1</text>
-<text x="320" y="251.5" text-anchor="end" font-size="9" fill="#555">LQFP29 · TIM1_CH1 · 5 V tol.</text>
-<line x1="410" y1="270" x2="420" y2="270" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="274" font-size="10">6  PA9</text>
-<polygon points="410,270 403,262.5 372,262.5 372,277.5 403,277.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="273.5" text-anchor="middle" font-size="10" font-weight="bold">sol2</text>
-<text x="320" y="273.5" text-anchor="end" font-size="9" fill="#555">LQFP30 · TIM1_CH2 · 5 V tol.</text>
-<line x1="410" y1="292" x2="420" y2="292" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="296" font-size="10">7  PA10</text>
-<polygon points="410,292 403,284.5 372,284.5 372,299.5 403,299.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="295.5" text-anchor="middle" font-size="10" font-weight="bold">sol3</text>
-<text x="320" y="295.5" text-anchor="end" font-size="9" fill="#555">LQFP31 · TIM1_CH3 · 5 V tol.</text>
-<line x1="410" y1="314" x2="420" y2="314" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="318" font-size="10">8  PA11</text>
-<circle cx="406" cy="314" r="3" fill="#fff" stroke="#888"/><text x="398" y="317.5" text-anchor="end" font-size="9" fill="#777">NC</text>
-<line x1="410" y1="336" x2="420" y2="336" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="340" font-size="10">9  PA12</text>
-<circle cx="406" cy="336" r="3" fill="#fff" stroke="#888"/><text x="398" y="339.5" text-anchor="end" font-size="9" fill="#777">NC</text>
-<line x1="410" y1="358" x2="420" y2="358" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="362" font-size="10">10  PA15</text>
-<polygon points="410,358 403,350.5 376,350.5 376,365.5 403,365.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="361.5" text-anchor="middle" font-size="10" font-weight="bold">Sw4</text>
-<text x="320" y="361.5" text-anchor="end" font-size="9" fill="#555">LQFP38 · 5 V tol.</text>
-<line x1="410" y1="380" x2="420" y2="380" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="384" font-size="10">11  PB3</text>
-<polygon points="410,380 403,372.5 376,372.5 376,387.5 403,387.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="383.5" text-anchor="middle" font-size="10" font-weight="bold">Sw5</text>
-<text x="320" y="383.5" text-anchor="end" font-size="9" fill="#555">LQFP39 · 5 V tol.</text>
-<line x1="410" y1="402" x2="420" y2="402" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="406" font-size="10">12  PB4</text>
-<polygon points="410,402 403,394.5 376,394.5 376,409.5 403,409.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="405.5" text-anchor="middle" font-size="10" font-weight="bold">Sw6</text>
-<text x="320" y="405.5" text-anchor="end" font-size="9" fill="#555">LQFP40 · 5 V tol.</text>
-<line x1="410" y1="424" x2="420" y2="424" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="428" font-size="10">13  PB5</text>
-<polygon points="410,424 403,416.5 376,416.5 376,431.5 403,431.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="389.5" y="427.5" text-anchor="middle" font-size="10" font-weight="bold">Sw7</text>
-<text x="320" y="427.5" text-anchor="end" font-size="9" fill="#555">LQFP41 · 3.3 V only</text>
-<line x1="410" y1="446" x2="420" y2="446" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="450" font-size="10">14  PB6</text>
-<polygon points="410,446 403,438.5 372,438.5 372,453.5 403,453.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="449.5" text-anchor="middle" font-size="10" font-weight="bold">sol4</text>
-<text x="320" y="449.5" text-anchor="end" font-size="9" fill="#555">LQFP42 · TIM4_CH1 · 5 V tol.</text>
-<line x1="410" y1="468" x2="420" y2="468" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="472" font-size="10">15  PB7</text>
-<polygon points="410,468 403,460.5 372,460.5 372,475.5 403,475.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="471.5" text-anchor="middle" font-size="10" font-weight="bold">sol5</text>
-<text x="320" y="471.5" text-anchor="end" font-size="9" fill="#555">LQFP43 · TIM4_CH2 · 5 V tol.</text>
-<line x1="410" y1="490" x2="420" y2="490" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="494" font-size="10">16  PB8</text>
-<polygon points="410,490 403,482.5 372,482.5 372,497.5 403,497.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="493.5" text-anchor="middle" font-size="10" font-weight="bold">sol6</text>
-<text x="320" y="493.5" text-anchor="end" font-size="9" fill="#555">LQFP45 · TIM4_CH3 · 5 V tol.</text>
-<line x1="410" y1="512" x2="420" y2="512" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="516" font-size="10">17  PB9</text>
-<polygon points="410,512 403,504.5 372,504.5 372,519.5 403,519.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="387.5" y="515.5" text-anchor="middle" font-size="10" font-weight="bold">sol7</text>
-<text x="320" y="515.5" text-anchor="end" font-size="9" fill="#555">LQFP46 · TIM4_CH4 · 5 V tol.</text>
-<line x1="410" y1="534" x2="420" y2="534" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="538" font-size="10">18  5V</text>
-<circle cx="406" cy="534" r="3" fill="#fff" stroke="#888"/><text x="398" y="537.5" text-anchor="end" font-size="9" fill="#777">NC</text>
-<line x1="410" y1="556" x2="420" y2="556" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="560" font-size="10">19  G</text>
-<polygon points="410,556 403,548.5 358,548.5 358,563.5 403,563.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="380.5" y="559.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="410" y1="578" x2="420" y2="578" stroke="#1a1a1a" stroke-width="1.5"/><text x="428" y="582" font-size="10">20  3V3</text>
-<polygon points="410,578 403,570.5 365,570.5 365,585.5 403,585.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="384.0" y="581.5" text-anchor="middle" font-size="10" font-weight="bold">+3.3V</text>
-<line x1="650" y1="160" x2="660" y2="160" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="164" text-anchor="end" font-size="10">G  40</text>
-<polygon points="660,160 667,152.5 712,152.5 712,167.5 667,167.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="689.5" y="163.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="650" y1="182" x2="660" y2="182" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="186" text-anchor="end" font-size="10">G  39</text>
-<polygon points="660,182 667,174.5 712,174.5 712,189.5 667,189.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="689.5" y="185.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="650" y1="204" x2="660" y2="204" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="208" text-anchor="end" font-size="10">3V3  38</text>
-<polygon points="660,204 667,196.5 705,196.5 705,211.5 667,211.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="686.0" y="207.5" text-anchor="middle" font-size="10" font-weight="bold">+3.3V</text>
-<line x1="650" y1="226" x2="660" y2="226" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="230" text-anchor="end" font-size="10">NRST  37</text>
-<circle cx="664" cy="226" r="3" fill="#fff" stroke="#888"/><text x="672" y="229.5" font-size="9" fill="#777">NC</text>
-<line x1="650" y1="248" x2="660" y2="248" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="252" text-anchor="end" font-size="10">PB11  36</text>
-<polygon points="660,248 667,240.5 694,240.5 694,255.5 667,255.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="251.5" text-anchor="middle" font-size="10" font-weight="bold">R7</text>
-<text x="750" y="251.5" font-size="9" fill="#555">LQFP22 · 5 V tol.</text>
-<line x1="650" y1="270" x2="660" y2="270" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="274" text-anchor="end" font-size="10">PB10  35</text>
-<polygon points="660,270 667,262.5 694,262.5 694,277.5 667,277.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="273.5" text-anchor="middle" font-size="10" font-weight="bold">R6</text>
-<text x="750" y="273.5" font-size="9" fill="#555">LQFP21 · 5 V tol.</text>
-<line x1="650" y1="292" x2="660" y2="292" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="296" text-anchor="end" font-size="10">PB1  34</text>
-<polygon points="660,292 667,284.5 694,284.5 694,299.5 667,299.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="295.5" text-anchor="middle" font-size="10" font-weight="bold">R5</text>
-<text x="750" y="295.5" font-size="9" fill="#555">LQFP19 · 3.3 V only</text>
-<line x1="650" y1="314" x2="660" y2="314" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="318" text-anchor="end" font-size="10">PB0  33</text>
-<polygon points="660,314 667,306.5 694,306.5 694,321.5 667,321.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="317.5" text-anchor="middle" font-size="10" font-weight="bold">R4</text>
-<text x="750" y="317.5" font-size="9" fill="#555">LQFP18 · 3.3 V only</text>
-<line x1="650" y1="336" x2="660" y2="336" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="340" text-anchor="end" font-size="10">PA7  32</text>
-<polygon points="660,336 667,328.5 694,328.5 694,343.5 667,343.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="339.5" text-anchor="middle" font-size="10" font-weight="bold">R3</text>
-<text x="750" y="339.5" font-size="9" fill="#555">LQFP17 · 3.3 V only</text>
-<line x1="650" y1="358" x2="660" y2="358" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="362" text-anchor="end" font-size="10">PA6  31</text>
-<polygon points="660,358 667,350.5 694,350.5 694,365.5 667,365.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="361.5" text-anchor="middle" font-size="10" font-weight="bold">R2</text>
-<text x="750" y="361.5" font-size="9" fill="#555">LQFP16 · 3.3 V only</text>
-<line x1="650" y1="380" x2="660" y2="380" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="384" text-anchor="end" font-size="10">PA5  30</text>
-<polygon points="660,380 667,372.5 694,372.5 694,387.5 667,387.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="383.5" text-anchor="middle" font-size="10" font-weight="bold">R1</text>
-<text x="750" y="383.5" font-size="9" fill="#555">LQFP15 · 3.3 V only</text>
-<line x1="650" y1="402" x2="660" y2="402" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="406" text-anchor="end" font-size="10">PA4  29</text>
-<polygon points="660,402 667,394.5 694,394.5 694,409.5 667,409.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="405.5" text-anchor="middle" font-size="10" font-weight="bold">R0</text>
-<text x="750" y="405.5" font-size="9" fill="#555">LQFP14 · 3.3 V only</text>
-<line x1="650" y1="424" x2="660" y2="424" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="428" text-anchor="end" font-size="10">PA3  28</text>
-<polygon points="660,424 667,416.5 694,416.5 694,431.5 667,431.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="427.5" text-anchor="middle" font-size="10" font-weight="bold">C7</text>
-<text x="750" y="427.5" font-size="9" fill="#555">LQFP13 · 3.3 V only</text>
-<line x1="650" y1="446" x2="660" y2="446" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="450" text-anchor="end" font-size="10">PA2  27</text>
-<polygon points="660,446 667,438.5 694,438.5 694,453.5 667,453.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="449.5" text-anchor="middle" font-size="10" font-weight="bold">C6</text>
-<text x="750" y="449.5" font-size="9" fill="#555">LQFP12 · 3.3 V only</text>
-<line x1="650" y1="468" x2="660" y2="468" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="472" text-anchor="end" font-size="10">PA1  26</text>
-<polygon points="660,468 667,460.5 694,460.5 694,475.5 667,475.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="471.5" text-anchor="middle" font-size="10" font-weight="bold">C5</text>
-<text x="750" y="471.5" font-size="9" fill="#555">LQFP11 · 3.3 V only</text>
-<line x1="650" y1="490" x2="660" y2="490" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="494" text-anchor="end" font-size="10">PA0  25</text>
-<polygon points="660,490 667,482.5 694,482.5 694,497.5 667,497.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="493.5" text-anchor="middle" font-size="10" font-weight="bold">C4</text>
-<text x="750" y="493.5" font-size="9" fill="#555">LQFP10 · 3.3 V only</text>
-<line x1="650" y1="512" x2="660" y2="512" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="516" text-anchor="end" font-size="10">PC15  24</text>
-<polygon points="660,512 667,504.5 694,504.5 694,519.5 667,519.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="515.5" text-anchor="middle" font-size="10" font-weight="bold">C3</text>
-<text x="750" y="515.5" font-size="9" fill="#555">LQFP4 · 3.3 V only</text>
-<line x1="650" y1="534" x2="660" y2="534" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="538" text-anchor="end" font-size="10">PC14  23</text>
-<polygon points="660,534 667,526.5 694,526.5 694,541.5 667,541.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="537.5" text-anchor="middle" font-size="10" font-weight="bold">C2</text>
-<text x="750" y="537.5" font-size="9" fill="#555">LQFP3 · 3.3 V only</text>
-<line x1="650" y1="556" x2="660" y2="556" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="560" text-anchor="end" font-size="10">PC13  22</text>
-<polygon points="660,556 667,548.5 694,548.5 694,563.5 667,563.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="680.5" y="559.5" text-anchor="middle" font-size="10" font-weight="bold">C1</text>
-<text x="750" y="559.5" font-size="9" fill="#555">LQFP2 · 3.3 V only</text>
-<line x1="650" y1="578" x2="660" y2="578" stroke="#1a1a1a" stroke-width="1.5"/><text x="642" y="582" text-anchor="end" font-size="10">VBAT  21</text>
-<circle cx="664" cy="578" r="3" fill="#fff" stroke="#888"/><text x="672" y="581.5" font-size="9" fill="#777">NC</text>
-<line x1="450" y1="628" x2="450" y2="638" stroke="#1a1a1a" stroke-width="1.5"/><text x="453" y="624" font-size="9">44</text>
-<line x1="450" y1="638" x2="450" y2="660" stroke="#1a1a1a" stroke-width="1.2"/>
-<polygon points="450,660 442,668 426,668 426,686 474,686 474,668 458,668" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="450" y="680" text-anchor="middle" font-size="10" font-weight="bold">+3.3V</text>
-<line x1="510" y1="628" x2="510" y2="638" stroke="#1a1a1a" stroke-width="1.5"/><text x="513" y="624" font-size="9">43</text>
-<line x1="510" y1="638" x2="510" y2="660" stroke="#1a1a1a" stroke-width="1.2"/>
-<polygon points="510,660 502,668 486,668 486,686 534,686 534,668 518,668" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="510" y="680" text-anchor="middle" font-size="10" font-weight="bold">sol0</text>
-<text x="510" y="700" text-anchor="middle" font-size="8" fill="#555">LQFP34</text><text x="510" y="710" text-anchor="middle" font-size="8" fill="#555">5 V tol.</text>
-<line x1="570" y1="628" x2="570" y2="638" stroke="#1a1a1a" stroke-width="1.5"/><text x="573" y="624" font-size="9">42</text>
-<line x1="570" y1="638" x2="570" y2="660" stroke="#1a1a1a" stroke-width="1.2"/>
-<polygon points="570,660 562,668 546,668 546,686 594,686 594,668 578,668" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="570" y="680" text-anchor="middle" font-size="10" font-weight="bold">C0</text>
-<text x="570" y="700" text-anchor="middle" font-size="8" fill="#555">LQFP37</text><text x="570" y="710" text-anchor="middle" font-size="8" fill="#555">5 V tol.</text>
-<line x1="630" y1="628" x2="630" y2="638" stroke="#1a1a1a" stroke-width="1.5"/><text x="633" y="624" font-size="9">41</text>
-<line x1="630" y1="638" x2="630" y2="660" stroke="#1a1a1a" stroke-width="1.2"/>
-<polygon points="630,660 622,668 606,668 606,686 654,686 654,668 638,668" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="630" y="680" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<text x="420" y="734" font-size="9" fill="#555">SWD pins 41–44 (physically reversed: 44 leftmost). Unconnected: 8 (USB−), 9 (USB+), 18 (5V), 21 (VBAT), 37 (NRST)</text>
-<text x="1180" y="92" font-weight="bold" font-size="11">J1 Solenoid Switch</text><rect x="1180" y="100" width="60" height="190" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1170" y1="115" x2="1180" y2="115" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="119" font-size="10">9</text>
-<polygon points="1170,115 1163,107.5 1136,107.5 1136,122.5 1163,122.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="118.5" text-anchor="middle" font-size="10" font-weight="bold">Sw7</text>
-<line x1="1170" y1="135" x2="1180" y2="135" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="139" font-size="10">8</text>
-<polygon points="1170,135 1163,127.5 1136,127.5 1136,142.5 1163,142.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="138.5" text-anchor="middle" font-size="10" font-weight="bold">Sw6</text>
-<line x1="1170" y1="155" x2="1180" y2="155" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="159" font-size="10">7</text>
-<polygon points="1170,155 1163,147.5 1136,147.5 1136,162.5 1163,162.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="158.5" text-anchor="middle" font-size="10" font-weight="bold">Sw5</text>
-<line x1="1170" y1="175" x2="1180" y2="175" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="179" font-size="10">6</text>
-<polygon points="1170,175 1163,167.5 1136,167.5 1136,182.5 1163,182.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="178.5" text-anchor="middle" font-size="10" font-weight="bold">Sw4</text>
-<line x1="1170" y1="195" x2="1180" y2="195" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="199" font-size="10">5</text>
-<polygon points="1170,195 1163,187.5 1136,187.5 1136,202.5 1163,202.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="198.5" text-anchor="middle" font-size="10" font-weight="bold">Sw3</text>
-<line x1="1170" y1="215" x2="1180" y2="215" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="219" font-size="10">4</text>
-<polygon points="1170,215 1163,207.5 1136,207.5 1136,222.5 1163,222.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="218.5" text-anchor="middle" font-size="10" font-weight="bold">Sw2</text>
-<line x1="1170" y1="235" x2="1180" y2="235" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="239" font-size="10">3</text>
-<polygon points="1170,235 1163,227.5 1136,227.5 1136,242.5 1163,242.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="238.5" text-anchor="middle" font-size="10" font-weight="bold">Sw1</text>
-<line x1="1170" y1="255" x2="1180" y2="255" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="259" font-size="10">2</text>
-<circle cx="1166" cy="255" r="3" fill="#fff" stroke="#888"/><text x="1158" y="258.5" text-anchor="end" font-size="9" fill="#777">NC</text>
-<line x1="1170" y1="275" x2="1180" y2="275" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="279" font-size="10">1</text>
-<text x="1166" y="278.5" text-anchor="end" font-size="9" fill="#777">key</text>
-<text x="1180" y="322" font-weight="bold" font-size="11">J2 Solenoid Drive</text><rect x="1180" y="330" width="60" height="190" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1170" y1="345" x2="1180" y2="345" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="349" font-size="10">9</text>
-<polygon points="1170,345 1163,337.5 1132,337.5 1132,352.5 1163,352.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="348.5" text-anchor="middle" font-size="10" font-weight="bold">Drv8</text>
-<line x1="1170" y1="365" x2="1180" y2="365" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="369" font-size="10">8</text>
-<polygon points="1170,365 1163,357.5 1132,357.5 1132,372.5 1163,372.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="368.5" text-anchor="middle" font-size="10" font-weight="bold">Drv7</text>
-<line x1="1170" y1="385" x2="1180" y2="385" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="389" font-size="10">7</text>
-<polygon points="1170,385 1163,377.5 1132,377.5 1132,392.5 1163,392.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="388.5" text-anchor="middle" font-size="10" font-weight="bold">Drv6</text>
-<line x1="1170" y1="405" x2="1180" y2="405" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="409" font-size="10">6</text>
-<polygon points="1170,405 1163,397.5 1132,397.5 1132,412.5 1163,412.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="408.5" text-anchor="middle" font-size="10" font-weight="bold">Drv5</text>
-<line x1="1170" y1="425" x2="1180" y2="425" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="429" font-size="10">5</text>
-<text x="1166" y="428.5" text-anchor="end" font-size="9" fill="#777">key</text>
-<line x1="1170" y1="445" x2="1180" y2="445" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="449" font-size="10">4</text>
-<polygon points="1170,445 1163,437.5 1132,437.5 1132,452.5 1163,452.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="448.5" text-anchor="middle" font-size="10" font-weight="bold">Drv4</text>
-<line x1="1170" y1="465" x2="1180" y2="465" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="469" font-size="10">3</text>
-<polygon points="1170,465 1163,457.5 1132,457.5 1132,472.5 1163,472.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="468.5" text-anchor="middle" font-size="10" font-weight="bold">Drv3</text>
-<line x1="1170" y1="485" x2="1180" y2="485" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="489" font-size="10">2</text>
-<polygon points="1170,485 1163,477.5 1132,477.5 1132,492.5 1163,492.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="488.5" text-anchor="middle" font-size="10" font-weight="bold">Drv2</text>
-<line x1="1170" y1="505" x2="1180" y2="505" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="509" font-size="10">1</text>
-<polygon points="1170,505 1163,497.5 1132,497.5 1132,512.5 1163,512.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1147.5" y="508.5" text-anchor="middle" font-size="10" font-weight="bold">Drv1</text>
-<text x="1180" y="552" font-weight="bold" font-size="11">J3 Solenoid Ground</text><rect x="1180" y="560" width="60" height="190" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1170" y1="575" x2="1180" y2="575" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="579" font-size="10">9</text>
-<polygon points="1170,575 1163,567.5 1136,567.5 1136,582.5 1163,582.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="578.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="595" x2="1180" y2="595" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="599" font-size="10">8</text>
-<polygon points="1170,595 1163,587.5 1136,587.5 1136,602.5 1163,602.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="598.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="615" x2="1180" y2="615" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="619" font-size="10">7</text>
-<polygon points="1170,615 1163,607.5 1136,607.5 1136,622.5 1163,622.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="618.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="635" x2="1180" y2="635" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="639" font-size="10">6</text>
-<polygon points="1170,635 1163,627.5 1136,627.5 1136,642.5 1163,642.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="638.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="655" x2="1180" y2="655" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="659" font-size="10">5</text>
-<polygon points="1170,655 1163,647.5 1136,647.5 1136,662.5 1163,662.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="658.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="675" x2="1180" y2="675" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="679" font-size="10">4</text>
-<polygon points="1170,675 1163,667.5 1136,667.5 1136,682.5 1163,682.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="678.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="695" x2="1180" y2="695" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="699" font-size="10">3</text>
-<polygon points="1170,695 1163,687.5 1136,687.5 1136,702.5 1163,702.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="698.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="715" x2="1180" y2="715" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="719" font-size="10">2</text>
-<polygon points="1170,715 1163,707.5 1136,707.5 1136,722.5 1163,722.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="718.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<line x1="1170" y1="735" x2="1180" y2="735" stroke="#1a1a1a" stroke-width="1.5"/><text x="1186" y="739" font-size="10">1</text>
-<polygon points="1170,735 1163,727.5 1136,727.5 1136,742.5 1163,742.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="1149.5" y="738.5" text-anchor="middle" font-size="10" font-weight="bold">GND</text>
-<text x="1510" y="92" font-weight="bold" font-size="11">J7 SW Matrix Out Col</text><rect x="1510" y="100" width="60" height="190" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1500" y1="115" x2="1510" y2="115" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="119" font-size="10">9</text>
-<polygon points="1500,115 1493,107.5 1466,107.5 1466,122.5 1493,122.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="118.5" text-anchor="middle" font-size="10" font-weight="bold">C0</text>
-<line x1="1500" y1="135" x2="1510" y2="135" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="139" font-size="10">8</text>
-<polygon points="1500,135 1493,127.5 1466,127.5 1466,142.5 1493,142.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="138.5" text-anchor="middle" font-size="10" font-weight="bold">C1</text>
-<line x1="1500" y1="155" x2="1510" y2="155" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="159" font-size="10">7</text>
-<polygon points="1500,155 1493,147.5 1466,147.5 1466,162.5 1493,162.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="158.5" text-anchor="middle" font-size="10" font-weight="bold">C2</text>
-<line x1="1500" y1="175" x2="1510" y2="175" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="179" font-size="10">6</text>
-<polygon points="1500,175 1493,167.5 1466,167.5 1466,182.5 1493,182.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="178.5" text-anchor="middle" font-size="10" font-weight="bold">C3</text>
-<line x1="1500" y1="195" x2="1510" y2="195" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="199" font-size="10">5</text>
-<polygon points="1500,195 1493,187.5 1466,187.5 1466,202.5 1493,202.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="198.5" text-anchor="middle" font-size="10" font-weight="bold">C4</text>
-<line x1="1500" y1="215" x2="1510" y2="215" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="219" font-size="10">4</text>
-<text x="1496" y="218.5" text-anchor="end" font-size="9" fill="#777">key</text>
-<line x1="1500" y1="235" x2="1510" y2="235" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="239" font-size="10">3</text>
-<polygon points="1500,235 1493,227.5 1466,227.5 1466,242.5 1493,242.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="238.5" text-anchor="middle" font-size="10" font-weight="bold">C5</text>
-<line x1="1500" y1="255" x2="1510" y2="255" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="259" font-size="10">2</text>
-<polygon points="1500,255 1493,247.5 1466,247.5 1466,262.5 1493,262.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="258.5" text-anchor="middle" font-size="10" font-weight="bold">C6</text>
-<line x1="1500" y1="275" x2="1510" y2="275" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="279" font-size="10">1</text>
-<polygon points="1500,275 1493,267.5 1466,267.5 1466,282.5 1493,282.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="278.5" text-anchor="middle" font-size="10" font-weight="bold">C7</text>
-<text x="1510" y="322" font-weight="bold" font-size="11">J8 SW Matrix In Row</text><rect x="1510" y="330" width="60" height="190" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1500" y1="345" x2="1510" y2="345" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="349" font-size="10">9</text>
-<polygon points="1500,345 1493,337.5 1466,337.5 1466,352.5 1493,352.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="348.5" text-anchor="middle" font-size="10" font-weight="bold">R0</text>
-<line x1="1500" y1="365" x2="1510" y2="365" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="369" font-size="10">8</text>
-<polygon points="1500,365 1493,357.5 1466,357.5 1466,372.5 1493,372.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="368.5" text-anchor="middle" font-size="10" font-weight="bold">R1</text>
-<line x1="1500" y1="385" x2="1510" y2="385" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="389" font-size="10">7</text>
-<polygon points="1500,385 1493,377.5 1466,377.5 1466,392.5 1493,392.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="388.5" text-anchor="middle" font-size="10" font-weight="bold">R2</text>
-<line x1="1500" y1="405" x2="1510" y2="405" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="409" font-size="10">6</text>
-<polygon points="1500,405 1493,397.5 1466,397.5 1466,412.5 1493,412.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="408.5" text-anchor="middle" font-size="10" font-weight="bold">R3</text>
-<line x1="1500" y1="425" x2="1510" y2="425" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="429" font-size="10">5</text>
-<polygon points="1500,425 1493,417.5 1466,417.5 1466,432.5 1493,432.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="428.5" text-anchor="middle" font-size="10" font-weight="bold">R4</text>
-<line x1="1500" y1="445" x2="1510" y2="445" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="449" font-size="10">4</text>
-<polygon points="1500,445 1493,437.5 1466,437.5 1466,452.5 1493,452.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="448.5" text-anchor="middle" font-size="10" font-weight="bold">R5</text>
-<line x1="1500" y1="465" x2="1510" y2="465" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="469" font-size="10">3</text>
-<polygon points="1500,465 1493,457.5 1466,457.5 1466,472.5 1493,472.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="468.5" text-anchor="middle" font-size="10" font-weight="bold">R6</text>
-<line x1="1500" y1="485" x2="1510" y2="485" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="489" font-size="10">2</text>
-<text x="1496" y="488.5" text-anchor="end" font-size="9" fill="#777">key</text>
-<line x1="1500" y1="505" x2="1510" y2="505" stroke="#1a1a1a" stroke-width="1.5"/><text x="1516" y="509" font-size="10">1</text>
-<polygon points="1500,505 1493,497.5 1466,497.5 1466,512.5 1493,512.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="1479.5" y="508.5" text-anchor="middle" font-size="10" font-weight="bold">R7</text>
-<text x="1248" y="119" font-size="9" fill="#555">J100-13 PB5 · 3.3 V only</text>
-<text x="1248" y="139" font-size="9" fill="#555">J100-12 PB4 · JNTRST</text>
-<text x="1248" y="159" font-size="9" fill="#555">J100-11 PB3 · JTDO</text>
-<text x="1248" y="179" font-size="9" fill="#555">J100-10 PA15 · JTDI</text>
-<text x="1248" y="199" font-size="9" fill="#555">J100-3 PB14</text>
-<text x="1248" y="219" font-size="9" fill="#555">J100-2 PB13</text>
-<text x="1248" y="239" font-size="9" fill="#555">J100-1 PB12</text>
-<text x="1248" y="349" font-size="9" fill="#555">PA13 · SWDIO · no timer</text>
-<text x="1248" y="369" font-size="9" fill="#555">PA8 · TIM1_CH1</text>
-<text x="1248" y="389" font-size="9" fill="#555">PA9 · TIM1_CH2 · USART1_TX</text>
-<text x="1248" y="409" font-size="9" fill="#555">PA10 · TIM1_CH3 · USART1_RX</text>
-<text x="1248" y="449" font-size="9" fill="#555">PB6 · TIM4_CH1</text>
-<text x="1248" y="469" font-size="9" fill="#555">PB7 · TIM4_CH2</text>
-<text x="1248" y="489" font-size="9" fill="#555">PB8 · TIM4_CH3</text>
-<text x="1248" y="509" font-size="9" fill="#555">PB9 · TIM4_CH4</text>
-<text x="1578" y="119" font-size="9" fill="#555">PA14 · SWCLK</text>
-<text x="1578" y="139" font-size="9" fill="#555">PC13 · 3.3 V only</text>
-<text x="1578" y="159" font-size="9" fill="#555">PC14 · 3.3 V only</text>
-<text x="1578" y="179" font-size="9" fill="#555">PC15 · 3.3 V only</text>
-<text x="1578" y="199" font-size="9" fill="#555">PA0 · 3.3 V only</text>
-<text x="1578" y="239" font-size="9" fill="#555">PA1 · 3.3 V only</text>
-<text x="1578" y="259" font-size="9" fill="#555">PA2 · 3.3 V only</text>
-<text x="1578" y="279" font-size="9" fill="#555">PA3 · 3.3 V only</text>
-<text x="1578" y="349" font-size="9" fill="#555">PA4 · 3.3 V only</text>
-<text x="1578" y="369" font-size="9" fill="#555">PA5 · 3.3 V only</text>
-<text x="1578" y="389" font-size="9" fill="#555">PA6 · 3.3 V only</text>
-<text x="1578" y="409" font-size="9" fill="#555">PA7 · 3.3 V only</text>
-<text x="1578" y="429" font-size="9" fill="#555">PB0 · 3.3 V only</text>
-<text x="1578" y="449" font-size="9" fill="#555">PB1 · 3.3 V only</text>
-<text x="1578" y="469" font-size="9" fill="#555">PB10 · 5 V tol.</text>
-<text x="1578" y="509" font-size="9" fill="#555">PB11 · 5 V tol.</text>
-<text x="1366" y="570" font-weight="bold" font-size="12">Driver channel x8 (Q1–Q8)</text>
-<polygon points="1410,660 1403,652.5 1366,652.5 1366,667.5 1403,667.5" fill="#fff6c8" stroke="#1a1a1a"/><text x="1385" y="663.5" text-anchor="middle" font-size="10" font-weight="bold">solN</text>
-<line x1="1410" y1="660" x2="1450" y2="660" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="1450" cy="660" r="2.5"/>
-<line x1="1450" y1="660" x2="1510" y2="660" stroke="#1a1a1a" stroke-width="1.5"/><rect x="1510" y="654" width="40" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><text x="1530" y="648" text-anchor="middle" font-size="11">Rg 100 Ω</text><line x1="1550" y1="660" x2="1600" y2="660" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="1450" y1="660" x2="1450" y2="690" stroke="#1a1a1a" stroke-width="1.5"/><rect x="1444" y="690" width="12" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><text x="1440" y="708" text-anchor="end" font-size="11">Rp 10 kΩ</text><line x1="1450" y1="718" x2="1450" y2="732" stroke="#1a1a1a" stroke-width="1.5"/><path d="M1443 732H1457M1445.5 736H1454.5M1448 740H1452" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
-<line x1="1570" y1="660" x2="1570" y2="690" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="1570" cy="660" r="2.5"/><rect x="1564" y="690" width="12" height="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><text x="1584" y="706" font-size="11">Rd 1 kΩ</text><line x1="1570" y1="714" x2="1570" y2="722" stroke="#1a1a1a" stroke-width="1.5"/><polygon points="1562,722 1578,722 1570,738" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><line x1="1562" y1="738" x2="1578" y2="738" stroke="#1a1a1a" stroke-width="1.5"/><text x="1584" y="734" font-size="11">Dd white LED</text><path d="M1563 738V744M1570 738V744" stroke="#1a1a1a" stroke-width="1.5" fill="none"/><path d="M1563 744H1577M1565.5 748H1574.5M1568 752H1572" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
-<rect x="1600" y="630" width="80" height="60" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/><text x="1640" y="644" text-anchor="middle" font-size="10">2 D</text><text x="1606" y="664" font-size="10">1 G</text><text x="1640" y="684" text-anchor="middle" font-size="10">3 S</text><text x="1690" y="656" font-size="11">Qn IRLZ44NPbF</text><text x="1690" y="670" font-size="11">TO-220</text>
-<line x1="1640" y1="630" x2="1640" y2="608" stroke="#1a1a1a" stroke-width="1.5"/><polygon points="1640,608 1647,600.5 1686,600.5 1686,615.5 1647,615.5" fill="#fff6c8" stroke="#1a1a1a"/><text x="1666" y="611" text-anchor="middle" font-size="10" font-weight="bold">DrvM</text><line x1="1640" y1="690" x2="1640" y2="720" stroke="#1a1a1a" stroke-width="1.5"/><path d="M1633 720H1647M1635.5 724H1644.5M1638 728H1642" stroke="#1a1a1a" stroke-width="1.5" fill="none"/><text x="1654" y="744" font-size="10">GND (solenoid ground)</text>
-<text x="50" y="766" font-weight="bold" font-size="12">Neopixel level shifter U2 and 5 V inputs</text>
-<rect x="180" y="790" width="80" height="90" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/><text x="220" y="804" text-anchor="middle" font-size="9">U2 level shifter</text>
-<line x1="170" y1="818" x2="180" y2="818" stroke="#1a1a1a" stroke-width="1.5"/><line x1="260" y1="818" x2="270" y2="818" stroke="#1a1a1a" stroke-width="1.5"/><text x="184" y="821" font-size="8">1a</text><text x="256" y="821" text-anchor="end" font-size="8">1b</text>
-<polygon points="170,818 163,810.5 125,810.5 125,825.5 163,825.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="144.0" y="821.5" text-anchor="middle" font-size="10" font-weight="bold">+3.3V</text>
-<polygon points="270,818 277,810.5 304,810.5 304,825.5 277,825.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="290.5" y="821.5" text-anchor="middle" font-size="10" font-weight="bold">+5V</text>
-<line x1="170" y1="836" x2="180" y2="836" stroke="#1a1a1a" stroke-width="1.5"/><line x1="260" y1="836" x2="270" y2="836" stroke="#1a1a1a" stroke-width="1.5"/><text x="184" y="839" font-size="8">2a</text><text x="256" y="839" text-anchor="end" font-size="8">2b</text>
-<polygon points="170,836 163,828.5 132,828.5 132,843.5 163,843.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="147.5" y="839.5" text-anchor="middle" font-size="10" font-weight="bold">Neo3</text>
-<polygon points="270,836 277,828.5 308,828.5 308,843.5 277,843.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="292.5" y="839.5" text-anchor="middle" font-size="10" font-weight="bold">Neo5</text>
-<line x1="170" y1="854" x2="180" y2="854" stroke="#1a1a1a" stroke-width="1.5"/><line x1="260" y1="854" x2="270" y2="854" stroke="#1a1a1a" stroke-width="1.5"/><text x="184" y="857" font-size="8">3a</text><text x="256" y="857" text-anchor="end" font-size="8">3b</text>
-<circle cx="166" cy="854" r="3" fill="#fff" stroke="#888"/>
-<circle cx="274" cy="854" r="3" fill="#fff" stroke="#888"/>
-<line x1="170" y1="872" x2="180" y2="872" stroke="#1a1a1a" stroke-width="1.5"/><line x1="260" y1="872" x2="270" y2="872" stroke="#1a1a1a" stroke-width="1.5"/><text x="184" y="875" font-size="8">4a</text><text x="256" y="875" text-anchor="end" font-size="8">4b</text>
-<polygon points="170,872 163,864.5 118,864.5 118,879.5 163,879.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="140.5" y="875.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<polygon points="270,872 277,864.5 322,864.5 322,879.5 277,879.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="299.5" y="875.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<text x="600" y="782" font-weight="bold" font-size="10">J4 5 V in</text><rect x="600" y="790" width="46" height="40" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="590" y1="802" x2="600" y2="802" stroke="#1a1a1a" stroke-width="1.5"/><text x="606" y="806" font-size="10">2</text>
-<polygon points="590,802 583,794.5 538,794.5 538,809.5 583,809.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="560.5" y="805.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="590" y1="818" x2="600" y2="818" stroke="#1a1a1a" stroke-width="1.5"/><text x="606" y="822" font-size="10">1</text>
-<polygon points="590,818 583,810.5 556,810.5 556,825.5 583,825.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="569.5" y="821.5" text-anchor="middle" font-size="10" font-weight="bold">+5V</text>
-<text x="600" y="842" font-weight="bold" font-size="10">J5 5 V in</text><rect x="600" y="850" width="46" height="40" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="590" y1="862" x2="600" y2="862" stroke="#1a1a1a" stroke-width="1.5"/><text x="606" y="866" font-size="10">2</text>
-<polygon points="590,862 583,854.5 538,854.5 538,869.5 583,869.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="560.5" y="865.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="590" y1="878" x2="600" y2="878" stroke="#1a1a1a" stroke-width="1.5"/><text x="606" y="882" font-size="10">1</text>
-<polygon points="590,878 583,870.5 556,870.5 556,885.5 583,885.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="569.5" y="881.5" text-anchor="middle" font-size="10" font-weight="bold">+5V</text>
-<text x="780" y="782" font-weight="bold" font-size="10">J6 Neopixel</text><rect x="780" y="790" width="46" height="56" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="770" y1="802" x2="780" y2="802" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="806" font-size="10">3</text>
-<polygon points="770,802 763,794.5 736,794.5 736,809.5 763,809.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="749.5" y="805.5" text-anchor="middle" font-size="10" font-weight="bold">+5V</text>
-<line x1="770" y1="818" x2="780" y2="818" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="822" font-size="10">2</text>
-<polygon points="770,818 763,810.5 732,810.5 732,825.5 763,825.5" fill="#fff6c8" stroke="#1a1a1a" stroke-width="1.1"/><text x="747.5" y="821.5" text-anchor="middle" font-size="10" font-weight="bold">Neo5</text>
-<line x1="770" y1="834" x2="780" y2="834" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="838" font-size="10">1</text>
-<polygon points="770,834 763,826.5 718,826.5 718,841.5 763,841.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="740.5" y="837.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<text x="780" y="878" font-weight="bold" font-size="10">J9 4-pin header</text><rect x="780" y="886" width="46" height="72" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
-<line x1="770" y1="898" x2="780" y2="898" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="902" font-size="10">1</text>
-<polygon points="770,898 763,890.5 718,890.5 718,905.5 763,905.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="740.5" y="901.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="770" y1="914" x2="780" y2="914" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="918" font-size="10">2</text>
-<polygon points="770,914 763,906.5 718,906.5 718,921.5 763,921.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="740.5" y="917.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="770" y1="930" x2="780" y2="930" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="934" font-size="10">3</text>
-<polygon points="770,930 763,922.5 718,922.5 718,937.5 763,937.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="740.5" y="933.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<line x1="770" y1="946" x2="780" y2="946" stroke="#1a1a1a" stroke-width="1.5"/><text x="786" y="950" font-size="10">4</text>
-<polygon points="770,946 763,938.5 718,938.5 718,953.5 763,953.5" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="1.1"/><text x="740.5" y="949.5" text-anchor="middle" font-size="10" font-weight="bold">GNDREF</text>
-<text x="600" y="970" font-size="10">R25 1 kΩ + D9 green LED: +5V to GNDREF power indicator at J4</text>
-<text x="20" y="996" font-size="10" fill="#555">Notes: GND = solenoid voltage ground; GNDREF = 3V3 and 5V ground; Blue Pill ground and 3V3 pins are common. Rev 1.1: MOSFETs changed to IRLZ44NPbF (lower Vgs threshold). GND and GNDREF are separate nets, tied externally at the GND bar.</text>
-<text x="1180" y="767" font-weight="bold" font-size="12">Driver channel map (designators and nets per channel)</text>
-<rect x="1180" y="775" width="586" height="16" fill="#e3eefa" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="787" font-size="10" font-weight="bold">Q</text>
-<text x="1218" y="787" font-size="10" font-weight="bold">Gate net</text>
-<text x="1274" y="787" font-size="10" font-weight="bold">J100 pin</text>
-<text x="1334" y="787" font-size="10" font-weight="bold">GPIO</text>
-<text x="1384" y="787" font-size="10" font-weight="bold">Rg 100 Ω</text>
-<text x="1444" y="787" font-size="10" font-weight="bold">Rp 10 kΩ</text>
-<text x="1504" y="787" font-size="10" font-weight="bold">Rd 1 kΩ</text>
-<text x="1564" y="787" font-size="10" font-weight="bold">Dd white LED</text>
-<text x="1656" y="787" font-size="10" font-weight="bold">Drain net</text>
-<text x="1720" y="787" font-size="10" font-weight="bold">J2 pin</text>
-<rect x="1180" y="791" width="586" height="16" fill="#fff" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="803" font-size="10">Q7</text>
-<text x="1218" y="803" font-size="10">sol7</text>
-<text x="1274" y="803" font-size="10">17</text>
-<text x="1334" y="803" font-size="10">PB9</text>
-<text x="1384" y="803" font-size="10">R21</text>
-<text x="1444" y="803" font-size="10">R20</text>
-<text x="1504" y="803" font-size="10">R19</text>
-<text x="1564" y="803" font-size="10">D7</text>
-<text x="1656" y="803" font-size="10">Drv1</text>
-<text x="1720" y="803" font-size="10">1</text>
-<rect x="1180" y="807" width="586" height="16" fill="#f7f9fc" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="819" font-size="10">Q8</text>
-<text x="1218" y="819" font-size="10">sol6</text>
-<text x="1274" y="819" font-size="10">16</text>
-<text x="1334" y="819" font-size="10">PB8</text>
-<text x="1384" y="819" font-size="10">R24</text>
-<text x="1444" y="819" font-size="10">R23</text>
-<text x="1504" y="819" font-size="10">R22</text>
-<text x="1564" y="819" font-size="10">D8</text>
-<text x="1656" y="819" font-size="10">Drv2</text>
-<text x="1720" y="819" font-size="10">2</text>
-<rect x="1180" y="823" width="586" height="16" fill="#fff" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="835" font-size="10">Q5</text>
-<text x="1218" y="835" font-size="10">sol5</text>
-<text x="1274" y="835" font-size="10">15</text>
-<text x="1334" y="835" font-size="10">PB7</text>
-<text x="1384" y="835" font-size="10">R15</text>
-<text x="1444" y="835" font-size="10">R14</text>
-<text x="1504" y="835" font-size="10">R13</text>
-<text x="1564" y="835" font-size="10">D5</text>
-<text x="1656" y="835" font-size="10">Drv3</text>
-<text x="1720" y="835" font-size="10">3</text>
-<rect x="1180" y="839" width="586" height="16" fill="#f7f9fc" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="851" font-size="10">Q6</text>
-<text x="1218" y="851" font-size="10">sol4</text>
-<text x="1274" y="851" font-size="10">14</text>
-<text x="1334" y="851" font-size="10">PB6</text>
-<text x="1384" y="851" font-size="10">R18</text>
-<text x="1444" y="851" font-size="10">R17</text>
-<text x="1504" y="851" font-size="10">R16</text>
-<text x="1564" y="851" font-size="10">D6</text>
-<text x="1656" y="851" font-size="10">Drv4</text>
-<text x="1720" y="851" font-size="10">4</text>
-<rect x="1180" y="855" width="586" height="16" fill="#fff" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="867" font-size="10">Q3</text>
-<text x="1218" y="867" font-size="10">sol3</text>
-<text x="1274" y="867" font-size="10">7</text>
-<text x="1334" y="867" font-size="10">PA10</text>
-<text x="1384" y="867" font-size="10">R9</text>
-<text x="1444" y="867" font-size="10">R8</text>
-<text x="1504" y="867" font-size="10">R7</text>
-<text x="1564" y="867" font-size="10">D3</text>
-<text x="1656" y="867" font-size="10">Drv5</text>
-<text x="1720" y="867" font-size="10">6</text>
-<rect x="1180" y="871" width="586" height="16" fill="#f7f9fc" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="883" font-size="10">Q4</text>
-<text x="1218" y="883" font-size="10">sol2</text>
-<text x="1274" y="883" font-size="10">6</text>
-<text x="1334" y="883" font-size="10">PA9</text>
-<text x="1384" y="883" font-size="10">R12</text>
-<text x="1444" y="883" font-size="10">R11</text>
-<text x="1504" y="883" font-size="10">R10</text>
-<text x="1564" y="883" font-size="10">D4</text>
-<text x="1656" y="883" font-size="10">Drv6</text>
-<text x="1720" y="883" font-size="10">7</text>
-<rect x="1180" y="887" width="586" height="16" fill="#fff" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="899" font-size="10">Q1</text>
-<text x="1218" y="899" font-size="10">sol1</text>
-<text x="1274" y="899" font-size="10">5</text>
-<text x="1334" y="899" font-size="10">PA8</text>
-<text x="1384" y="899" font-size="10">R3</text>
-<text x="1444" y="899" font-size="10">R2</text>
-<text x="1504" y="899" font-size="10">R1</text>
-<text x="1564" y="899" font-size="10">D1</text>
-<text x="1656" y="899" font-size="10">Drv7</text>
-<text x="1720" y="899" font-size="10">8</text>
-<rect x="1180" y="903" width="586" height="16" fill="#f7f9fc" stroke="#999" stroke-width="0.5"/>
-<text x="1184" y="915" font-size="10">Q2</text>
-<text x="1218" y="915" font-size="10">sol0</text>
-<text x="1274" y="915" font-size="10">43</text>
-<text x="1334" y="915" font-size="10">PA13</text>
-<text x="1384" y="915" font-size="10">R6</text>
-<text x="1444" y="915" font-size="10">R5</text>
-<text x="1504" y="915" font-size="10">R4</text>
-<text x="1564" y="915" font-size="10">D2</text>
-<text x="1656" y="915" font-size="10">Drv8</text>
-<text x="1720" y="915" font-size="10">9</text>
-<text x="1180" y="937" font-size="10" fill="#555">J1, J2, J3, J7, J8: 9-pin 3.96 mm headers. J100: 20-pin + 4-pin 2.54 mm female headers (Blue Pill). U2: 3.3 V / 5 V IIC logic level converter module.</text>
-<text x="1180" y="951" font-size="10" fill="#555">SWD, JTAG and USART1 pins (PA13, PA14, PA15, PB3, PB4, PA9, PA10): OPP firmware behaviour on these pins is not verified.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1420" width="1680" height="1420" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="1680" height="1420" fill="#fff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7a2e"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker></defs>
+<text x="20" y="28" font-size="17" fill="#111" font-weight="bold">DP-28A CobraPin Pinball Controller - connection drawing (DRAFT)</text>
+<text x="20" y="50" font-size="12" fill="#555">Connector pins: CobraPin design files v2.01. Assignments: Electrical Master I/O map. Not checked against a physical board; wiring not bench tested.</text>
+<text x="20" y="80" font-size="13" fill="#111" font-weight="bold">Switch inputs (inputs: resettable fuse + 3.3 V clamp)</text>
+<rect x="20" y="90" width="472" height="22" fill="#2b4b7a"/>
+<text x="28" y="105.5" font-size="12" fill="#fff" font-weight="bold">J1: board 0</text>
+<rect x="20" y="112" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="124.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="60" y="124.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="110" y="124.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="156" y="124.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="20" y="130" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="142.8" font-size="10.5" fill="#111">1</text>
+<text x="60" y="142.8" font-size="10.5" fill="#111">—</text>
+<text x="110" y="142.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="142.8" font-size="10.5" fill="#111">not an input</text>
+<rect x="20" y="148" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="160.8" font-size="10.5" fill="#111">2</text>
+<text x="60" y="160.8" font-size="10.5" fill="#111">0-0-1</text>
+<text x="110" y="160.8" font-size="10.5" fill="#111">B12</text>
+<text x="156" y="160.8" font-size="10.5" fill="#111">DP-09L Flipper button L</text>
+<rect x="20" y="166" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="178.8" font-size="10.5" fill="#111">3</text>
+<text x="60" y="178.8" font-size="10.5" fill="#111">0-0-2</text>
+<text x="110" y="178.8" font-size="10.5" fill="#111">B13</text>
+<text x="156" y="178.8" font-size="10.5" fill="#111">DP-09R Flipper button R</text>
+<rect x="20" y="184" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="196.8" font-size="10.5" fill="#111">4</text>
+<text x="60" y="196.8" font-size="10.5" fill="#111">0-0-3</text>
+<text x="110" y="196.8" font-size="10.5" fill="#111">B14</text>
+<text x="156" y="196.8" font-size="10.5" fill="#111">DC-01A Pop bumper switch</text>
+<rect x="20" y="202" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="214.8" font-size="10.5" fill="#111">5</text>
+<text x="60" y="214.8" font-size="10.5" fill="#111">GND</text>
+<text x="110" y="214.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="214.8" font-size="10.5" fill="#111">ground</text>
+<rect x="20" y="220" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="232.8" font-size="10.5" fill="#111">6</text>
+<text x="60" y="232.8" font-size="10.5" fill="#111">0-0-8</text>
+<text x="110" y="232.8" font-size="10.5" fill="#111">A15</text>
+<text x="156" y="232.8" font-size="10.5" fill="#111">DC-01B Pop bumper switch</text>
+<rect x="20" y="238" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="250.8" font-size="10.5" fill="#111">7</text>
+<text x="60" y="250.8" font-size="10.5" fill="#111">0-0-9</text>
+<text x="110" y="250.8" font-size="10.5" fill="#111">B3</text>
+<text x="156" y="250.8" font-size="10.5" fill="#111">DC-01C Pop bumper switch</text>
+<rect x="20" y="256" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="268.8" font-size="10.5" fill="#111">8</text>
+<text x="60" y="268.8" font-size="10.5" fill="#111">0-0-10</text>
+<text x="110" y="268.8" font-size="10.5" fill="#111">B4</text>
+<text x="156" y="268.8" font-size="10.5" fill="#111">DC-02A-sw1 Slingshot L switch 1</text>
+<rect x="20" y="274" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="286.8" font-size="10.5" fill="#111">9</text>
+<text x="60" y="286.8" font-size="10.5" fill="#111">0-0-11</text>
+<text x="110" y="286.8" font-size="10.5" fill="#111">B5</text>
+<text x="156" y="286.8" font-size="10.5" fill="#111">DC-02A-sw2 Slingshot L switch 2</text>
+<rect x="20" y="90" width="472" height="202" fill="none" stroke="#2b4b7a" stroke-width="1.6"/>
+<rect x="20" y="306" width="472" height="22" fill="#2b4b7a"/>
+<text x="28" y="321.5" font-size="12" fill="#fff" font-weight="bold">J2: board 0</text>
+<rect x="20" y="328" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="340.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="60" y="340.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="110" y="340.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="156" y="340.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="20" y="346" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="358.8" font-size="10.5" fill="#111">1</text>
+<text x="60" y="358.8" font-size="10.5" fill="#111">0-0-27</text>
+<text x="110" y="358.8" font-size="10.5" fill="#111">A7</text>
+<text x="156" y="358.8" font-size="10.5" fill="#111">DP-24B Rebound switch</text>
+<rect x="20" y="364" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="376.8" font-size="10.5" fill="#111">2</text>
+<text x="60" y="376.8" font-size="10.5" fill="#111">0-0-26</text>
+<text x="110" y="376.8" font-size="10.5" fill="#111">A6</text>
+<text x="156" y="376.8" font-size="10.5" fill="#111">DP-24A Rebound switch</text>
+<rect x="20" y="382" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="394.8" font-size="10.5" fill="#111">3</text>
+<text x="60" y="394.8" font-size="10.5" fill="#111">0-0-25</text>
+<text x="110" y="394.8" font-size="10.5" fill="#111">A5</text>
+<text x="156" y="394.8" font-size="10.5" fill="#111">DC-02B-sw2 Slingshot R switch 2</text>
+<rect x="20" y="400" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="412.8" font-size="10.5" fill="#111">4</text>
+<text x="60" y="412.8" font-size="10.5" fill="#111">0-0-24</text>
+<text x="110" y="412.8" font-size="10.5" fill="#111">A4</text>
+<text x="156" y="412.8" font-size="10.5" fill="#111">DC-02B-sw1 Slingshot R switch 1</text>
+<rect x="20" y="418" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="430.8" font-size="10.5" fill="#111">5</text>
+<text x="60" y="430.8" font-size="10.5" fill="#111">GND</text>
+<text x="110" y="430.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="430.8" font-size="10.5" fill="#111">ground</text>
+<rect x="20" y="436" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="448.8" font-size="10.5" fill="#111">6</text>
+<text x="60" y="448.8" font-size="10.5" fill="#111">0-0-19</text>
+<text x="110" y="448.8" font-size="10.5" fill="#111">C15</text>
+<text x="156" y="448.8" font-size="10.5" fill="#111">DP-20R Programmable button R</text>
+<rect x="20" y="454" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="466.8" font-size="10.5" fill="#111">7</text>
+<text x="60" y="466.8" font-size="10.5" fill="#111">0-0-18</text>
+<text x="110" y="466.8" font-size="10.5" fill="#111">C14</text>
+<text x="156" y="466.8" font-size="10.5" fill="#111">DP-20L Programmable button L</text>
+<rect x="20" y="472" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="484.8" font-size="10.5" fill="#111">8</text>
+<text x="60" y="484.8" font-size="10.5" fill="#111">0-0-17</text>
+<text x="110" y="484.8" font-size="10.5" fill="#111">C13</text>
+<text x="156" y="484.8" font-size="10.5" fill="#111">DP-12 Start button</text>
+<rect x="20" y="490" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="502.8" font-size="10.5" fill="#111">9</text>
+<text x="60" y="502.8" font-size="10.5" fill="#111">0-0-16</text>
+<text x="110" y="502.8" font-size="10.5" fill="#111">A14</text>
+<text x="156" y="502.8" font-size="10.5" fill="#111">unwired (kept free)</text>
+<rect x="20" y="306" width="472" height="202" fill="none" stroke="#2b4b7a" stroke-width="1.6"/>
+<rect x="20" y="522" width="472" height="22" fill="#2b4b7a"/>
+<text x="28" y="537.5" font-size="12" fill="#fff" font-weight="bold">J3: board 1</text>
+<rect x="20" y="544" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="556.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="60" y="556.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="110" y="556.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="156" y="556.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="20" y="562" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="574.8" font-size="10.5" fill="#111">1</text>
+<text x="60" y="574.8" font-size="10.5" fill="#111">—</text>
+<text x="110" y="574.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="574.8" font-size="10.5" fill="#111">not an input</text>
+<rect x="20" y="580" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="592.8" font-size="10.5" fill="#111">2</text>
+<text x="60" y="592.8" font-size="10.5" fill="#111">1-0-1</text>
+<text x="110" y="592.8" font-size="10.5" fill="#111">B12</text>
+<text x="156" y="592.8" font-size="10.5" fill="#111">DC-05A Drop target bank Hall</text>
+<rect x="20" y="598" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="610.8" font-size="10.5" fill="#111">3</text>
+<text x="60" y="610.8" font-size="10.5" fill="#111">1-0-2</text>
+<text x="110" y="610.8" font-size="10.5" fill="#111">B13</text>
+<text x="156" y="610.8" font-size="10.5" fill="#111">DC-05B Drop target bank Hall</text>
+<rect x="20" y="616" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="628.8" font-size="10.5" fill="#111">4</text>
+<text x="60" y="628.8" font-size="10.5" fill="#111">1-0-3</text>
+<text x="110" y="628.8" font-size="10.5" fill="#111">B14</text>
+<text x="156" y="628.8" font-size="10.5" fill="#111">DC-05C Drop target bank Hall</text>
+<rect x="20" y="634" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="646.8" font-size="10.5" fill="#111">5</text>
+<text x="60" y="646.8" font-size="10.5" fill="#111">GND</text>
+<text x="110" y="646.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="646.8" font-size="10.5" fill="#111">ground</text>
+<rect x="20" y="652" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="664.8" font-size="10.5" fill="#111">6</text>
+<text x="60" y="664.8" font-size="10.5" fill="#111">1-0-8</text>
+<text x="110" y="664.8" font-size="10.5" fill="#111">A15</text>
+<text x="156" y="664.8" font-size="10.5" fill="#111">DC-05D Drop target bank Hall</text>
+<rect x="20" y="670" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="682.8" font-size="10.5" fill="#111">7</text>
+<text x="60" y="682.8" font-size="10.5" fill="#111">1-0-9</text>
+<text x="110" y="682.8" font-size="10.5" fill="#111">B3</text>
+<text x="156" y="682.8" font-size="10.5" fill="#111">DC-05E Drop target bank Hall</text>
+<rect x="20" y="688" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="700.8" font-size="10.5" fill="#111">8</text>
+<text x="60" y="700.8" font-size="10.5" fill="#111">1-0-10</text>
+<text x="110" y="700.8" font-size="10.5" fill="#111">B4</text>
+<text x="156" y="700.8" font-size="10.5" fill="#111">DC-05F Drop target bank Hall</text>
+<rect x="20" y="706" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="718.8" font-size="10.5" fill="#111">9</text>
+<text x="60" y="718.8" font-size="10.5" fill="#111">1-0-11</text>
+<text x="110" y="718.8" font-size="10.5" fill="#111">B5</text>
+<text x="156" y="718.8" font-size="10.5" fill="#111">DC-05G Drop target bank Hall</text>
+<rect x="20" y="522" width="472" height="202" fill="none" stroke="#2b4b7a" stroke-width="1.6"/>
+<rect x="20" y="738" width="472" height="22" fill="#2b4b7a"/>
+<text x="28" y="753.5" font-size="12" fill="#fff" font-weight="bold">J4: board 1</text>
+<rect x="20" y="760" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="772.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="60" y="772.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="110" y="772.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="156" y="772.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="20" y="778" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="790.8" font-size="10.5" fill="#111">1</text>
+<text x="60" y="790.8" font-size="10.5" fill="#111">1-0-31</text>
+<text x="110" y="790.8" font-size="10.5" fill="#111">B11</text>
+<text x="156" y="790.8" font-size="10.5" fill="#111">DC-07A Drop target inline Hall</text>
+<rect x="20" y="796" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="808.8" font-size="10.5" fill="#111">2</text>
+<text x="60" y="808.8" font-size="10.5" fill="#111">1-0-30</text>
+<text x="110" y="808.8" font-size="10.5" fill="#111">B10</text>
+<text x="156" y="808.8" font-size="10.5" fill="#111">DC-07B Drop target inline Hall</text>
+<rect x="20" y="814" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="826.8" font-size="10.5" fill="#111">3</text>
+<text x="60" y="826.8" font-size="10.5" fill="#111">1-0-29</text>
+<text x="110" y="826.8" font-size="10.5" fill="#111">B1</text>
+<text x="156" y="826.8" font-size="10.5" fill="#111">DC-07C Drop target inline Hall</text>
+<rect x="20" y="832" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="844.8" font-size="10.5" fill="#111">4</text>
+<text x="60" y="844.8" font-size="10.5" fill="#111">1-0-28</text>
+<text x="110" y="844.8" font-size="10.5" fill="#111">B0</text>
+<text x="156" y="844.8" font-size="10.5" fill="#111">DC-07D Drop target inline Hall</text>
+<rect x="20" y="850" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="862.8" font-size="10.5" fill="#111">5</text>
+<text x="60" y="862.8" font-size="10.5" fill="#111">GND</text>
+<text x="110" y="862.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="862.8" font-size="10.5" fill="#111">ground</text>
+<rect x="20" y="868" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="880.8" font-size="10.5" fill="#111">6</text>
+<text x="60" y="880.8" font-size="10.5" fill="#111">1-0-27</text>
+<text x="110" y="880.8" font-size="10.5" fill="#111">A7</text>
+<text x="156" y="880.8" font-size="10.5" fill="#111">DC-06 Drop target (single) Hall</text>
+<rect x="20" y="886" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="898.8" font-size="10.5" fill="#111">7</text>
+<text x="60" y="898.8" font-size="10.5" fill="#111">1-0-26</text>
+<text x="110" y="898.8" font-size="10.5" fill="#111">A6</text>
+<text x="156" y="898.8" font-size="10.5" fill="#111">DP-18A Rollover, top</text>
+<rect x="20" y="904" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="916.8" font-size="10.5" fill="#111">8</text>
+<text x="60" y="916.8" font-size="10.5" fill="#111">1-0-25</text>
+<text x="110" y="916.8" font-size="10.5" fill="#111">A5</text>
+<text x="156" y="916.8" font-size="10.5" fill="#111">DP-18B Rollover, top</text>
+<rect x="20" y="922" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="934.8" font-size="10.5" fill="#111">9</text>
+<text x="60" y="934.8" font-size="10.5" fill="#111">1-0-24</text>
+<text x="110" y="934.8" font-size="10.5" fill="#111">A4</text>
+<text x="156" y="934.8" font-size="10.5" fill="#111">DP-18C Rollover, top</text>
+<rect x="20" y="738" width="472" height="202" fill="none" stroke="#2b4b7a" stroke-width="1.6"/>
+<rect x="20" y="954" width="472" height="22" fill="#2b4b7a"/>
+<text x="28" y="969.5" font-size="12" fill="#fff" font-weight="bold">J5: board 1</text>
+<rect x="20" y="976" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="988.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="60" y="988.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="110" y="988.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="156" y="988.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="20" y="994" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1006.8" font-size="10.5" fill="#111">1</text>
+<text x="60" y="1006.8" font-size="10.5" fill="#111">1-0-23</text>
+<text x="110" y="1006.8" font-size="10.5" fill="#111">A3</text>
+<text x="156" y="1006.8" font-size="10.5" fill="#111">DP-18D Rollover, L outlane</text>
+<rect x="20" y="1012" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1024.8" font-size="10.5" fill="#111">2</text>
+<text x="60" y="1024.8" font-size="10.5" fill="#111">1-0-22</text>
+<text x="110" y="1024.8" font-size="10.5" fill="#111">A2</text>
+<text x="156" y="1024.8" font-size="10.5" fill="#111">DP-18E Rollover, L inlane</text>
+<rect x="20" y="1030" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1042.8" font-size="10.5" fill="#111">3</text>
+<text x="60" y="1042.8" font-size="10.5" fill="#111">1-0-21</text>
+<text x="110" y="1042.8" font-size="10.5" fill="#111">A1</text>
+<text x="156" y="1042.8" font-size="10.5" fill="#111">DP-18F Rollover, R inlane</text>
+<rect x="20" y="1048" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1060.8" font-size="10.5" fill="#111">4</text>
+<text x="60" y="1060.8" font-size="10.5" fill="#111">1-0-20</text>
+<text x="110" y="1060.8" font-size="10.5" fill="#111">A0</text>
+<text x="156" y="1060.8" font-size="10.5" fill="#111">DP-18G Rollover, R outlane</text>
+<rect x="20" y="1066" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1078.8" font-size="10.5" fill="#111">5</text>
+<text x="60" y="1078.8" font-size="10.5" fill="#111">GND</text>
+<text x="110" y="1078.8" font-size="10.5" fill="#111">—</text>
+<text x="156" y="1078.8" font-size="10.5" fill="#111">ground</text>
+<rect x="20" y="1084" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1096.8" font-size="10.5" fill="#111">6</text>
+<text x="60" y="1096.8" font-size="10.5" fill="#111">1-0-19</text>
+<text x="110" y="1096.8" font-size="10.5" fill="#111">C15</text>
+<text x="156" y="1096.8" font-size="10.5" fill="#111">DB-01 Scoop sensor</text>
+<rect x="20" y="1102" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1114.8" font-size="10.5" fill="#111">7</text>
+<text x="60" y="1114.8" font-size="10.5" fill="#111">1-0-18</text>
+<text x="110" y="1114.8" font-size="10.5" fill="#111">C14</text>
+<text x="156" y="1114.8" font-size="10.5" fill="#111">DB-03 Ball trough sensor</text>
+<rect x="20" y="1120" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1132.8" font-size="10.5" fill="#111">8</text>
+<text x="60" y="1132.8" font-size="10.5" fill="#111">1-0-17</text>
+<text x="110" y="1132.8" font-size="10.5" fill="#111">C13</text>
+<text x="156" y="1132.8" font-size="10.5" fill="#111">DB-04 Shooter lane sensor</text>
+<rect x="20" y="1138" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1150.8" font-size="10.5" fill="#111">9</text>
+<text x="60" y="1150.8" font-size="10.5" fill="#111">1-0-16</text>
+<text x="110" y="1150.8" font-size="10.5" fill="#111">A14</text>
+<text x="156" y="1150.8" font-size="10.5" fill="#111">unwired (kept free)</text>
+<rect x="20" y="954" width="472" height="202" fill="none" stroke="#2b4b7a" stroke-width="1.6"/>
+<text x="540" y="80" font-size="13" fill="#111" font-weight="bold">Coil outputs (coil wired from output pin to HV pin of the same connector)</text>
+<rect x="540" y="90" width="472" height="22" fill="#b03a2e"/>
+<text x="548" y="105.5" font-size="12" fill="#fff" font-weight="bold">J6: bank A, CobraPin F1</text>
+<rect x="540" y="112" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="124.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="580" y="124.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="630" y="124.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="676" y="124.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="540" y="130" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="142.8" font-size="10.5" fill="#111">1</text>
+<text x="580" y="142.8" font-size="10.5" fill="#111">0-0-14</text>
+<text x="630" y="142.8" font-size="10.5" fill="#111">B10</text>
+<text x="676" y="142.8" font-size="10.5" fill="#111">DB-03 Ball trough eject</text>
+<rect x="540" y="148" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="160.8" font-size="10.5" fill="#111">2</text>
+<text x="580" y="160.8" font-size="10.5" fill="#111">0-0-13</text>
+<text x="630" y="160.8" font-size="10.5" fill="#111">B1</text>
+<text x="676" y="160.8" font-size="10.5" fill="#111">DB-01 Scoop eject</text>
+<rect x="540" y="166" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="178.8" font-size="10.5" fill="#111">3</text>
+<text x="580" y="178.8" font-size="10.5" fill="#111">0-0-12</text>
+<text x="630" y="178.8" font-size="10.5" fill="#111">B0</text>
+<text x="676" y="178.8" font-size="10.5" fill="#111">DC-01C Pop bumper</text>
+<rect x="540" y="184" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="196.8" font-size="10.5" fill="#111">4</text>
+<text x="580" y="196.8" font-size="10.5" fill="#111">0-0-0</text>
+<text x="630" y="196.8" font-size="10.5" fill="#111">A13</text>
+<text x="676" y="196.8" font-size="10.5" fill="#111">unwired (kept free)</text>
+<rect x="540" y="202" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="214.8" font-size="10.5" fill="#111">5</text>
+<text x="580" y="214.8" font-size="10.5" fill="#111">0-0-11</text>
+<text x="630" y="214.8" font-size="10.5" fill="#111">A3</text>
+<text x="676" y="214.8" font-size="10.5" fill="#111">DC-01B Pop bumper</text>
+<rect x="540" y="220" width="472" height="18" fill="#fdecea" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="232.8" font-size="10.5" fill="#111">6</text>
+<text x="580" y="232.8" font-size="10.5" fill="#111">HV_A</text>
+<text x="630" y="232.8" font-size="10.5" fill="#111">—</text>
+<text x="676" y="232.8" font-size="10.5" fill="#111">Coil supply, bank A</text>
+<rect x="540" y="238" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="250.8" font-size="10.5" fill="#111">7</text>
+<text x="580" y="250.8" font-size="10.5" fill="#111">0-0-10</text>
+<text x="630" y="250.8" font-size="10.5" fill="#111">A2</text>
+<text x="676" y="250.8" font-size="10.5" fill="#111">DC-01A Pop bumper</text>
+<rect x="540" y="256" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="268.8" font-size="10.5" fill="#111">8</text>
+<text x="580" y="268.8" font-size="10.5" fill="#111">0-0-9</text>
+<text x="630" y="268.8" font-size="10.5" fill="#111">A1</text>
+<text x="676" y="268.8" font-size="10.5" fill="#111">DC-04C Flipper lower-R</text>
+<rect x="540" y="274" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="286.8" font-size="10.5" fill="#111">9</text>
+<text x="580" y="286.8" font-size="10.5" fill="#111">0-0-8</text>
+<text x="630" y="286.8" font-size="10.5" fill="#111">A0</text>
+<text x="676" y="286.8" font-size="10.5" fill="#111">DC-04A Flipper upper-L</text>
+<rect x="540" y="90" width="472" height="202" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+<rect x="540" y="306" width="472" height="22" fill="#b03a2e"/>
+<text x="548" y="321.5" font-size="12" fill="#fff" font-weight="bold">J7: bank B, CobraPin F2</text>
+<rect x="540" y="328" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="340.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="580" y="340.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="630" y="340.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="676" y="340.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="540" y="346" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="358.8" font-size="10.5" fill="#111">1</text>
+<text x="580" y="358.8" font-size="10.5" fill="#111">0-0-1</text>
+<text x="630" y="358.8" font-size="10.5" fill="#111">A8</text>
+<text x="676" y="358.8" font-size="10.5" fill="#111">DC-04B Flipper lower-L</text>
+<rect x="540" y="364" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="376.8" font-size="10.5" fill="#111">2</text>
+<text x="580" y="376.8" font-size="10.5" fill="#111">0-0-2</text>
+<text x="630" y="376.8" font-size="10.5" fill="#111">A9</text>
+<text x="676" y="376.8" font-size="10.5" fill="#111">DC-02A Slingshot L</text>
+<rect x="540" y="382" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="394.8" font-size="10.5" fill="#111">3</text>
+<text x="580" y="394.8" font-size="10.5" fill="#111">0-0-3</text>
+<text x="630" y="394.8" font-size="10.5" fill="#111">A10</text>
+<text x="676" y="394.8" font-size="10.5" fill="#111">DC-02B Slingshot R</text>
+<rect x="540" y="400" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="412.8" font-size="10.5" fill="#111">4</text>
+<text x="580" y="412.8" font-size="10.5" fill="#111">0-0-4</text>
+<text x="630" y="412.8" font-size="10.5" fill="#111">B6</text>
+<text x="676" y="412.8" font-size="10.5" fill="#111">DC-03A Outlane save L</text>
+<rect x="540" y="418" width="472" height="18" fill="#fdecea" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="430.8" font-size="10.5" fill="#111">5</text>
+<text x="580" y="430.8" font-size="10.5" fill="#111">HV_B</text>
+<text x="630" y="430.8" font-size="10.5" fill="#111">—</text>
+<text x="676" y="430.8" font-size="10.5" fill="#111">Coil supply, bank B</text>
+<rect x="540" y="436" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="448.8" font-size="10.5" fill="#111">6</text>
+<text x="580" y="448.8" font-size="10.5" fill="#111">0-0-5</text>
+<text x="630" y="448.8" font-size="10.5" fill="#111">B7</text>
+<text x="676" y="448.8" font-size="10.5" fill="#111">DC-03B Outlane save R</text>
+<rect x="540" y="454" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="466.8" font-size="10.5" fill="#111">7</text>
+<text x="580" y="466.8" font-size="10.5" fill="#111">0-0-6</text>
+<text x="630" y="466.8" font-size="10.5" fill="#111">B8</text>
+<text x="676" y="466.8" font-size="10.5" fill="#111">spare</text>
+<rect x="540" y="472" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="484.8" font-size="10.5" fill="#111">8</text>
+<text x="580" y="484.8" font-size="10.5" fill="#111">0-0-7</text>
+<text x="630" y="484.8" font-size="10.5" fill="#111">B9</text>
+<text x="676" y="484.8" font-size="10.5" fill="#111">spare</text>
+<rect x="540" y="490" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="502.8" font-size="10.5" fill="#111">9</text>
+<text x="580" y="502.8" font-size="10.5" fill="#111">0-0-15</text>
+<text x="630" y="502.8" font-size="10.5" fill="#111">B11</text>
+<text x="676" y="502.8" font-size="10.5" fill="#111">spare</text>
+<rect x="540" y="306" width="472" height="202" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+<rect x="540" y="522" width="472" height="22" fill="#b03a2e"/>
+<text x="548" y="537.5" font-size="12" fill="#fff" font-weight="bold">J8: bank C, CobraPin F3</text>
+<rect x="540" y="544" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="556.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="580" y="556.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="630" y="556.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="676" y="556.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="540" y="562" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="574.8" font-size="10.5" fill="#111">1</text>
+<text x="580" y="574.8" font-size="10.5" fill="#111">1-0-1</text>
+<text x="630" y="574.8" font-size="10.5" fill="#111">A8</text>
+<text x="676" y="574.8" font-size="10.5" fill="#111">Not for a coil: used by K1 on J15</text>
+<rect x="540" y="580" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="592.8" font-size="10.5" fill="#111">2</text>
+<text x="580" y="592.8" font-size="10.5" fill="#111">1-0-2</text>
+<text x="630" y="592.8" font-size="10.5" fill="#111">A9</text>
+<text x="676" y="592.8" font-size="10.5" fill="#111">DC-05 Drop target bank, coil 1</text>
+<rect x="540" y="598" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="610.8" font-size="10.5" fill="#111">3</text>
+<text x="580" y="610.8" font-size="10.5" fill="#111">1-0-3</text>
+<text x="630" y="610.8" font-size="10.5" fill="#111">A10</text>
+<text x="676" y="610.8" font-size="10.5" fill="#111">DC-05 Drop target bank, coil 2</text>
+<rect x="540" y="616" width="472" height="18" fill="#fdecea" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="628.8" font-size="10.5" fill="#111">4</text>
+<text x="580" y="628.8" font-size="10.5" fill="#111">HV_C</text>
+<text x="630" y="628.8" font-size="10.5" fill="#111">—</text>
+<text x="676" y="628.8" font-size="10.5" fill="#111">Coil supply, bank C</text>
+<rect x="540" y="634" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="646.8" font-size="10.5" fill="#111">5</text>
+<text x="580" y="646.8" font-size="10.5" fill="#111">1-0-4</text>
+<text x="630" y="646.8" font-size="10.5" fill="#111">B6</text>
+<text x="676" y="646.8" font-size="10.5" fill="#111">DC-05 Drop target bank, coil 3</text>
+<rect x="540" y="652" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="664.8" font-size="10.5" fill="#111">6</text>
+<text x="580" y="664.8" font-size="10.5" fill="#111">1-0-5</text>
+<text x="630" y="664.8" font-size="10.5" fill="#111">B7</text>
+<text x="676" y="664.8" font-size="10.5" fill="#111">DC-07 Drop target inline, coil 1</text>
+<rect x="540" y="670" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="682.8" font-size="10.5" fill="#111">7</text>
+<text x="580" y="682.8" font-size="10.5" fill="#111">1-0-6</text>
+<text x="630" y="682.8" font-size="10.5" fill="#111">B8</text>
+<text x="676" y="682.8" font-size="10.5" fill="#111">DC-07 Drop target inline, coil 2</text>
+<rect x="540" y="688" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="700.8" font-size="10.5" fill="#111">8</text>
+<text x="580" y="700.8" font-size="10.5" fill="#111">1-0-7</text>
+<text x="630" y="700.8" font-size="10.5" fill="#111">B9</text>
+<text x="676" y="700.8" font-size="10.5" fill="#111">DC-06 Drop target (single)</text>
+<rect x="540" y="706" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="718.8" font-size="10.5" fill="#111">9</text>
+<text x="580" y="718.8" font-size="10.5" fill="#111">1-0-0</text>
+<text x="630" y="718.8" font-size="10.5" fill="#111">A13</text>
+<text x="676" y="718.8" font-size="10.5" fill="#111">unwired (kept free)</text>
+<rect x="540" y="522" width="472" height="202" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+<rect x="540" y="738" width="472" height="22" fill="#7a3fb0"/>
+<text x="548" y="753.5" font-size="12" fill="#fff" font-weight="bold">J15: relay control</text>
+<rect x="540" y="760" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="772.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="580" y="772.8" font-size="10.5" fill="#111" font-weight="bold">MPF</text>
+<text x="630" y="772.8" font-size="10.5" fill="#111" font-weight="bold">STM32</text>
+<text x="676" y="772.8" font-size="10.5" fill="#111" font-weight="bold">Assignment</text>
+<rect x="540" y="778" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="790.8" font-size="10.5" fill="#111">1</text>
+<text x="580" y="790.8" font-size="10.5" fill="#111">5 V</text>
+<text x="630" y="790.8" font-size="10.5" fill="#111">—</text>
+<text x="676" y="790.8" font-size="10.5" fill="#111">Relay module supply (board 1)</text>
+<rect x="540" y="796" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="808.8" font-size="10.5" fill="#111">2</text>
+<text x="580" y="808.8" font-size="10.5" fill="#111">1-0-1</text>
+<text x="630" y="808.8" font-size="10.5" fill="#111">A8</text>
+<text x="676" y="808.8" font-size="10.5" fill="#111">K1 coil-rail cutoff control (JP10 set for firmware control)</text>
+<rect x="540" y="814" width="472" height="18" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="826.8" font-size="10.5" fill="#111">3</text>
+<text x="580" y="826.8" font-size="10.5" fill="#111">1-0-2</text>
+<text x="630" y="826.8" font-size="10.5" fill="#111">A9</text>
+<text x="676" y="826.8" font-size="10.5" fill="#111">not used (JP11 left open)</text>
+<rect x="540" y="832" width="472" height="18" fill="#ececec" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="844.8" font-size="10.5" fill="#111">4</text>
+<text x="580" y="844.8" font-size="10.5" fill="#111">GND</text>
+<text x="630" y="844.8" font-size="10.5" fill="#111">—</text>
+<text x="676" y="844.8" font-size="10.5" fill="#111">Relay module ground</text>
+<rect x="540" y="738" width="472" height="112" fill="none" stroke="#7a3fb0" stroke-width="1.6"/>
+<rect x="540" y="864" width="472" height="22" fill="#8a6d00"/>
+<text x="548" y="879.5" font-size="12" fill="#fff" font-weight="bold">Jumpers</text>
+<rect x="540" y="886" width="472" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="898.8" font-size="10.5" fill="#111" font-weight="bold">Ref</text>
+<text x="596" y="898.8" font-size="10.5" fill="#111" font-weight="bold">Setting</text>
+<text x="676" y="898.8" font-size="10.5" fill="#111" font-weight="bold">Function</text>
+<rect x="540" y="904" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="916.8" font-size="10.5" fill="#111">JP9</text>
+<text x="596" y="916.8" font-size="10.5" fill="#111">open</text>
+<text x="676" y="916.8" font-size="10.5" fill="#111">Bypasses thermistor TH1; open = TH1 active</text>
+<rect x="540" y="922" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="934.8" font-size="10.5" fill="#111">JP10</text>
+<text x="596" y="934.8" font-size="10.5" fill="#111">firmware</text>
+<text x="676" y="934.8" font-size="10.5" fill="#111">J15 pin 2 under firmware control (K1)</text>
+<rect x="540" y="940" width="472" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="546" y="952.8" font-size="10.5" fill="#111">JP11</text>
+<text x="596" y="952.8" font-size="10.5" fill="#111">open</text>
+<text x="676" y="952.8" font-size="10.5" fill="#111">J15 pin 3 not used</text>
+<rect x="540" y="864" width="472" height="94" fill="none" stroke="#8a6d00" stroke-width="1.6"/>
+<rect x="540" y="972" width="472" height="112" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="550" y="990" font-size="12" fill="#111" font-weight="bold">Wiring rules</text>
+<text x="550" y="1005" font-size="11" fill="#333">Coil: between output pin and the HV pin of the same connector (mandatory).</text>
+<text x="550" y="1020" font-size="11" fill="#333">No diode at the coil: flyback diode is on the board.</text>
+<text x="550" y="1035" font-size="11" fill="#333">A13 and A14 on both processor boards stay unwired.</text>
+<text x="550" y="1050" font-size="11" fill="#333">A firing input and its coil are on the same processor board.</text>
+<text x="550" y="1065" font-size="11" fill="#333">Switch and sensor returns: pin 5 of J1-J5.</text>
+<text x="1060" y="80" font-size="13" fill="#111" font-weight="bold">24 V power</text>
+<rect x="1060" y="92" width="290" height="42" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="1070" y="110" font-size="12" fill="#111" font-weight="bold">DP-29 24 V coil supply</text>
+<text x="1070" y="124.5" font-size="10.5" fill="#333">constant-current limiting; rating TBD</text>
+<polyline points="1205,134 1205,150" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="150" width="290" height="42" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="1070" y="168" font-size="12" fill="#111" font-weight="bold">F_MAIN</text>
+<text x="1070" y="182.5" font-size="10.5" fill="#333">rating TBD</text>
+<polyline points="1205,192 1205,208" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="208" width="290" height="42" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="1070" y="226" font-size="12" fill="#111" font-weight="bold">K1 coil-rail cutoff</text>
+<text x="1070" y="240.5" font-size="10.5" fill="#333">driven from J15 pin 2; part TBD</text>
+<polyline points="1205,250 1205,266" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="266" width="290" height="22" fill="#b03a2e"/>
+<text x="1068" y="281.5" font-size="12" fill="#fff" font-weight="bold">J9: coil power input</text>
+<rect x="1060" y="288" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="300.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="1100" y="300.8" font-size="10.5" fill="#111" font-weight="bold">Connect</text>
+<rect x="1060" y="306" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="318.8" font-size="10.5" fill="#111">1</text>
+<text x="1100" y="318.8" font-size="10.5" fill="#111">GND: 24 V supply return</text>
+<rect x="1060" y="324" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="336.8" font-size="10.5" fill="#111">2</text>
+<text x="1100" y="336.8" font-size="10.5" fill="#111">GND</text>
+<rect x="1060" y="342" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="354.8" font-size="10.5" fill="#111">3</text>
+<text x="1100" y="354.8" font-size="10.5" fill="#111">+24 V from K1</text>
+<rect x="1060" y="360" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="372.8" font-size="10.5" fill="#111">4</text>
+<text x="1100" y="372.8" font-size="10.5" fill="#111">+24 V</text>
+<rect x="1060" y="266" width="290" height="112" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+<rect x="1390" y="266" width="260" height="90" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5"/>
+<text x="1400" y="284" font-size="12" fill="#111" font-weight="bold">P-04 bleeder + charge LED</text>
+<text x="1400" y="298.5" font-size="10.5" fill="#333">across J9 +24 V and GND</text>
+<text x="1400" y="313.0" font-size="10.5" fill="#333">(CobraPin side of K1)</text>
+<text x="1400" y="327.5" font-size="10.5" fill="#333">wait-time label; values TBD</text>
+<polyline points="1350,311 1389,311" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<polyline points="1205,378 1205,396" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="396" width="290" height="42" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1070" y="414" font-size="12" fill="#111" font-weight="bold">On board: TH1 thermistor</text>
+<text x="1070" y="428.5" font-size="10.5" fill="#333">JP9 open</text>
+<polyline points="1205,438 1205,454" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="454" width="290" height="42" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1070" y="472" font-size="12" fill="#111" font-weight="bold">On board: 2 x 10,000 uF</text>
+<text x="1070" y="486.5" font-size="10.5" fill="#333">bulk filter, bank indicator LEDs</text>
+<polyline points="1205,496 1205,512" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1060" y="512" width="290" height="22" fill="#b9770e"/>
+<text x="1068" y="527.5" font-size="12" fill="#fff" font-weight="bold">Bank fuses: 5x20 slow-blow, 10 A max</text>
+<rect x="1060" y="534" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="546.8" font-size="10.5" fill="#111" font-weight="bold">Fuse</text>
+<text x="1126" y="546.8" font-size="10.5" fill="#111" font-weight="bold">Supplies</text>
+<text x="1286" y="546.8" font-size="10.5" fill="#111" font-weight="bold">Rating</text>
+<rect x="1060" y="552" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="564.8" font-size="10.5" fill="#111">F1</text>
+<text x="1126" y="564.8" font-size="10.5" fill="#111">bank A, J6 pin 6</text>
+<text x="1286" y="564.8" font-size="10.5" fill="#111">TBD</text>
+<rect x="1060" y="570" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="582.8" font-size="10.5" fill="#111">F2</text>
+<text x="1126" y="582.8" font-size="10.5" fill="#111">bank B, J7 pin 5</text>
+<text x="1286" y="582.8" font-size="10.5" fill="#111">TBD</text>
+<rect x="1060" y="588" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="600.8" font-size="10.5" fill="#111">F3</text>
+<text x="1126" y="600.8" font-size="10.5" fill="#111">bank C, J8 pin 4</text>
+<text x="1286" y="600.8" font-size="10.5" fill="#111">TBD</text>
+<rect x="1060" y="512" width="290" height="94" fill="none" stroke="#b9770e" stroke-width="1.6"/>
+<text x="1060" y="636" font-size="11" fill="#111">F_SENS sensor feed leaves DP-29 separately (not on this board, not cut by K1).</text>
+<text x="1060" y="670" font-size="13" fill="#111" font-weight="bold">5 V NeoPixel power and data</text>
+<rect x="1060" y="682" width="290" height="42" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
+<text x="1070" y="700" font-size="12" fill="#111" font-weight="bold">DP-30 5 V supply, then F_5V_LED</text>
+<text x="1070" y="714.5" font-size="10.5" fill="#333">rating TBD</text>
+<polyline points="1205,724 1205,740" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<rect x="1060" y="740" width="290" height="22" fill="#1a7a2e"/>
+<text x="1068" y="755.5" font-size="12" fill="#fff" font-weight="bold">J10: NeoPixel 5 V input</text>
+<rect x="1060" y="762" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="774.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="1100" y="774.8" font-size="10.5" fill="#111" font-weight="bold">Connect</text>
+<rect x="1060" y="780" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="792.8" font-size="10.5" fill="#111">1</text>
+<text x="1100" y="792.8" font-size="10.5" fill="#111">GND: 5 V return</text>
+<rect x="1060" y="798" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="810.8" font-size="10.5" fill="#111">2</text>
+<text x="1100" y="810.8" font-size="10.5" fill="#111">GND</text>
+<rect x="1060" y="816" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="828.8" font-size="10.5" fill="#111">3</text>
+<text x="1100" y="828.8" font-size="10.5" fill="#111">+5 V from F_5V_LED</text>
+<rect x="1060" y="834" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="846.8" font-size="10.5" fill="#111">4</text>
+<text x="1100" y="846.8" font-size="10.5" fill="#111">+5 V</text>
+<rect x="1060" y="740" width="290" height="112" fill="none" stroke="#1a7a2e" stroke-width="1.6"/>
+<polyline points="1205,852 1205,870" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<rect x="1060" y="870" width="290" height="42" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="1070" y="888" font-size="12" fill="#111" font-weight="bold">On-board fuse F4</text>
+<text x="1070" y="902.5" font-size="10.5" fill="#333">rating TBD</text>
+<polyline points="1205,912 1205,928" fill="none" stroke="#1a7a2e" stroke-width="1.6" marker-end="url(#ag)"/>
+<rect x="1060" y="928" width="290" height="22" fill="#1a7a2e"/>
+<text x="1068" y="943.5" font-size="12" fill="#fff" font-weight="bold">J11: LED group 1 (board 0, B15)</text>
+<rect x="1060" y="950" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="962.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="1100" y="962.8" font-size="10.5" fill="#111" font-weight="bold">Connect</text>
+<rect x="1060" y="968" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="980.8" font-size="10.5" fill="#111">1</text>
+<text x="1100" y="980.8" font-size="10.5" fill="#111">+5 V (after F4)</text>
+<rect x="1060" y="986" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="998.8" font-size="10.5" fill="#111">2</text>
+<text x="1100" y="998.8" font-size="10.5" fill="#111">data (level shifted on board)</text>
+<rect x="1060" y="1004" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1016.8" font-size="10.5" fill="#111">3</text>
+<text x="1100" y="1016.8" font-size="10.5" fill="#111">GND</text>
+<rect x="1060" y="928" width="290" height="94" fill="none" stroke="#1a7a2e" stroke-width="1.6"/>
+<rect x="1060" y="1034" width="290" height="22" fill="#1a7a2e"/>
+<text x="1068" y="1049.5" font-size="12" fill="#fff" font-weight="bold">J12: LED group 2 (board 1, B15)</text>
+<rect x="1060" y="1056" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1068.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="1100" y="1068.8" font-size="10.5" fill="#111" font-weight="bold">Connect</text>
+<rect x="1060" y="1074" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1086.8" font-size="10.5" fill="#111">1</text>
+<text x="1100" y="1086.8" font-size="10.5" fill="#111">+5 V (after F4)</text>
+<rect x="1060" y="1092" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1104.8" font-size="10.5" fill="#111">2</text>
+<text x="1100" y="1104.8" font-size="10.5" fill="#111">data (level shifted on board)</text>
+<rect x="1060" y="1110" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1122.8" font-size="10.5" fill="#111">3</text>
+<text x="1100" y="1122.8" font-size="10.5" fill="#111">GND</text>
+<rect x="1060" y="1034" width="290" height="94" fill="none" stroke="#1a7a2e" stroke-width="1.6"/>
+<rect x="1060" y="1140" width="290" height="22" fill="#555"/>
+<text x="1068" y="1155.5" font-size="12" fill="#fff" font-weight="bold">J14: 5 V output (no project assignment)</text>
+<rect x="1060" y="1162" width="290" height="18" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1174.8" font-size="10.5" fill="#111" font-weight="bold">Pin</text>
+<text x="1116" y="1174.8" font-size="10.5" fill="#111" font-weight="bold">Signal</text>
+<rect x="1060" y="1180" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1192.8" font-size="10.5" fill="#111">1, 2</text>
+<text x="1116" y="1192.8" font-size="10.5" fill="#111">GND</text>
+<rect x="1060" y="1198" width="290" height="18" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="1066" y="1210.8" font-size="10.5" fill="#111">3, 4</text>
+<text x="1116" y="1210.8" font-size="10.5" fill="#111">+5 V (after F4)</text>
+<rect x="1060" y="1140" width="290" height="76" fill="none" stroke="#555" stroke-width="1.6"/>
+<rect x="1060" y="1240" width="600" height="62" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
+<text x="1070" y="1258" font-size="12" fill="#111" font-weight="bold">USB</text>
+<text x="1070" y="1273" font-size="11" fill="#333">One USB link from DP-27 Host computer to each processor board (board 0, board 1); powers the processor boards.</text>
+<rect x="1060" y="1316" width="600" height="62" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="1070" y="1334" font-size="12" fill="#111" font-weight="bold">Ground</text>
+<text x="1070" y="1349" font-size="11" fill="#333">Single star ground at the CobraPin board ground; one earth bond. See grounding architecture.</text>
+<text x="20" y="1402" font-size="11" fill="#555">Not shown: J13, JP1-JP8 (no project assignment). Fuse names F_MAIN, F_SENS and F_5V_LED are project fuses; F1-F4 are CobraPin designators.</text>
 </svg>

@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261129-02 · **Date:** 2026-11-29
+**Revision:** 20261129-03 · **Date:** 2026-11-29
 
 ## Block diagram
 
@@ -19,13 +19,15 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 | Tier | Scope | Protection |
 |---|---|---|
 | Mains | Whole machine | Fused + switched AC inlet (F_AC, DP-13 Master power switch), chassis earth bond, GFCI (portable use) |
-| Tier 1 | Coil rail (all 18 coils) | F_MAIN; K1 master coil-rail cutoff ahead of the CobraPin coil power input J9, driven from CobraPin relay output J15 (output 1-0-1) — opens on firmware-watchdog timeout **or** a firmware fault command; 24 V rail-current stuck-on detect (implementation TBD); bulk capacitor + bleeder (P-03/P-04; bleeder on the CobraPin side of K1) |
-| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F8 and the 5 V rail fuses — clear a hard short and isolate one branch |
+| Tier 1 | Coil rail (all 18 coils) | F_MAIN; K1 master coil-rail cutoff ahead of the CobraPin coil power input J9, driven from CobraPin relay output J15 (output 1-0-1) — opens on firmware-watchdog timeout **or** a firmware fault command; 24 V rail-current stuck-on detect (implementation TBD); bleeder P-04 across J9 +24 V and GND (CobraPin side of K1) |
+| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch |
 | Tier 3 | One device | Fail-safe default: each CobraPin gate pulldown holds its MOSFET OFF on loss of signal; flyback diode per coil output; switch inputs protected by a resettable fuse and a 3.3 V clamp; LEDs de-energize with 5 V loss; single star ground |
 
 **Stuck coil or shorted driver (≈4.5 A):** to be cleared by rail-current detection dropping K1, not by a fuse — a fuse rated to pass the fire pulse is not expected to open at 4.5 A. CobraPin has no rail-current detection and its implementation is TBD. **Hard shorts (tens of A):** cleared by the bank fuses; one open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
 
-**Surge limiter:** CobraPin thermistor TH1 (NTC, 1.5 Ω at 25 °C) is in series with J9 and limits switch-on current. Its resistance falls as it heats, and jumper JP9 bypasses it. It is not a safety layer.
+**Surge limiter:** CobraPin thermistor TH1 (NTC, 1.5 Ω at 25 °C) is in series with J9 and limits switch-on current. Its resistance falls as it heats. Jumper JP9, which bypasses it, is left open. It is not a safety layer.
+
+**Bulk filter:** the CobraPin 2 × 10,000 µF capacitors are the 24 V bulk filter; there is no external capacitor bank.
 
 **Open safety items**
 
@@ -33,8 +35,8 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 |---|---|
 | Firmware opens K1 on watchdog timeout | Not verified for OPP firmware |
 | 24 V rail-current stuck-on detect | Implementation TBD |
-| K1 part, rating and drive interface | TBD. J15 provides 5 V and a low-side control output intended for a relay module; the CobraPin board has no flyback diode on that output |
-| Stored charge | CobraPin carries 2 × 10,000 µF downstream of K1. Opening K1 does not discharge it. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required on the CobraPin side of K1; value and connection point TBD |
+| K1 part, rating and drive interface | TBD. J15 provides 5 V and a low-side control output intended for a relay module; the CobraPin board has no flyback diode on that output. J15 pin 1 (5 V) comes from a processor board's USB-powered 5 V pin, not from DP-30 (traced in the v2.01 design files) |
+| Stored charge | CobraPin carries 2 × 10,000 µF downstream of K1. Opening K1 does not discharge it. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND, on the CobraPin side of K1; value and discharge time TBD |
 | Re-closing K1 | Recharges the CobraPin capacitors; surge with a warm TH1 not evaluated |
 
 ### Circuit fuse table
@@ -49,11 +51,11 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 | CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | TBD |
 | CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | TBD |
 | CobraPin F4 | 2 | CobraPin NeoPixel 5 V input J10 to J11, J12, J14 | — | TBD |
-| F8 | 2 | 24 V inductive sensors x10 (DP-18 x7, DB-01, DB-03, DB-04) | — | TBD |
+| F_SENS | 2 | 24 V inductive sensors x10 (DP-18 x7, DB-01, DB-03, DB-04) | — | TBD |
 | F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
 | F_5V_LED | 2 | 5 V lighting rail (WS2812B addressable LEDs, ~103) | — | TBD |
 
-Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F8 carries no coils. K1 cuts only the 24 V coil rail; the F8 sensor feed is separate. Fuse designators F1–F4 are those on the CobraPin board.
+Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coil counts are confirmed by bench test). F_SENS carries no coils. K1 cuts only the 24 V coil rail; the F_SENS sensor feed is separate. Fuse designators F1–F4 are those on the CobraPin board.
 
 ## Grounding architecture
 

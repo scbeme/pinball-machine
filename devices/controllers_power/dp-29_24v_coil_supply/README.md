@@ -1,19 +1,20 @@
 # DP-29 24 V coil supply
 
-**Revision:** 20261106-02 · **Source:** PMDD Table 5.3-3 (P-02 to P-05, P-10), Table 5.3-4
+**Revision:** 20261129-01 · **Source:** PMDD Table 5.3-3 (P-02, P-04, P-05, P-10), Table 5.3-4
 
 ## 1. Requirements
 
 | Item | Requirement |
 |---|---|
-| Function | 24 V DC to all solenoid positive terminals through fused feeds F1–F7, and to the 24 V inductive proximity sensors through fused feed F8 |
+| Function | 24 V DC to the coils through F_MAIN, K1 and CobraPin coil power input J9, and to the 24 V inductive proximity sensors through fused feed F_SENS |
 | Supply rating | TBD (current rating) |
-| Bulk filter | Capacitor bank across the 24 V rail at the distribution point. Value TBD |
-| Discharge | Bleeder resistor across the bank; LED driven from capacitor voltage (on = charged); posted wait-time label. Discharge time TBD |
-| Fusing | Slow-blow fuse per feed F1–F8, rated above hold/operating current and below sustained-fault level. Ratings TBD |
-| Distribution | 24 V bus bar and fuse block fed by the supply; feeds F1–F8 originate here. F8 sensor feed is separate from all coil feeds |
-| Wiring | Solenoid feed 18 AWG. Supply-to-bus-bar trunk and F8 feed gauge TBD |
-| Feed table | Electrical Master (feeds, devices, coil counts) |
+| Overload protection | Constant-current limiting, confirmed on the datasheet of the exact model. A supply that shuts down or hiccups on overload is not used |
+| Bulk filter | CobraPin on-board 2 × 10,000 µF; no external capacitor bank |
+| Discharge | Bleeder resistor across J9 +24 V and GND (CobraPin side of K1); LED driven from capacitor voltage (on = charged); posted wait-time label. Value and discharge time TBD |
+| Fusing | F_MAIN on the coil rail, ahead of K1. F_SENS on the sensor feed: slow-blow, rated above operating current and below sustained-fault level. Ratings TBD. Coil bank fuses F1–F3 are on the CobraPin board |
+| Distribution | Supply output to F_MAIN, K1, then J9 pins 3 and 4; return from J9 pins 1 and 2. Supply output to F_SENS, then the sensors; F_SENS is not cut by K1. Fuse holders and terminals TBD |
+| Wiring | Wire gauge for the coil-rail trunk (supply to J9) and the F_SENS feed TBD. Coil wire: Electrical Master |
+| Fuse and bank table | [Electrical Master](../../../system/electrical_master.md#safety-architecture) |
 
 ## 2. Mechanical
 
