@@ -1,6 +1,6 @@
 # OPP Firmware: Open-Source Baseline (Not Configured)
 
-**Revision:** 20261129-01 · **Date:** 2026-11-29
+**Revision:** 20261207-01 · **Date:** 2026-12-07
 
 Controller firmware for the DP-28A CobraPin processor boards, board 0 and board 1: the same base image on both, each with its own OPP configuration (`machine_master.md` Software item 1). This folder holds the open-source baseline only; no project configuration has been applied. When a configured or modified build exists, its files are added here and this page is updated. The folder always holds the latest version, so no other firmware record is kept.
 
@@ -34,5 +34,5 @@ Upload: over USB with the OPP `Gen2Test.py` tool; the board serial number is set
 
 | Board | Status |
 |---|---|
-| SweetLED (preferred) | Firmware and configuration not verified |
+| SweetLED | Same firmware as the other boards (maker). `CobraPin_Board252_FC_inputs.py`, same upstream folder and commit; wing layout NEO, INP, INP, INP; SHA-256 `f61f2536b742e2beede567e1daea83732acaea34c6f5f3a8e693387287fc898f`. Not loaded or verified |
 | CobraPin Satellite (backup) | `CobraPin_Board3_Satellite_servos.py` is in the same upstream folder; configuration not selected |

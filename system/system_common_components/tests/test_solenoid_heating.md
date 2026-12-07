@@ -1,8 +1,8 @@
 # Test Card — Solenoid Fire Modes and Heating (JF-1039B Bench Rig)
 
-**Revision:** 20261130-02
+**Revision:** 20261207-01
 
-**Supersedes:** 20261130-01
+**Supersedes:** 20261130-02
 
 ## Header
 
@@ -10,14 +10,14 @@
 |---|---|
 | Test ID / name | Solenoid fire modes and heating |
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
-| Date | 2026-11-30 |
+| Date | 2026-12-07 |
 | Tester | Scott |
 | Status | Planned. Rig not built; firmware not written. No results recorded. |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure) |
 
 ## Test Setup
 
-One breadboard copy of a CobraPin v2.01 coil channel and one device-selectable test firmware (Blue Pill) test the JF-1039B at the fire parameters of each device. All solenoid firing runs through firmware (no hardware autofire), as in the final machine; the final machine runs OPP firmware and the rig runs custom test firmware. The coil is the same JF-1039B for every mode, so the thermal characterization (T3) runs once and each mode maps its average power onto it. All measurements use the Fluke 177.
+One perf board copy of a CobraPin v2.01 coil channel (power board plus one solenoid driver board) and one device-selectable test firmware (Blue Pill) test the JF-1039B at the fire parameters of each device. All solenoid firing runs through firmware (no hardware autofire), as in the final machine; the final machine runs OPP firmware and the rig runs custom test firmware. The coil is the same JF-1039B for every mode, so the thermal characterization (T3) runs once and each mode maps its average power onto it. All measurements use the Fluke 177.
 
 ### Fire categories and modes
 
@@ -57,9 +57,9 @@ Calculated from the source table.
 
 | Item | Value |
 |---|---|
-| Build | Breadboard copy of one CobraPin v2.01 coil channel; channel 2 DNP |
+| Build | Two perf boards: +24 V power board and one solenoid driver board (copy of one CobraPin v2.01 coil channel); channel 2 DNP |
 | Supply | Owned regulated bench supply, 30 V / 5 A maximum; constant-voltage and constant-current use (constant-current mode not verified). Run at 12 V first, then 24 V; current limit about 3 A at 12 V and about 5 A at 24 V; 1.5 A for T3. F1 stays 4 A slow-blow |
-| Power path | +V, coil, drain, source and ground runs are 18 AWG wire or perf-board traces sized for 4.5 A per channel (Scott); solderless breadboard carries signals only |
+| Power path | +V, coil, drain, source and ground runs are 18 AWG wire or perf-board traces sized for 4.5 A per channel (Scott) |
 | Controller | Blue Pill STM32F103C8T6 (USB-C board), powered from USB |
 | Toolchain | PlatformIO on the MacBook Air |
 | Upload and settings | USB bootloader upload and USB virtual serial on the same USB-C cable. An ST-Link is needed only for the one-time bootloader install |
@@ -67,6 +67,30 @@ Calculated from the source table.
 | Channel assignment | Channel 1: PA8 (final J7 pin 1, coil 0-0-1, DC-04B Flipper lower-L) with SW1 on PB12 (final J1 pin 2, switch 0-0-1, DP-09L Flipper button L). Channel 2, DNP: PA9 (final J7 pin 2, coil 0-0-2, DC-02A Slingshot L) with SW2 on PB13 |
 | Solenoid | JF-1039B, 5.2–5.4 Ω bench resistance; plunger return spring and C-clip removed (default drop-target configuration; configuration per run to be recorded) |
 | Meter | Fluke 177 only. DC V 6.000 V range: 1 mV, ±(0.09 % + 2 counts). DC A: 60 mA / 400 mA / 6 A / 10 A ranges, about ±(1.0 % + 3 counts), burden 37 mV/A on the 10 A input, 4 updates/s. It cannot capture the 50 ms fire peak. Current is measured on the A (10 A) jack only |
+
+### Rig boards and wiring
+
+![Rig boards and daisy-chain wiring](draft_solenoid_rig_interconnect.png)
+
+Board drawing labels that differ from Figure 1 and the parts table:
+
+| Figure 1 | Board drawing |
+|---|---|
+| R1 100 Ω | R7 |
+| R2 10 kΩ | R1 |
+| R3 1 kΩ | R6 |
+| R8 100 kΩ | R8 |
+| D1 1N4007 | Labeled C1 |
+| C1 2200 µF | C2 |
+| R11 2.2 kΩ | R2 |
+| D5 fuse-good LED | D1 |
+
+| Connection | Rule |
+|---|---|
+| Power board test jumper | Stays fitted. It reads supply current, which is not coil current during PWM hold |
+| Coil current (JT1) | Fluke in series with one coil lead, between the coil and the driver board 2-position terminal |
+| Gate signal | PA8 to the driver board 3-position terminal, pin 1 (left). The drawing label reads "GATE OUT > GPIO IN"; the signal runs from the GPIO to the gate |
+| SW1 | PB12 to GND (not on the board drawing) |
 
 ### Schematic
 
@@ -84,11 +108,11 @@ Calculated from the source table.
 | COIL_LO1 / COIL_LO2 | L1 (TP2) / L2 bottom terminal, JT1 / JT2 terminal 1 |
 | DRAIN1 / DRAIN2 | JT1 / JT2 terminal 2, Q1 / Q2 pin 2 (D), D1 / D2 anode |
 | SOL1 / SOL2 | U1 PA8 / PA9, R1 / R4 (U1 side), R2 / R5 top, R3 / R6 top |
-| GATE1 / GATE2 | R1 / R4 (Q side), Q1 / Q2 pin 1 (G) |
+| GATE1 / GATE2 | R1 / R4 (Q side), Q1 / Q2 pin 1 (G), R8 / R9 (other end to source) |
 | LED1 / LED2 | R3 / R6 bottom, D3 / D4 anode; cathode to GND |
 | SW1_IN / SW2_IN | SW1 / SW2, U1 PB12 / PB13 (internal pull-up enabled in firmware; switch closes to GND) |
 | USB | U1 on-board USB-C connector (PA11 / PA12) to the MacBook Air through a USB-C to A adapter and an A to C cable |
-| STAR GND | Supply − terminal. Q1 / Q2 source, C1 −, R2, R5, D3, D4, D5, SW1, SW2 and U1 GND each return to this one point |
+| STAR GND | Power board ground (supply − terminal net). Q1 / Q2 source, R8 / R9, C1 −, R2, R5, D3, D4, D5, SW1, SW2 and U1 GND each return to this one point |
 
 **Parts table and BOM** *(no prices; Scott handles procurement; Status: Required = needed for the channel-1 rig, Optional = convenience or spare, DNP = channel 2, populated for a second-coil test)*
 
@@ -101,12 +125,13 @@ Calculated from the source table.
 | R1 | Resistor | 100 Ω | 1 | Required | Gate series. A 3.3 V step across 100 Ω is about 33 mA peak; the GPIO output impedance limits it to about 20 mA, under the 25 mA per-pin absolute maximum (STM32F103x8/xB Table 37 output levels) |
 | R2 | Resistor | 10 kΩ | 1 | Required | Gate pulldown, GPIO side |
 | R3 | Resistor | 1 kΩ | 1 | Required | Gate LED series, GPIO side |
-| D3 | LED, 3 mm yellow | — | 1 | Required | Gate indicator |
+| R8 | Resistor | 100 kΩ | 1 | Required | Gate to source; holds the gate off if the GNDREF wire opens |
+| D3 | LED, 3 mm green | — | 1 | Required | Gate indicator |
 | SW1 | Pushbutton | — | 1 | Required | Fire input, PB12 |
 | F1 | Slow-blow fuse, Littelfuse 218 series (004.), 5×20 mm, with holder | 4 A | 1 | Required | Nominal melting I²t 69.1 A²s (test condition not stated); the datasheet gives no DC current rating; fire-pulse I²t at most 1.0 A²s (4.5² × 0.05); about 3.2 A RMS at a 100 ms refire interval (calculated). Does not protect the coil in a stuck-on fault. Channel 2 stays DNP, so F1 stays 4 A |
 | C1 | Electrolytic | 2200 µF 50 V | 1 | Required | Supply decoupling only; the 4.5 A × 50 ms fire pulse comes from the bench supply (2200 µF alone would droop about 100 V over the pulse). Candidate: Rubycon YXJ 50YXJ2200M16X35.5 — 16 mm diameter, 7.5 mm lead spacing, 37.5 mm max seated height, ripple 3150 mA rms at 105 °C / 100 kHz (Rubycon sheet RYXJ-1039-1; DigiKey) |
 | — | 18 AWG wire, perf board | — | as needed | Required | All high-current paths |
-| JT1 | 2-position screw terminal (Phoenix Contact MKDS 1,5/2-5,08 candidate) | — | 1 | Required | Jumper installed in normal running; the Fluke 177 replaces it for current. 17.5 A nominal (IEC), UL 10 A, AWG 30–14. Scott has not selected a part |
+| JT1 | Break point in one coil lead | — | 1 | Required | Lead connected straight in normal running; the Fluke 177 is put in series for coil current |
 | — | USB-C to A adapter and A to C cable | — | 1 | Required | Power, upload and serial |
 | — | Bench supply; Fluke 177 | — | — | Owned | |
 | — | Thermometer (room temperature) and timer | — | 1 each | Required | T_cold and time since stop |
@@ -117,26 +142,29 @@ Calculated from the source table.
 | Q2 | IRLZ44NPbF | — | 1 | DNP | |
 | D2 | 1N4007 | — | 1 | DNP | |
 | R4 / R5 / R6 | Resistors | 100 Ω / 10 kΩ / 1 kΩ | 1 each | DNP | Gate network, channel 2 |
-| D4 | LED, 3 mm yellow | — | 1 | DNP | |
+| R9 | Resistor | 100 kΩ | 1 | DNP | Gate to source, channel 2 |
+| D4 | LED, 3 mm green | — | 1 | DNP | |
 | SW2 | Pushbutton | — | 1 | DNP | PB13 |
-| JT2 | 2-position screw terminal | — | 1 | DNP | Same as JT1 |
+| JT2 | Break point in one coil lead | — | 1 | DNP | Same as JT1 |
 
 ### Deviations from the final design
 
 | Item | Rig | Final design (reference) | Reason |
 |---|---|---|---|
-| Build | Breadboard copy of one channel | CobraPin v2.01 circuit board | Rig driver choice (Scott) |
+| Build | Perf board copy of one channel | CobraPin v2.01 circuit board | Rig driver choice (Scott) |
+| R8 / R9 | 100 kΩ gate to source | None | Gate held off if the GNDREF wire opens (Scott, 2026-12-02) |
+| D3 / D4 | Green LED | Yellow LED | Rig board layout (Scott) |
 | Firmware | Custom test firmware | OPP 3.0.0.1 | Test firmware choice (Scott) |
 | Hold pattern | Copied from the OPP source; output timing not measured | Generated by OPP | Source-to-image equivalence not verified |
 | Q1 / Q2 | IRLZ44NPbF, TO-220 | LSGG10R085W3, TO-252 | No manufacturer datasheet found for the CobraPin MOSFET |
-| D1 / D2 | 1N4007, through-hole | 1 A 1000 V, SOD-123 | Breadboard package |
+| D1 / D2 | 1N4007, through-hole | 1 A 1000 V, SOD-123 | Through-hole package |
 | F1 | 4 A slow-blow on the rig supply | CobraPin F2 bank fuse, 5×20 mm slow-blow, rating TBD (10 A maximum) | Bench protection |
 | C1 | 2200 µF; no surge limiter | 2 × 10,000 µF with TH1 NTC 1.5 Ω in series with J9 | Supply decoupling only |
 | Switch input | Direct to PB12 / PB13 | Resettable fuse and 3.3 V clamp per input | Short bench wiring |
 | SW2 on PB13 | Fires channel 2 (DNP) | PB13 is DP-09R Flipper button R, which fires coil 0-0-9 (DC-04C Flipper lower-R) | Second-coil test input |
-| JT1 / JT2 | Screw terminal with jumper in the coil path | None | Fluke 177 current reading |
+| JT1 / JT2 | Break point in the coil lead | None | Fluke 177 current reading |
 | D5 / R11 | Fuse-good LED | CobraPin on-board bank indicator LEDs | Indication; optional |
-| Grounds | Star at the supply − terminal | Machine single star ground | Single-supply rig |
+| Grounds | Star at the power board ground | Machine single star ground | Single-supply rig |
 | Load | Bench coil with plunger load per run | Device mechanism (flipper lever, drop-target lifter, kicker, eject) | Heating depends on the coil's electrical power; mechanical load per device is not on the rig |
 
 Not deviations (mirror the CobraPin channel): low-side N-channel MOSFET; gate network (GPIO → 100 Ω → gate; 10 kΩ pulldown and 1 kΩ + yellow LED on the GPIO side); flyback diode with anode at the coil output and cathode at the coil supply; coil between the output and the supply; firmware-fired; PA8 / PB12 and PA9 pin assignments.
@@ -160,13 +188,13 @@ Settings over USB serial: mode (A1, A2, B), fire_ms (1–255), step (1–15), st
 
 | Quantity | Method |
 |---|---|
-| Cold resistance R_cold | Coil at room temperature; record T_cold. Supply constant current 0.50 A (voltage setting about 6 V), measure command, Fluke volts on TP1–TP2 (V_cold). Output off, replace the JT1 jumper with the Fluke on A, measure command, read I. R = V / I. The coil dissipates about 1.3 W during a reading (calculated), so keep readings short |
+| Cold resistance R_cold | Coil at room temperature; record T_cold. Supply constant current 0.50 A (voltage setting about 6 V), measure command, Fluke volts on TP1–TP2 (V_cold). Output off, open JT1 and put the Fluke on A in series, measure command, read I. R = V / I. The coil dissipates about 1.3 W during a reading (calculated), so keep readings short |
 | Hot resistance after a run | Stop the run and note the time. Set the supply as above, take timed V readings on TP1–TP2, then I at JT1 with the same supply setting. Extrapolate the readings back to the stop time |
 | Winding temperature rise | ΔT = (R_hot / R_cold − 1)(234.5 + T_cold), °C |
 | Live trend during hold (T6) | Fluke on A at JT1, constant supply voltage: ΔT ≈ (I_start / I_now − 1)(234.5 + T_cold). Assumes continuous coil current (not verified); diode and MOSFET voltage changes with their temperature affect it. The reported temperature is the after-run resistance value |
 | Resolution | 1 mV in about 2.65 V is about 0.1 °C (calculated; excludes meter and supply stability) |
 
-Changing the JT1 jumper or meter jacks is done with the output off.
+Opening JT1 or changing meter jacks is done with the output off.
 
 ### Rig limits (starting values; firmware settings)
 

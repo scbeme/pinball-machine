@@ -284,7 +284,7 @@
 <text x="1434" y="1394" font-size="10" fill="#111" font-weight="bold">GND★</text>
 <rect x="1160" y="1420" width="520" height="100" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="1170" y="1438" font-size="12" fill="#111" font-weight="bold">DP-28B Expansion board</text>
-<text x="1170" y="1453" font-size="11" fill="#333">Preferred: CobraPin SweetLED board. Backup: CobraPin Satellite board.</text>
+<text x="1170" y="1453" font-size="11" fill="#333">CobraPin SweetLED board (OPP 252). Backup: CobraPin Satellite board.</text>
 <text x="1170" y="1468" font-size="11" fill="#333">Inputs: DP-01A–F, DP-19, DP-21; LED group 3.</text>
 <text x="1170" y="1483" font-size="11" fill="#333">Power, ground, USB and pins: TBD</text>
 <rect x="1910" y="880" width="320" height="92" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
@@ -433,7 +433,7 @@
 <text x="786" y="1744.5" font-size="10.5" fill="#111">DP-28B</text>
 <text x="966" y="1744.5" font-size="10.5" fill="#111">Expansion board</text>
 <text x="1216" y="1744.5" font-size="10.5" fill="#111">1</text>
-<text x="1286" y="1744.5" font-size="10.5" fill="#111">SweetLED preferred; Satellite backup</text>
+<text x="1286" y="1744.5" font-size="10.5" fill="#111">SweetLED; Satellite backup</text>
 <rect x="780" y="1750" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1763.5" font-size="10.5" fill="#111">L</text>
 <text x="966" y="1763.5" font-size="10.5" fill="#111">Solenoids</text>
