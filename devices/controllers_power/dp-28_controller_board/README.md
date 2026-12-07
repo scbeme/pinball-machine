@@ -1,11 +1,23 @@
 # DP-28 controller board
 
-**Revision:** 20261130-02 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261207-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller, with two plug-in Blue Pill (STM32F103C8T6) processor boards, board 0 and board 1 | Coil drivers, switch inputs, light groups 1 and 2 |
-| DP-28B | Expansion board. Preferred: CobraPin SweetLED board. Backup, if SweetLED documentation is not received: CobraPin Satellite board | Further switch inputs and light group 3; pins TBD |
+| DP-28B | Expansion board: CobraPin SweetLED board. Backup: CobraPin Satellite board | Further switch inputs and light group 3; pins TBD |
+
+### Expansion board (DP-28B): CobraPin SweetLED
+
+Source: Cobra Amusements reply, received 2026-12-07.
+
+| Item | Value |
+|---|---|
+| Processor and firmware | Same processor as the other CobraPin boards; same firmware |
+| OPP number | 252 ([configuration file](../../../system/software/opp/README.md#expansion-board-dp-28b)) |
+| Pin numbers | Marked on the board silkscreen; not yet recorded |
+| Inputs | 60 V blocking diode per input |
+| LED output | J7: data and ground only. LED chain power is supplied separately |
 
 ## 1. Requirements
 

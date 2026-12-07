@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261130-01 · **Date:** 2026-11-30
+**Revision:** 20261207-01 · **Date:** 2026-12-07
 
 ## Block diagram
 
@@ -77,7 +77,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 | ID | Board | Content |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
-| DP-28B | Expansion board | Preferred: CobraPin SweetLED board (switch inputs and one NeoPixel output). Backup, if SweetLED documentation is not received: CobraPin Satellite board. Pins TBD |
+| DP-28B | Expansion board | CobraPin SweetLED board, OPP number 252 (switch inputs and one NeoPixel output, J7). Backup: CobraPin Satellite board. Pins TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
 - **Firing rule:** a firing input and its coil are on the same processor board.
@@ -225,7 +225,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 |---|---|---|
 | J11 pin 2 | Board 0, B15 | LED group 1 |
 | J12 pin 2 | Board 1, B15 | LED group 2 |
-| DP-28B, TBD | DP-28B | LED group 3 |
+| DP-28B J7 (data, ground) | DP-28B | LED group 3 |
 
 ### Wing configuration
 
@@ -264,7 +264,7 @@ Input and coil are on processor board 0.
 
 | Item | Reason |
 |---|---|
-| DP-28B pin numbers | Expansion board documentation not received |
+| DP-28B pin numbers | Marked on the board silkscreen; not yet recorded |
 | DP-03 Spinner | Sensor undefined; expansion board input expected |
 | DP-04 Tilt sensor | Sensor undefined; no analog wing type |
 | DB-02 Ball lock | Quantity 0–1 |
