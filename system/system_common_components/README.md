@@ -22,7 +22,8 @@
 | Test card | Subject |
 |---|---|
 | [test_jf1039b_plunger_spring.md](tests/test_jf1039b_plunger_spring.md) | JF-1039B plunger return spring force vs shaft position |
-| [test_solenoid_heating.md](tests/test_solenoid_heating.md) | Solenoid fire modes and heating (JF-1039B bench rig) |
+| [test_solenoid_current.md](tests/test_solenoid_current.md) | Solenoid current test (JF-1039B bench rig; fuse selection, PWM range, worst-case current) |
+| [test_data_log_20261208-01.xlsx](tests/test_data_log_20261208-01.xlsx) | Solenoid current test data log (1/2/3-solenoid configs) |
 | [test_1173n21_modulus.md](tests/test_1173n21_modulus.md) | 1173N21 O-ring Young's modulus |
 | [test_1173n223_resilience.md](tests/test_1173n223_resilience.md) | 1173N223 O-ring resilience |
 | [test_rubber_band_single_strand.md](tests/test_rubber_band_single_strand.md) | Rubber band single strand, force vs stretch |
