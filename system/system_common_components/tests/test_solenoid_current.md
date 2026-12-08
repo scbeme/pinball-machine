@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261208-01
+**Revision:** 20261208-02
 
-**Supersedes:** test_solenoid_heating.md 20261207-01 (renamed; temperature testing removed)
+**Supersedes:** 20261208-01
 
 ## Header
 
@@ -12,9 +12,9 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-08 |
 | Tester | Scott |
-| Status | Planned. Rig not built; firmware not written. No results recorded |
-| Data log | [test_data_log_20261208-01.xlsx](test_data_log_20261208-01.xlsx) — Setup tab + one tab per configuration |
-| Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure) |
+| Status | Approved 2026-12-08 (Scott). Rig not built; firmware not written. No results recorded |
+| Data log | [test_data_log_20261208-02.xlsx](test_data_log_20261208-02.xlsx) — Setup tab + one tab per configuration |
+| Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
 ## Objectives
 
@@ -34,7 +34,7 @@ One perf-board copy of the CobraPin v2.01 coil channel is built with **three** s
 
 | Meter | Placement | Reads | Limit |
 |---|---|---|---|
-| Klein CL800 | Clamped around the main +24 V feed (test jumper stays fitted) | Total current, 1/2/3 coils | 60 A DC range, ±(2% + 8 digits); 3 samples/s — does not capture the 50 ms pulse peak |
+| Klein CL800 | Clamped around the main +24 V feed (test jumper stays fitted) | Total current, 1/2/3 coils | 60 A DC range, ±(2% + 8 digits); 3 samples/s — does not capture the fire pulse peak |
 | Fluke 177 | In series in one coil lead (JT1) | One solenoid's current | 10 A continuous; 20 A for 30 s max |
 
 The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so totals are read with the CL800 clamp and per-solenoid values with the Fluke.
@@ -43,7 +43,7 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 
 | Config | Supply |
 |---|---|
-| 1 solenoid | Owned bench supply, 30 V / 5 A max |
+| 1 solenoid | Owned bench supply, 30 V / 5 A max; set 24.0 V, current limit 5 A |
 | 2 and 3 solenoids | Owned 24 V / 15 A supply |
 
 ### Rig summary
@@ -56,21 +56,27 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Driver | IRLZ44NPbF (TO-220), one per channel; 100 Ω gate series, 10 kΩ gate pulldown, 1 kΩ + LED on the GPIO side, 100 kΩ gate-to-source |
 | Flyback | 1N4007 per channel, anode at the drain, cathode (band) at +V |
 | Solenoid | JF-1039B, 5.2–5.4 Ω bench resistance (no manufacturer datasheet); plunger return spring and C-clip removed (default drop-target configuration; record configuration per run) |
-| Fuse | 5×20 mm slow-blow, Littelfuse 218 series; candidate 1.25 A (see Fuse selection) |
+| Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
+| Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
 
-Rig drawing and schematic: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png), [`solenoid_heating_rig_schematic.svg`](solenoid_heating_rig_schematic.svg) (rig circuit; filename retained from the prior revision).
+Rig drawing and schematic: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png), [`solenoid_heating_rig_schematic.svg`](solenoid_heating_rig_schematic.svg) (rig circuit; filename retained from the prior revision). **The schematic is out of date:** it shows switches on PB12 / PB13 (not used) and no channel 3. The Outputs table below controls.
 
-### OPP hold pattern (replicated by the test firmware)
+### OPP PWM pattern (replicated by the test firmware)
 
-Source: openpinballproject/opp commit c639757, `Stm32Workbench/OppGen3/Src/Common/digital.c` (`PWM_MASK`, entry 2 × step − 1); version constant 3.0.0.1. The pattern repeats every 16 ms as 32 slots of 0.5 ms; the on slots are spread through the 16 ms. Flipper hold uses step/16 (step 1–15); the drop-target pulse-power test uses step/32 (step 1–32). Source-to-image equivalence is not verified.
+Source: openpinballproject/opp commit c639757, `Stm32Workbench/OppGen3/Src/Common/digital.c`, array `PWM_MASK[32]`; version constant 3.0.0.1. The pattern repeats every 16 ms as 32 slots of 0.5 ms; slot 0 is the least significant bit. Source-to-image equivalence is not verified. OPP is GPLv3; the firmware source cites the file and commit where it copies the table.
+
+| Setting | Table entry | Duty |
+|---|---|---|
+| `fire_step` N (1–32) | N − 1 | N / 32 |
+| `hold_step` N (1–8) | 2N − 1 | N / 16 |
 
 ## Configurations and runs
 
-Three configurations, one data tab each, three runs each (see the workbook).
+Three configurations, one data tab each, three recorded runs each. Config 1 also has two search tables (see the workbook).
 
 | Config | Coils | Runs | Records |
 |---|---|---|---|
-| 1 — flipper (single solenoid) | 1 | Min hold PWM; nominal hold PWM; full-power fire | Hold current (start and at 60 s), fire current |
+| 1 — flipper (single solenoid) | 1 | Minimum fire step search; minimum hold step search; min hold; nominal hold; full-power fire | Hold current (start and at 60 s), fire current |
 | 2 — two solenoids | 2 | Low PWM; mid PWM; full power | Total (CL800) and per-solenoid (Fluke) current |
 | 3 — three solenoids | 3 | Low PWM; mid PWM; full power | Total (CL800) and per-solenoid current; Run 3 = worst case |
 
@@ -95,67 +101,176 @@ Official 218 nominal melting I²t (A²·s): 1.25 A = 12.65, 1.6 A = 23.35, 2 A =
 
 **Tasks (recorded in this card):**
 
-1. From Config 3 Run 3, record the worst-case total current and the fire pulse width; compute the per-event I²t.
+1. From Config 3 Run 3, record the worst-case total current; use a fire pulse width of 30 ms (`fire_ms`, not `read_ms`) and compute the per-event I²t.
 2. From Config 1 Run 3, record the single-coil stuck current (trip basis).
 3. Select the slow-blow rating that passes task 1 (≤ 20% of the official melting I²t per event) and opens on task 2 (≥ 210% of rating). Record the selected rating and part number.
-4. If no single rating meets both, the design falls back to rail-current detection or a firmware max-on timer (Electrical Master, D44).
+4. If no single rating meets both, the design falls back to rail-current detection or a firmware max-on timer (Electrical Master, D44). This applies to the machine, not to this test firmware.
 
-## Test firmware requirements
+## Firmware specification
 
-| Function | Requirement |
+![Firmware state machine](test_solenoid_current_state_machine.svg)
+
+### Outputs
+
+| Item | Value |
 |---|---|
-| Boot | All outputs off at reset and boot |
-| fire | Fire 1, 2 or 3 selected outputs together at the set PWM step for fire_ms (1–255) |
-| hold | After fire, hold at the set step for hold_ms (config 1: up to 60 s) |
-| read | Same pattern and step for read_ms (default 1000, max 2000) so the current can be read |
-| stop | All outputs off immediately |
-| Guards | Output off at reset and boot; minimum refire interval; hold step capped at step_max; independent watchdog (IWDG) |
+| Channels 1 / 2 / 3 | PA8 / PA9 / PA10, active high. `coils` = N drives channels 1 to N together |
+| LED | Onboard PC13: on during Fire, Hold and Read; blinks (4 Hz) in the last 5 s of a hold |
+| USB | CDC on PA11 (D−) / PA12 (D+); reserved by USB, not available as outputs |
+| Input control | USB serial only; no switches. Blue Pill RESET button is the hardware abort |
 
-Settings over USB serial: coils (1/2/3), PWM step, fire_ms, hold_ms, read_ms, rate, count, refire_ms.
+### Settings
+
+| Name | Range | After reset |
+|---|---|---|
+| `coils` | 1–3 | Must be set |
+| `fire_step` | 1–32 | Must be set |
+| `fire_ms` | 1–255 | Must be set |
+| `hold_step` | 1–8 (step_max = 8) | Must be set if used |
+| `hold_ms` | 0–60000 (0 = no hold; starts when `fire_ms` ends) | 0 |
+| `read_ms` | 1–2000 | 1000 |
+| `count` | 1–10 (repeats of fire + hold) | 1 |
+| `refire_ms` | 1000–60000 | 1000 |
+
+### Commands
+
+| Command | Needs | Action |
+|---|---|---|
+| `set <name> <value>` | — | Change one setting |
+| `show` / `ver` | — | Print settings / name, card revision, build date |
+| `fire` | `coils`, `fire_step`, `fire_ms`; `hold_step` if `hold_ms` > 0 | Fire, then hold; repeat `count` times |
+| `read fire` / `read hold` | `coils` and that step | Output that step for `read_ms` |
+| Any character except CR or LF while busy | — | Stop: outputs off, repeats cancelled |
+
+| Item | Rule |
+|---|---|
+| Line end | LF ends a command. CR and LF never stop an output |
+| Bad input | Unknown command or out-of-range value: `ERR <reason>`, nothing changes |
+| CDC port | Opening or closing the virtual COM port does not reset the board or clear settings (STM32Cube CDC has no 1200-baud auto-reset). Only RESET, watchdog or USB power loss clears settings |
+| Replies | `OK`, `ERR <reason>`; `RUN <command> name=value ...` when an output starts; `DONE` or `STOPPED` when back in Idle (after cooldown) |
+| Pins at boot | PA8, PA9, PA10 driven low before anything else |
+| LED | PC13 is active low. A hold of 5 s or less blinks for the whole hold |
+| Clock | 72 MHz sysclk from the 8 MHz HSE crystal; USB 48 MHz. USB CDC depends on this clock (same as the WS2812B rig) |
+| PWM timing | 0.5 ms hardware timer interrupt, free-running. Outputs and time limits are handled in the interrupt |
+| Watchdog | IWDG 100 ms, started after clock, USB CDC and timer init, refreshed by the main loop only while the timer is ticking. Serial printing must not block |
+| Framework | STM32Cube HAL with the ST USB Device Library (CDC_ACM, virtual COM port) for the serial command interface; application at 0x08002000. Same framework, `bluepill_usb` env, bootloader, linker script and DFU upload as the WS2812B dome baseline rig ([USB bootloader card](test_bluepill_usb_bootloader.md)) — the same Blue Pill board. The WS2812B app used no USB device (SW1 + PC13 only); this app adds the ST CDC middleware, bootloader and env unchanged |
+| Files | `test_solenoid_current_main.c`, `test_solenoid_current_host.py`. No test-specific platformio.ini: build with the shared bench `test_bluepill_usb_bootloader_platformio.ini` (env `bluepill_usb`), as the WS2812B rig does |
+| PlatformIO project on the Air | Shared bench project `pio-bluepill` (the WS2812B rig project). Copy `test_solenoid_current_main.c` to `src/main.c`, build/upload env `bluepill_usb`; bootloader, linker and DFU scripts as in the USB bootloader card |
+
+### Build order
+
+| Step | Pass before continuing |
+|---|---|
+| 0 Host tools | Python `pyserial` and `openpyxl` available on the Air |
+| 1 USB serial only | `ver` answers over USB-C (tester unplugs, plugs and presses RESET to load) |
+| 2 Outputs, 24 V off, logic ground connected | Driver board LEDs follow `read fire`; stop and RESET turn them off |
+| 3 All commands and host script | Every command and range check answers as above |
+
+## Test procedure
+
+Run by Claude Code on the MacBook Air in real time. The tester does the physical tasks.
+
+| Prompt | Choices |
+|---|---|
+| Action done | Ready · Note · Stop |
+| Fire search result | Seated · Not seated · Repeat · Note (typed `X` stops) |
+| Hold search result | Held · Dropped · Repeat · Note (typed `X` stops) |
+| Held 60 s | Yes · No · Note · Stop |
+| Heat check | Normal · Questionable · Note · Stop |
+| Voltage, current | Typed number, optional note after it |
+
+- Claude sends an output only after "Ready" and sends all settings before each run. The host sends nothing while waiting for `DONE`.
+- During a live output, stop with RESET or the supply switch.
+- "Seated" = plunger fully retracted against its stop.
+- Hold runs: read the meter at the start and while the LED blinks; enter both after the run.
+- Claude Code shows the prompts. The host script handles serial, saves every command and reply to a log file, and writes the answers into a copy of the workbook, both under the repo working copy on the Air (actual path resolved at build time).
+- "Repeat" fires the same settings again; a repeated search shot gets its own row. At a current prompt, `r` repeats the output before you enter the value.
+- "Dropped" = the plunger falls before the LED goes off.
+- Meter for Config 1: Fluke 177 in the coil lead.
+- Workbook "PWM step" = `hold_step` on hold rows, otherwise `fire_step`; "Duty %" = step/16 or step/32 to match.
+
+### Run map
+
+All runs: supply 24.0 V, `count` 1, `refire_ms` 1000.
+
+| Run (in order) | Settings | Command | Workbook |
+|---|---|---|---|
+| Minimum fire step search | `coils` 1, `fire_ms` 30, `hold_ms` 0 | `fire` | Tab 1, fire search table |
+| Minimum hold step search | `coils` 1, `fire_step` 32, `fire_ms` 30, `hold_ms` 5000 | `fire` | Tab 1, hold search table |
+| Config 1 min hold | As above, `hold_step` = minimum found, `hold_ms` 60000 | `fire` | Tab 1 row 1 |
+| Config 1 nominal hold | As above, `hold_step` 3 | `fire` | Tab 1 row 2 |
+| Config 1 full power | `coils` 1, `fire_step` 32, `read_ms` 2000 | `read fire` | Tab 1 row 3 |
+| Config 2 / 3 low | `coils` 2 / 3, `fire_step` = minimum found, `read_ms` 2000 | `read fire` | Tab 2 / 3 row 1 |
+| Config 2 / 3 mid | As low, `fire_step` = (low + 32) / 2, rounded up | `read fire` | Tab 2 / 3 row 2 |
+| Config 2 / 3 full | As low, `fire_step` 32 | `read fire` | Tab 2 / 3 row 3 |
+
+### Search rules
+
+| Case | Fire step search | Hold step search |
+|---|---|---|
+| Start | 32, then down by 2 | 8, then down by 1 |
+| First failure at step s | Test s + 1. Seated: confirm s + 1. Not seated: confirm s + 2 | Minimum = s + 1 |
+| Confirm | 10 seated shots in total; any failure raises the step by 1 and restarts the count | The 60 s run; if it drops, raise by 1 and repeat |
+| No failure | If 2 passes, test 1; confirm the lowest step that seated | Minimum = 1 |
+| Stop and ask the tester | Fails at 32 | Drops at 8, or minimum above 3 (nominal hold) |
 
 ## Deviations from the final design
 
 | Item | Rig | Final design | Reason |
 |---|---|---|---|
+| Programming | STM32duino USB DFU bootloader (`generic_boot20_pc13`, app at 0x08002000) | OPP bootloader + firmware | USB programming on the bench (Scott) |
 | Build | Perf-board copy of three channels | CobraPin v2.01 board | Rig driver choice (Scott) |
 | MOSFET | IRLZ44NPbF, TO-220 | LSGG10R085W3, TO-252 | No manufacturer datasheet for the CobraPin MOSFET |
 | Diode | 1N4007, through-hole | 1 A 1000 V SOD-123 | Through-hole package |
 | Firmware | Custom test firmware | OPP 3.0.0.1 | Test firmware choice |
-| Hold pattern | Copied from the OPP source; output timing not measured | Generated by OPP | Source-to-image equivalence not verified |
+| PWM pattern | Copied from the OPP source; output timing not measured | Generated by OPP | Source-to-image equivalence not verified |
 | Load | Bare bench solenoid | Device mechanism (flipper lever, drop-target lifter, kicker, eject) | Current depends on the coil's electrical drive; mechanical load is not on the rig |
-| Fuse | 1.25 A candidate on the rig supply | CobraPin bank fuse F1–F3, 5×20 mm slow-blow (10 A max) | Rating set by this test |
+| Fuse | 10 / 6.3 / 4 A while measuring; 1.25 A candidate by calculation | CobraPin bank fuse F1–F3, 5×20 mm slow-blow (10 A max) | Rating set by this test |
 | Grounds | Star at the power-board ground | Machine single star ground | Single-supply rig |
 
 Not deviations (mirror the CobraPin channel): low-side N-channel MOSFET; gate network (GPIO → 100 Ω → gate; 10 kΩ pulldown and 1 kΩ + LED on the GPIO side); flyback with anode at the coil output and cathode at the coil supply; coil between the output and the supply; firmware-fired.
 
 ## Test Results
 
-Record in [test_data_log_20261208-01.xlsx](test_data_log_20261208-01.xlsx). Tables below mirror the workbook.
+Record in [test_data_log_20261208-02.xlsx](test_data_log_20261208-02.xlsx). Tables below mirror the workbook.
 
 ### Config 1 — 1 solenoid (flipper)
 
-| Run | PWM step | Duty % | Supply V | Current @ start (A) | Current @ 60 s (A) | Held full 60 s? | Heat (touch / IR) | Notes |
-|---|---|---|---|---|---|---|---|---|
-| 1 Min hold | | | | | | | | |
-| 2 Nominal hold | | | | | | | | |
-| 3 Full-power fire | | | | — | — | — | | worst-case single-coil current |
+| Run | PWM step | Duty % | Supply V | Current @ start (A) | Current @ 60 s (A) | Hold duration (s) | Held full 60 s OK? | Heat check (touch / IR) | Notes | fire_step | fire_ms | hold_step | hold_ms | read_ms | count | refire_ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 Min hold |  |  |  |  |  | 60 |  |  |  |  |  |  |  |  |  |  |
+| 2 Nominal hold |  |  |  |  |  | 60 |  |  |  |  |  |  |  |  |  |  |
+| 3 Full-power fire |  |  |  |  | — | — | — |  | worst-case single-coil current |  |  |  |  |  |  |  |
+
+**Minimum fire step search**
+
+| Shot | fire_step | Duty % | fire_ms | Supply V | Seated? | Result at this step | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+
+**Minimum hold step search**
+
+| Trial | hold_step | Duty % | hold_ms | Supply V | Held? | Result at this step | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
 
 ### Config 2 — 2 solenoids
 
-| Run | PWM step | Duty % | Supply V | Total current (A) | Per-solenoid current (A) | Notes |
-|---|---|---|---|---|---|---|
-| 1 Low PWM | | | | | | |
-| 2 Mid PWM | | | | | | |
-| 3 Full power | | | | | | |
+| Run | PWM step | Duty % | Supply V | Total current - CL800 (A) | Per-solenoid current (A) | Notes | fire_step | fire_ms | hold_step | hold_ms | read_ms | count | refire_ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 Low PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2 Mid PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 3 Full power |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ### Config 3 — 3 solenoids
 
-| Run | PWM step | Duty % | Supply V | Total current (A) | Per-solenoid current (A) | Notes |
-|---|---|---|---|---|---|---|
-| 1 Low PWM | | | | | | |
-| 2 Mid PWM | | | | | | |
-| 3 Full power | | | | | | worst case → objective 3 |
+| Run | PWM step | Duty % | Supply V | Total current - CL800 (A) | Per-solenoid current (A) | Notes | fire_step | fire_ms | hold_step | hold_ms | read_ms | count | refire_ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 Low PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2 Mid PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 3 Full power |  |  |  |  |  | worst case → objective 3 |  |  |  |  |  |  |  |
 
 ## Supersedes
 
+- 20261208-01.
 - test_solenoid_heating.md 20261207-01 (renamed to test_solenoid_current.md; all temperature tests removed; restructured to three current-only configurations; fuse-selection tasks added).
