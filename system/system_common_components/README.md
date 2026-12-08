@@ -1,6 +1,6 @@
 # System common components
 
-**Revision:** 20261208-01 · **Date:** 2026-12-08
+**Revision:** 20261208-02 · **Date:** 2026-12-08
 
 **Rule:** A part used by two or more device groups is specified once, here. Device READMEs link to it and do not copy it.
 
