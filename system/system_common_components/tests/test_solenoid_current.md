@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261208-02
+**Revision:** 20261209-01
 
-**Supersedes:** 20261208-01
+**Supersedes:** 20261208-02
 
 ## Header
 
@@ -50,8 +50,8 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 
 | Item | Value |
 |---|---|
-| Build | +24 V power board + three solenoid driver boards (copies of one CobraPin v2.01 coil channel); daisy-chained |
-| Power path | +V, coil, drain, source and ground runs are 18 AWG or perf-board traces sized for 4.5 A per channel |
+| Build | +24 V power board + three solenoid driver boards (copies of one CobraPin v2.01 coil channel); grounding and feeds per Power path |
+| Power path | Solid tinned **pure-copper** bus/jumper wire (not solder-bridged pads, not CCA). +24 V is a shared rail, 18 AWG (16 AWG optional for margin). Each coil's +24 V feed and its GND* source return are 18 AWG; the GND* return is a **home-run from each coil to the GND* bus terminal (single-star ground)**, while +24 V may share the rail. The GNDREF (Blue Pill) rail carries logic only. (CobraPin reference: 2-layer, 1 oz assumed; +24 V distributed as a copper pour, per-coil traces 2.54 mm / 0.100″.) |
 | Controller | Blue Pill STM32F103C8T6 (USB-C board), powered from USB; custom test firmware |
 | Driver | IRLZ44NPbF (TO-220), one per channel; 100 Ω gate series, 10 kΩ gate pulldown, 1 kΩ + LED on the GPIO side, 100 kΩ gate-to-source |
 | Flyback | 1N4007 per channel, anode at the drain, cathode (band) at +V |
@@ -59,7 +59,7 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
 | Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
 
-Rig drawing and schematic: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png), [`solenoid_heating_rig_schematic.svg`](solenoid_heating_rig_schematic.svg) (rig circuit; filename retained from the prior revision). **The schematic is out of date:** it shows switches on PB12 / PB13 (not used) and no channel 3. The Outputs table below controls.
+Rig drawing: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png) (rev 20261209-04; source [`draft_solenoid_rig_interconnect_20261209-04.pdf`](draft_solenoid_rig_interconnect_20261209-04.pdf)). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). Schematic: [`solenoid_heating_rig_schematic.svg`](solenoid_heating_rig_schematic.svg). **The schematic is out of date:** it shows switches on PB12 / PB13 (not used), no channel 3, and predates the grounding fix. The Outputs table below controls.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
@@ -272,5 +272,6 @@ Record in [test_data_log_20261208-02.xlsx](test_data_log_20261208-02.xlsx). Tabl
 
 ## Supersedes
 
+- 20261208-02 (rig drawing updated to rev 20261209-04: fuse corrected in series, flyback orientation, single-star GND* home-run grounding; Power-path wiring/gauge note added — pure-copper bus wire, 18 AWG, not CCA).
 - 20261208-01.
 - test_solenoid_heating.md 20261207-01 (renamed to test_solenoid_current.md; all temperature tests removed; restructured to three current-only configurations; fuse-selection tasks added).
