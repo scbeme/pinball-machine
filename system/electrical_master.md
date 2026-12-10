@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261207-01 · **Date:** 2026-12-07
+**Revision:** 20261210-01 · **Date:** 2026-12-10
 
 ## Block diagram
 
@@ -77,7 +77,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 | ID | Board | Content |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
-| DP-28B | Expansion board | CobraPin SweetLED board, OPP number 252 (switch inputs and one NeoPixel output, J7). Backup: CobraPin Satellite board. Pins TBD |
+| DP-28B | Expansion board | **Planned (session 2026-12-10):** switch-input expansion via the **CobraPin Satellite** board (OPP input wings). The **SweetLED board is dropped** — it is a standalone RGB-LED driver (FadeCandy replacement), not a switch-input board. The ~103 WS2812 LEDs (DP-31–41) are driven from the CobraPin on-board NeoPixel outputs J11/J12 (plus a Satellite NEO-wing output if a third chain is needed). **Pending (OI-03):** verify the Satellite input count and NEO-wing outputs against the CobraPin Satellite design files before finalizing pin numbers. Pins TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
 - **Firing rule:** a firing input and its coil are on the same processor board.
@@ -202,7 +202,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 4 | 1-0-20 | A0 | spare |
 | 5 | GND | — | ground |
 | 6 | 1-0-19 | C15 | DB-01 Scoop sensor |
-| 7 | 1-0-18 | C14 | DB-03 Ball trough sensor |
+| 7 | 1-0-18 | C14 | spare (was DB-03 single sensor; trough is now 5 optical positions on DP-28B, OI-03) |
 | 8 | 1-0-17 | C13 | DB-04 Shooter lane sensor |
 | 9 | 1-0-16 | A14 | unwired (kept free) |
 
@@ -218,6 +218,9 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | DP-01F Standup target | DP-28B, pin TBD |
 | DP-19 Standup target (single) | DP-28B, pin TBD |
 | DP-21 Exit button | DP-28B, pin TBD |
+| DB-03 Ball trough optical ×5 (4 balls + 1 jam) | DP-28B, pins TBD (OI-03) |
+| DP-03 Spinner (ITR9606-F) | DP-28B, pin TBD |
+| DP-04 Tilt (plumb-bob, digital) | DP-28B or board spare, pin TBD |
 
 ### NeoPixel outputs
 
@@ -265,8 +268,8 @@ Input and coil are on processor board 0.
 | Item | Reason |
 |---|---|
 | DP-28B pin numbers | Marked on the board silkscreen; not yet recorded |
-| DP-03 Spinner | Sensor undefined; expansion board input expected |
-| DP-04 Tilt sensor | Sensor undefined; no analog wing type |
+| DP-03 Spinner | Everlight ITR9606-F slotted optical; DP-28B input; slot vs flag CAD check pending (OI-05) |
+| DP-04 Tilt sensor | DIY plumb-bob (digital) input; no analog accelerometer (no analog wing type) |
 | DB-02 Ball lock | Quantity 0–1 |
 | DP-22 Volume control, DP-23 Monitor menu joystick | To host |
 | DP-31 to DP-41 lights | LED chain index not assigned |
