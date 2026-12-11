@@ -31,7 +31,8 @@ Each assembly (an o-ring and the posts it is stretched around) has one ID, MD-01
 | Color | Red |
 | Standards | ASTM D2000, SAE AS568 |
 | Supplier | McMaster-Carr, 1173N series (High-Temperature Soft Silicone O-Rings) |
-| Stretch targets by post count | 1-post 45–55%, 2-post 20–40%, 3-post 10–30% |
+| Stretch targets, post rings (MD-01A–MD-01O) | 1-post 45–55%, 2-post 20–40%, 3-post 10–30% (commercial ring chart by post count) |
+| Stretch target, slingshot rings (MD-01P, MD-01Q; 3 posts) | +35%, inside the 30–50% commercial slingshot band (Pinside restoration community). Part is 1173N227 only; the 3-post post-ring band does not apply |
 | Ball bounce (measured) | About 94% of commercial 3/16" natural rubber |
 
 Ring selection per `playfield-fixtures` CAD. CAD circ is the stretched installed inside circumference; free ID is the unstretched McMaster ID (verified on McMaster-Carr 2026-12-11; 1173N218 and 1173N23 per Scott). Stretch = (CAD circ / pi) / free ID - 1.
@@ -74,4 +75,5 @@ N/A
 | Item | Requirement |
 |---|---|
 | O-ring material | Silicone (VMQ), 50A, 1/8" cross-section, red |
-| Installed stretch | 1-post 45–55%; 2-post 20–40%; 3-post 10–30% |
+| Installed stretch, post rings (MD-01A–MD-01O) | 1-post 45–55%; 2-post 20–40%; 3-post 10–30% |
+| Installed stretch, slingshot rings (MD-01P, MD-01Q) | +35% (accept 30–50%) |

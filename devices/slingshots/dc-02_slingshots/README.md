@@ -16,7 +16,7 @@ Geometry and positions: CAD (`slingshot`).
 |---|---|
 | Posts | 3-post equilateral triangle, DIY 3D print, bolt-mount through playfield |
 | O-ring | McMaster-Carr 1173N227: dash 227, 2.109" free ID × 2.387" OD × 1/8" (0.139") CS, 50A silicone (VMQ), red, ASTM D2000 / SAE AS568. Qty needed: 2 |
-| O-ring installed stretch (static) | +35% (centers the commercial slingshot 30–50% band) |
+| O-ring installed stretch (static) | +35%, inside the 30–50% commercial slingshot band. Selected: 1173N227 at the CAD installed circumference. Rejected: 1173N223 (+77%) and 1173N23 (+15%), both outside the band |
 | O-ring installed inside circumference | 227.149 mm (R-flipper side, MD-01Q-R) / 227.272 mm (L-flipper side, MD-01P-R). Ring and post IDs are tracked under MD-01 (see MD-01 Section 2.2) |
 | Kicker arm | DIY; travel 5–8 mm (linear scale of the commercial 6–10 mm per the 0.8148 playfield scale factor) |
 | Linkage lever ratio | About 1.5:1 (solenoid plunger stroke 10 mm → kicker arm travel about 6.67 mm). Uses the full solenoid stroke; gives 1.5× force advantage at the kicker. Lever ratio, kicker arm length and pivot location TBD per CAD |
