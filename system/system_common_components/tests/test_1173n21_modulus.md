@@ -1,5 +1,7 @@
 # Test — 1173N21 O-Ring Young's Modulus (Force-vs-Stretch)
 
+**Revision:** 20261211-01
+
 **Test doc:** test_1173n21_modulus
 
 ## Header
@@ -47,6 +49,10 @@
 - Slingshot kicker force requirements proportionally lower
 - Static margins at 24V (slingshot JF-1039B) increase significantly
 - Fatigue/stress on ring material is lower than prior estimates — longer service life expected
+
+## Application to ring stretch
+
+Strand strain in this test equals the material strain of a ring installed at the same circumferential stretch. Measured modulus is stable (about 0.8–0.9 MPa) from +34% to +96% and lower below about +30% (toe region), so the MD-01 design window is +30% to +60%. Rings below +30% have no modulus-stable data and no bounce data.
 
 ## Supersedes
 
