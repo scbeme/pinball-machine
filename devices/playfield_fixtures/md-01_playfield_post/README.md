@@ -31,8 +31,10 @@ Each assembly (an o-ring and the posts it is stretched around) has one ID, MD-01
 | Color | Red |
 | Standards | ASTM D2000, SAE AS568 |
 | Supplier | McMaster-Carr, 1173N series (High-Temperature Soft Silicone O-Rings) |
-| Stretch targets, post rings (MD-01A–MD-01O) | 1-post 45–55%, 2-post 20–40%, 3-post 10–30% (commercial ring chart by post count) |
-| Stretch target, slingshot rings (MD-01P, MD-01Q; 3 posts) | +35%, inside the 30–50% commercial slingshot band (Pinside restoration community). Part is 1173N227 only; the 3-post post-ring band does not apply |
+| Stretch design window (bench data) | +30% to +60% installed stretch. Basis: 1173N21 modulus test (2026-10-18): secant E about 0.8–0.9 MPa and stable from +34% strain to +96%, softer "toe" region below +30%. Bounce validated at +35% (1173N223, R about 0.8, about 94% of commercial; test 2026-10-18) |
+| Slingshot rings (MD-01P, MD-01Q) | +35%, inside the 30–50% commercial slingshot band (Pinside restoration community) and equal to the bounce-tested stretch. 1173N227 only |
+| Other sources (context only, not design basis) | Mr. Pinball ring sizing chart (commercial natural rubber; stretch about +36% at 15 in circ, rising to +59% at 5 in circ); earlier post-count bands (1-post 45–55%, 2-post 20–40%, 3-post 10–30%) are superseded by the bench-data window |
+| Marginal rings (below +30%, not bench-tested) | MD-01I (+24%), MD-01L (+24%), MD-01H (+25%), MD-01O (+28%), MD-01N (+17%): pending a bounce test below +30% or a change to the next smaller dash (see Open Items) |
 | Ball bounce (measured) | About 94% of commercial 3/16" natural rubber |
 
 Ring selection per `playfield-fixtures` CAD. CAD circ is the stretched installed inside circumference; free ID is the unstretched McMaster ID (verified on McMaster-Carr 2026-12-11; 1173N218 and 1173N23 per Scott). Stretch = (CAD circ / pi) / free ID - 1.
@@ -75,5 +77,4 @@ N/A
 | Item | Requirement |
 |---|---|
 | O-ring material | Silicone (VMQ), 50A, 1/8" cross-section, red |
-| Installed stretch, post rings (MD-01A–MD-01O) | 1-post 45–55%; 2-post 20–40%; 3-post 10–30% |
-| Installed stretch, slingshot rings (MD-01P, MD-01Q) | +35% (accept 30–50%) |
+| Installed stretch | +30% to +60% (bench-data window); slingshot rings MD-01P and MD-01Q +35%. Rings below +30% are marginal until bench-tested |
