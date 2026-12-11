@@ -1,6 +1,6 @@
 # Drop Targets — Common Components
 
-**Revision:** 20261129-01 · CobraPin controller connections; coil board removed
+**Revision:** 20261210-01 · Hall board J1 changed to 0.1 in 10-position terminal (session 2026-12-10)
 
 **Applies to:** DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)
 
@@ -94,7 +94,7 @@ Reason for the different D1: the A3144 operating supply minimum is 4.5 V, above 
 | Diode (Hall board D1) | 1N4007 (1N4001 acceptable substitute on the Hall board) | Not recorded | [Vishay 1N4001–1N4007](https://www.vishay.com/docs/88503/1n4001.pdf) |
 | Hall-effect switch (A3144 alternate design) | Generic A3144 (TO-92); ALLECIN ALL-3144 | Amazon | [Allegro A3141–A3144](https://www.allegromicro.com/~/media/Files/Datasheets/A3141-2-3-4-Datasheet.ashx) (manufacturer datasheet for the A3144 device type; the generic part is not verified against it) |
 | Diode (Hall board D1, A3144 alternate design) | 1N5817 (DO-41, 20 V) | Not recorded | [onsemi 1N5817–1N5819](https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf) |
-| Hall board connector J1 | 9-position screw terminal, 5.08 mm pitch | Not recorded | None |
+| Hall board connector J1 | 10-position screw terminal, 0.1 in (2.54 mm) pitch (9 used: 1=+5V, 2=GND, 3–9=OUT1–7) | — | None |
 | Coil terminal connector TERM | Type TBD | — | — |
 
 ## Schematics
@@ -122,6 +122,6 @@ One board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). Chann
 | C1–C7 | 7 | 100 nF | At each sensor's pins, VDD to GND (Melexis US5781 Rev 016 §13) |
 | R1 | 1 | 330 Ω, ¼ W | LED current limit, about 7 mA at 4.3 V |
 | LED1 | 1 | Green | Power-on indicator; Vf about 2 V; anode toward R1 |
-| J1 | 1 | 9-position screw terminal, 5.08 mm pitch | 1 = +5V, 2 = GND, 3–9 = OUT1–OUT7 |
+| J1 | 1 | 10-position screw terminal, 0.1 in (2.54 mm) pitch | 1 = +5V, 2 = GND, 3–9 = OUT1–OUT7, 10 = spare |
 
 Alternate A3144 design: U1–U7 are A3144 sensors (same pins) and D1 is a 1N5817 (band on the sensor side); everything else is unchanged. The interim drawing above shows the preferred US5781 design.
