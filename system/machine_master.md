@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261211-01 · **Date:** 2026-12-11
+**Revision:** 20261211-02 · **Date:** 2026-12-11
 
 ## System overview
 
@@ -170,7 +170,7 @@ Controller and node are roles only; boards are identified by serial number. Each
 | DP-26 | Speakers | System | 2 | Y |
 | DP-26A |  |  |  |  |
 | DP-26B |  |  |  |  |
-| DP-27 | [Host computer](../devices/controllers_power/dp-27_host_computer/README.md) | System | 1 | Y |
+| DP-27 | [Host computer](../devices/display_audio_host/dp-27_host_computer/README.md) | System | 1 | Y |
 | DP-28 | Controller board (DP-28A CobraPin controller; DP-28B expansion; DP-28C retired, not reused) | System | 2 | Y |
 | DP-28A |  |  |  |  |
 | DP-28B |  |  |  |  |
