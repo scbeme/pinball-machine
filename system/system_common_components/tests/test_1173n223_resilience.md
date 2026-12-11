@@ -1,5 +1,7 @@
 # Test — 1173N223 O-Ring Resilience (Bounce Test)
 
+**Revision:** 20261211-01
+
 **Test doc:** test_1173n223_resilience
 
 ## Header
@@ -22,6 +24,19 @@
 | Ball | 22 mm ferrous |
 | Release line | 200 mm up-slope from strike-side strand midpoint |
 | Rebound measurement | Marked ruler/tape along slope, zero at o-ring strike point |
+
+## Setup calculations
+
+| Item | Calculation | Result |
+|---|---|---|
+| Ring free circumference | pi x 1.609 in x 25.4 | 128.4 mm |
+| Installed circumference (3-post triangle) | 3 x spacing + pi x post dia = 3 x 48.2 + pi x 9.119 | 173.3 mm |
+| Installed stretch | 173.3 / 128.4 - 1 | +35.0% |
+| Spacing for other stretch values (same fixture, same ring) | spacing = (free circ x (1 + stretch) - pi x 9.119) / 3 | +17%: 40.5 mm; +25%: 44.0 mm; +35%: 48.2 mm |
+
+## Range covered
+
+This test covers one stretch value only: +35% on a 3-post ring. Results do not extend to rings below +30% or to 1-post and 2-post geometries. Rings outside this range are marginal until tested (see MD-01 Section 2.2 and the Open Item for the additional bounce tests).
 
 ## Data
 

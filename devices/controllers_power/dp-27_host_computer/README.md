@@ -1,6 +1,6 @@
 # DP-27 Host computer
 
-**Revision:** 20261130-01 · **Date:** 2026-11-30
+**Revision:** 20261211-01 · **Date:** 2026-12-11
 
 ## Role
 
@@ -32,7 +32,7 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | Storage | 480 GB M.2 2280 SATA3 SSD (expandable, 2.5" SATA bay) |
 | USB-A | 4× USB 3.2 Gen2 (10 Gbps) — 2 front + 2 rear |
 | Display | 2× HDMI 2.0 (4K@60 Hz) |
-| Network | Gigabit Ethernet; Wi-Fi 6; Bluetooth 5.2 |
+| Network | Gigabit Ethernet (1000M RJ45); Wi-Fi 5 (802.11ac); Bluetooth 4.2 |
 | Audio | 3.5 mm combo jack |
 | Size / weight | 115 × 102 × 39 mm / 280 g |
 | Power | 12 V / 3 A external brick |
@@ -48,9 +48,12 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 |---|---|
 | Vendor | eBay |
 | Price | $220 delivered |
-| Condition | TBD (confirm at receipt) |
+| Condition | Brand New, sealed |
+| Includes | Mini PC, OEM power cable, VESA mount, HDMI cable, original retail box |
 | Order date | 2026-11-30 |
 | Warranty start | Date of receipt |
+
+**Networking (corrected 2026-12-11 from Beelink and retail specs):** the N95 DDR4 Mini S12 is Wi-Fi 5 (802.11ac) and Bluetooth 4.2 (the N100 Mini S12 Pro variant is the one with Wi-Fi 6 / BT 5.2). LAN is Gigabit (1000M) on the DDR4 builds per the manufacturer; the "2.5 GbE" seen on some retail listings belongs to the 12 GB LPDDR5 build, not this one. Worth a quick check at the RJ45 port on receipt, but Gigabit / Wi-Fi 5 / BT 4.2 is the correct N95 DDR4 spec.
 
 ## 4. Operating system
 
