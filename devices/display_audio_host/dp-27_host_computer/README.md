@@ -1,10 +1,10 @@
 # DP-27 Host computer
 
-**Revision:** 20261211-01 · **Date:** 2026-12-11
+**Revision:** 20261211-02 · **Date:** 2026-12-11
 
 ## Role
 
-Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [DP-25 Display monitor](../../../system/machine_master.md) and [DP-26 Speakers](../../../system/machine_master.md). Communicates with [DP-28 Controller board](../dp-28_controller_board/README.md) over USB (one link per processor board).
+Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [DP-25 Display monitor](../../../system/machine_master.md) and [DP-26 Speakers](../../../system/machine_master.md). Communicates with [DP-28 Controller board](../../controllers_power/dp-28_controller_board/README.md) over USB (one link per processor board).
 
 ## 1. Requirements
 
