@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261130-01 · **Date:** 2026-11-30
+**Revision:** 20261211-01 · **Date:** 2026-12-11
 
 ## System overview
 
@@ -295,7 +295,24 @@ Controller and node are roles only; boards are identified by serial number. Each
 | MC-03 | Glass top and slide retention | Mechanical | Per CAD | N |
 | MC-04 | Bottom shelf | Mechanical | Per CAD | N |
 | MC-05 | Rubber feet | Mechanical | Per CAD | N |
-| MD-01 | Playfield post | Mechanical | Per CAD (not tracked) | N |
+| MD-01 | Playfield post | Mechanical | 17 | N |
+| MD-01A |  |  |  |  |
+| MD-01B |  |  |  |  |
+| MD-01C |  |  |  |  |
+| MD-01D |  |  |  |  |
+| MD-01E |  |  |  |  |
+| MD-01F |  |  |  |  |
+| MD-01G |  |  |  |  |
+| MD-01H |  |  |  |  |
+| MD-01I |  |  |  |  |
+| MD-01J |  |  |  |  |
+| MD-01K |  |  |  |  |
+| MD-01L |  |  |  |  |
+| MD-01M |  |  |  |  |
+| MD-01N |  |  |  |  |
+| MD-01O |  |  |  |  |
+| MD-01P |  |  |  |  |
+| MD-01Q |  |  |  |  |
 | MD-02 | Adjustable outlane pin | Mechanical | 2 | N |
 | MD-02A |  |  |  |  |
 | MD-02B |  |  |  |  |
