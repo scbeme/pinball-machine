@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261210-01 · **Date:** 2026-12-10
+**Revision:** 20261211-01 · **Date:** 2026-12-11
 
 ## Block diagram
 
@@ -77,7 +77,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 | ID | Board | Content |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
-| DP-28B | Expansion board | **Planned (session 2026-12-10):** switch-input expansion via the **CobraPin Satellite** board (OPP input wings). The **SweetLED board is dropped** — it is a standalone RGB-LED driver (FadeCandy replacement), not a switch-input board. The ~103 WS2812 LEDs (DP-31–41) are driven from the CobraPin on-board NeoPixel outputs J11/J12 (plus a Satellite NEO-wing output if a third chain is needed). **Pending (OI-03):** verify the Satellite input count and NEO-wing outputs against the CobraPin Satellite design files before finalizing pin numbers. Pins TBD |
+| DP-28B | Expansion board | **CobraPin SweetLED board** (decision D83, session 2026-12-11; supersedes D75). Per Cobra Amusements: same processor and firmware as the other CobraPin boards, OPP number 252, a 60 V blocking diode on each input, J7 data and ground only (LED chain power supplied separately). Cobra shop listing: 30 direct inputs, NeoPixel output 256 RGB or 192 RGBW pixels. The ~103 WS2812 LEDs (DP-31–41) split over J11, J12 and DP-28B J7. **Backup:** CobraPin Satellite (23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C). **Pending (OI-03):** SweetLED pin numbers (marked on the silkscreen only; pinout requested from Cobra) and whether a processor board ships with it. Pins TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
 - **Firing rule:** a firing input and its coil are on the same processor board.
@@ -261,13 +261,31 @@ Input and coil are on processor board 0.
 |---|---|---|
 | DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
 | DP-28A board 1 | 1-0-23, 1-0-20 (2) | 1-0-1 (1) |
-| DP-28B | TBD | — |
+| DP-28B | 15 (30 inputs less 15 assigned); pins TBD | — |
+
+### Pin quantity assessment
+
+Session 2026-12-11. Main-board counts are from the CobraPin v2.01 design files with A13 and A14 kept free on both processor boards. SweetLED counts are from the Cobra shop listing; its pin numbers are unverified.
+
+| Resource | Required | DP-28A (main) | DP-28B (SweetLED) | Total available | Spare |
+|---|---|---|---|---|---|
+| Direct switch inputs | 48 (33 on main, 15 on expansion) | 36 | 30 | 66 | 18 (3 main, 15 expansion) |
+| Coil outputs | 18 | 22 | 0 | 22 | 4 |
+| NeoPixel pixels (103 required) | 103 | 2 chains J11, J12 | 1 chain J7 (256 RGB) | well above 103 | — |
+
+Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5, DP-03, DP-04.
+
+| Open point | Effect |
+|---|---|
+| SweetLED pin numbers unknown | Expansion pins cannot be assigned (OI-03) |
+| Blue Pill included with SweetLED, and a third host USB port | Unknown; ask Cobra |
+| Five main-board inputs on C13–C15 (DP-12, DP-20L, DP-20R, DB-01, DB-04) | 3.3 V-only pins shared with the 32 kHz crystal and LED; not tested as inputs |
 
 ### Not assigned
 
 | Item | Reason |
 |---|---|
-| DP-28B pin numbers | Marked on the board silkscreen; not yet recorded |
+| DP-28B pin numbers | Marked on the board silkscreen; not yet recorded. Pinout requested from Cobra Amusements (OI-03) |
 | DP-03 Spinner | Everlight ITR9606-F slotted optical; DP-28B input; slot vs flag CAD check pending (OI-05) |
 | DP-04 Tilt sensor | DIY plumb-bob (digital) input; no analog accelerometer (no analog wing type) |
 | DB-02 Ball lock | Quantity 0–1 |

@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261207-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261211-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -16,7 +16,11 @@ Source: Cobra Amusements reply, received 2026-12-07.
 | Processor and firmware | Same processor as the other CobraPin boards; same firmware |
 | OPP number | 252 ([configuration file](../../../system/software/opp/README.md#expansion-board-dp-28b)) |
 | Pin numbers | Marked on the board silkscreen; not yet recorded |
-| Inputs | 60 V blocking diode per input |
+| Inputs | 60 V blocking diode per input; 30 direct inputs (Cobra shop listing) |
+| NeoPixel capacity | 256 RGB or 192 RGBW pixels (Cobra shop listing) |
+| Backup | CobraPin Satellite: 23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C |
+| Pin quantity assessment | [Electrical Master](../../../system/electrical_master.md#pin-quantity-assessment) |
+| Open | Pinout requested from Cobra; whether a processor board ships with it and a third host USB port |
 | LED output | J7: data and ground only. LED chain power is supplied separately |
 
 ## 1. Requirements

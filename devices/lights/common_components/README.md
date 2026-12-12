@@ -1,6 +1,6 @@
 # Lights — common components (DP-31 to DP-41)
 
-**Revision:** 20261129-01 · **CAD base name:** light (variants: light-recessed, light-post)
+**Revision:** 20261211-01 · **CAD base name:** light (variants: light-recessed, light-post)
 
 ## 1. Requirements
 
@@ -18,7 +18,7 @@ Geometry is defined by CAD (Scott's STEP export, 2026-11-14; not stored in the r
 | Item | Value |
 |---|---|
 | Assembly envelope | 28.000 mm × 19.642 mm (X × Y); about 6.9 mm in Z |
-| Assembly parts | WS2812B disk (Ø9.5 mm, 2.6 mm thick, on 1.2 mm PCB), 2 ea. 3-position 0.1" terminal block, 0.1 µF capacitor, bracket |
+| Assembly parts | WS2812B disk (Ø9.5 mm, 2.6 mm thick, on 1.2 mm PCB), 2 ea. 2-position 0.1" terminal block (power pair, data pair), 0.1 µF capacitor, bracket. The CAD still shows 2 ea. 3-position blocks; CAD update pending |
 | Mounting | Bracket to the underside of the playfield; LED center on the light's playfield hole |
 | Fastener | #2 × 5/8" sheet metal screw, 0.0635 pilot (inches assumed); McMaster-Carr 92470A101 (Scott; unverified) |
 
@@ -27,7 +27,7 @@ Geometry is defined by CAD (Scott's STEP export, 2026-11-14; not stored in the r
 | Item | Design solution |
 |---|---|
 | LED | BTF-LIGHTING WS2812B, 10 mm, 5 V disk |
-| Connection | Female-header connector |
+| Connection | Two 2-position 0.1" (2.54 mm) screw terminal blocks per light: power block (5V, GND) and data block (DIN, DOUT). No header connector (a header can work loose over time) |
 | Data in / out | DIN from the previous LED's DOUT (first LED of each group from a controller NeoPixel output, see Data topology); DOUT to the next LED's DIN |
 | Data topology | 3 LED groups, each one daisy chain: group 1 on DP-28A CobraPin J11 (processor board 0), group 2 on J12 (processor board 1), group 3 on the DP-28B expansion board, output TBD |
 | Level shifting | Groups 1 and 2: CobraPin on-board level translator (3.3 V to 5 V) and 68 Ω series resistor to J11 and J12; the translator 5 V supply is the processor board's USB-powered 5 V pin (from the design files; not verified on the board). Group 3: TBD, pending the expansion board output voltage |
@@ -84,13 +84,13 @@ Reference only. These describe the Worldsemi chip and are unverified for the BTF
 | Current, red channel | 16 mA (green and blue values TBD) |
 | Typical circuit decoupling | 100 nF (C1) per LED |
 
-**LED wiring terminal block (generic 2.54 mm screw terminal, 4 positions: 5V, GND, DIN, DOUT)**
+**LED wiring terminal blocks (generic 2.54 mm screw terminal, two 2-position blocks per light: power 5V and GND, data DIN and DOUT)**
 
 Source: seller listing and drawings (Amazon, "2.54mm 0.1" Pitch PCB Mount Screw Terminal Block, 10P"). No manufacturer datasheet exists. Every value below is a seller claim and is **unverified** unless stated.
 
 | Parameter | Value | Status |
 |---|---|---|
-| Part | Generic 2.54 mm (0.1") pitch PCB-mount screw terminal block, 10-pin, supplied 10 pieces per pack | Unverified |
+| Part | Generic 2.54 mm (0.1") pitch PCB-mount screw terminal block. Listing reviewed: 10-position, 10 pieces per pack. The design needs 2-position blocks, 206 for 103 lights; source TBD | Unverified |
 | Pitch | 2.54 mm | Unverified |
 | Wire range, one wire per opening | 26–18 AWG | Unverified |
 | Wire range, two wires per opening | 22 AWG maximum (0.34 mm² each); seller gives no two-wire rating. Basis: Phoenix Contact MPT 0,5/4-2,54 datasheet (2 conductors of the same size, 0.14 to 0.34 mm²) | Unverified, pending test fit |
@@ -106,14 +106,14 @@ Source: seller listing and drawings (Amazon, "2.54mm 0.1" Pitch PCB Mount Screw 
 | PCB hole | Ø1.30 mm on 2.54 mm pitch | Unverified (seller drawing) |
 | Pin | 0.8 mm wide, 0.50 mm thick, 3.5 mm below the body | Unverified (seller drawing) |
 | Body | 8.80 mm tall, 6.30 mm deep, length (positions × 2.54) + 0.40 mm | Unverified (seller drawing) |
-| Pack size vs need | Pack is 10-position; 4-position needed. Whether blocks separate or can be cut: TBD (a seam is visible between positions 5 and 6 in the seller images) | TBD |
+| Pack size vs need | 2-position blocks needed (2 per light, 206 total). Buy 2-position blocks directly; the 10-position pack is not used | TBD |
 
 **5V / GND wiring**
 
 | Item | Value | Status |
 |---|---|---|
-| Terminal use | One 4-position block per LED node. The 5V position takes both the incoming and outgoing 5V wires; the GND position takes both the incoming and outgoing GND wires | Scott |
-| Wire size at the terminal | 22 AWG for 5V and GND (largest that fits two per opening) | Unverified, pending test fit |
+| Terminal use | Two 2-position blocks per LED node: a power block (5V, GND) and a data block (DIN, DOUT). The 5V position takes both the incoming and outgoing 5V wires; the GND position takes both the incoming and outgoing GND wires. DIN and DOUT take one wire each | Scott |
+| Wire size at the terminal | 22 AWG stranded for 5V and GND (largest that fits two per opening) | Unverified, pending test fit |
 | DIN / DOUT wire | 24–26 AWG | Unverified |
 | Drop budget | 0.25 V round trip from the 5.0 V rail to any LED. Reason: VI maximum is VDD + 0.5 V (Worldsemi chip reference; unverified for the disk). Data is driven at the processor board 5 V level | Unverified |
 | Current entering a segment | LEDs downstream × 60 mA design value (for example 30 LEDs = 1.8 A) | Unverified |
