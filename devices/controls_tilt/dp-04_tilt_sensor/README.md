@@ -63,7 +63,7 @@ Bob-to-ring closure = tilt event; MPF applies the GP-07 tilt-warning count and p
 
 | Part | Number | Supplier |
 |---|---|---|
-| Tilt plumb bob (tapered metal) | Pinball Life tilt bob (P/N per listing); weight adjusted toward ~30 g | Pinball Life |
-| Pendulum rod + conductive ring + mount | DIY (brass rod and ring, 3D-printed mount) | DIY |
+| Tilt switch assembly: tapered bob + thumb screw, hanger bracket, contact ring, wire with hook | Pinball Life 500-5023-00 (~$14.95) | Pinball Life |
+| Adaptation: shorten the wire toward ~90 mm, lighten the bob toward ~30 g, 3D-printed cabinet mount | DIY | DIY |
 
 Consolidated quantities and sourcing: `system/buy_list.xlsx`.
