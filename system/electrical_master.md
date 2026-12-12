@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261212-01 · **Date:** 2026-12-12
+**Revision:** 20261212-02 · **Date:** 2026-12-12
 
 ## Block diagram
 
@@ -296,7 +296,7 @@ Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5,
 
 - Assumption: one switch per DC-01 Pop bumpers unit.
 - Assumption: three coils on DC-05 Drop target bank (side-by-side); bench test confirms.
-- Device-to-bank allocation is a first allocation; fuse ratings are not yet evaluated. Simultaneous coil firing is evaluated in the Power budget (3-coil peak, 13.5 A).
+- Device-to-bank allocation is a first allocation; fuse ratings are not yet evaluated. Simultaneous coil firing is evaluated in the Power budget (single-ball 3 coils 13.5 A; multiball 4 coils 18 A).
 - Pin data is from the CobraPin v2.01 design files and mapping document; not checked against a physical board. Wiring is not bench tested.
 - C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
 - A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.
@@ -341,7 +341,8 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 
 | Case | 24 V current (Est) | Basis |
 |---|---|---|
-| Simultaneous fire (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A + DC-04C, right fires DC-04B). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04C to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. Multiball, if added, raises it. |
+| Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A + DC-04C, right fires DC-04B). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04C to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
+| Simultaneous fire, multiball 4-ball option (peak), cap-buffered | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. |
 | Gameplay average (supply sizing) | 3 to 5 A | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
 
 ### Rail summary
@@ -349,7 +350,7 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 | Rail | Continuous A (Est) | Coil avg A (Est) | Total avg A (Est) | Peak A (Est) | Supply | Rated A | Load (avg) |
 |---|---|---|---|---|---|---|---|
 | 5 V | 6.43 | — | 6.43 | 6.43 | DP-30 5 V | 10 | 64% |
-| 24 V | 0.135 | 3 to 5 | 3 to 5 | 13.5 (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
+| 24 V | 0.135 | 3 to 5 | 3 to 5 | 13.5 single-ball / 18 multiball (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
 
 Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is sourced by the CobraPin bulk capacitors, not the supply.
 
