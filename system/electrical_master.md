@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261211-01 · **Date:** 2026-12-11
+**Revision:** 20261212-01 · **Date:** 2026-12-12
 
 ## Block diagram
 
@@ -51,7 +51,7 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 | CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | TBD |
 | CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | TBD |
 | CobraPin F4 | 2 | CobraPin NeoPixel 5 V input J10 to J11, J12, J14 | — | TBD |
-| F_SENS | 2 | 24 V inductive sensors x10 (DP-18 x7, DB-01, DB-03, DB-04) | — | TBD |
+| F_SENS | 2 | 24 V inductive sensors x9 (DP-18 x7, DB-01, DB-04) | — | TBD |
 | F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
 | F_5V_LED | 2 | 5 V lighting rail (WS2812B addressable LEDs, ~103) | — | TBD |
 
@@ -296,9 +296,69 @@ Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5,
 
 - Assumption: one switch per DC-01 Pop bumpers unit.
 - Assumption: three coils on DC-05 Drop target bank (side-by-side); bench test confirms.
-- Device-to-bank allocation is a first allocation; fuse ratings and simultaneous coil firing are not yet evaluated.
+- Device-to-bank allocation is a first allocation; fuse ratings are not yet evaluated. Simultaneous coil firing is evaluated in the Power budget (3-coil peak, 13.5 A).
 - Pin data is from the CobraPin v2.01 design files and mapping document; not checked against a physical board. Wiring is not bench tested.
 - C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
 - A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.
 - OPP firmware version 3.0.0.1 compatibility with CobraPin is not verified.
 - LED data from J11 and J12 may be driven while the LED 5 V supply is off (each on-board level translator is powered from its processor board's USB 5 V); not evaluated.
+
+## Power budget
+
+Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors source the brief coil fire pulse, so the DP-29 24 V coil supply is sized to the gameplay average, not the peak. Coil current is seeded from the measured JF-1039B solenoid resistance (5.2 to 5.4 ohm, DC-05 Drop target bank (side-by-side) 7-blade lift test; cross-checked at 1.5 A at 8 V, drop-target single-blade solenoid test). The test_solenoid_current run fills the Bench columns.
+
+### 5 V rail (DP-30 5 V supply)
+
+| Device | Type | Qty | Unit (Est) | Unit (Bench) | Subtotal A (Est) | Subtotal A (Bench) | Basis |
+|---|---|---|---|---|---|---|---|
+| DP-31 to DP-41 Lights (WS2812B) | LED | 103 | 60 mA | — | 6.18 | — | 60 mA per pixel full-white design value |
+| DC-05 / DC-06 / DC-07 Drop-target Hall (US5781) | Hall sensor | 12 | 9 mA | — | 0.108 | — | Allegro ICC max at VCC 8 V |
+| DC-05 / DC-06 / DC-07 Hall board indicator LED | Indicator | 3 | 7 mA | — | 0.021 | — | 330 ohm at about 4.3 V |
+| DB-03 Ball trough IR emitters | Optical | 5 | 20 mA | — | 0.100 | — | 180 ohm series at 5 V |
+| DB-03 Ball trough phototransistors | Optical | 5 | 1 mA | — | 0.005 | — | Receiver, negligible |
+| DP-03 Spinner (ITR9606-F) | Optical | 1 | 20 mA | — | 0.020 | — | Slotted interrupter emitter |
+| Leaf and button switch inputs (DP-01 Standup targets, DP-09 Flipper buttons, DP-12 Game setup/start button, DP-19 Standup target (single), DP-20 Programmable button, DP-21 Exit button, DP-24 Rebound switch, DP-04 Tilt sensor) | Logic-switch | — | 0 | — | 0.000 | — | Dry contacts, internal pull-up |
+| 5 V total | | | | | 6.43 | — | Full-white worst case |
+
+### 24 V rail (DP-29 24 V coil supply) — continuous
+
+| Device | Type | Qty | Unit (Est) | Unit (Bench) | Subtotal A (Est) | Subtotal A (Bench) | Basis |
+|---|---|---|---|---|---|---|---|
+| DB-01 Scoop/hole, DB-04 Shooter lane ball-present sensor, DP-18 Rollover sensor (GoHz M12) | Inductive sensor | 9 | 15 mA | — | 0.135 | — | Typical M12 inductive; no datasheet, low confidence |
+
+### 24 V rail — coils (JF-1039B)
+
+| Device | Type | Qty | Fire A/coil (Est) | Fire A/coil (Bench) | Hold A/coil avg (Est) | Hold A/coil avg (Bench) | Basis |
+|---|---|---|---|---|---|---|---|
+| DC-04 Flipper assembly (L / R / upper-L) | Coil | 3 | 4.5 | — | 0.9 | — | 24 V / 5.3 ohm; hold 20% duty |
+| DC-01 Pop bumpers | Coil | 3 | 4.5 | — | — | — | Pulse fire only |
+| DC-02 Slingshots | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
+| DC-03 Outlane save gate/deflector | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
+| DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline) | Coil | 6 | 4.5 | — | — | — | Pulse fire only |
+| DB-01 Scoop/hole, DB-03 Ball trough | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
+
+### 24 V rail — peak and average
+
+| Case | 24 V current (Est) | Basis |
+|---|---|---|
+| Simultaneous fire (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A + DC-04C, right fires DC-04B). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04C to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. Multiball, if added, raises it. |
+| Gameplay average (supply sizing) | 3 to 5 A | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
+
+### Rail summary
+
+| Rail | Continuous A (Est) | Coil avg A (Est) | Total avg A (Est) | Peak A (Est) | Supply | Rated A | Load (avg) |
+|---|---|---|---|---|---|---|---|
+| 5 V | 6.43 | — | 6.43 | 6.43 | DP-30 5 V | 10 | 64% |
+| 24 V | 0.135 | 3 to 5 | 3 to 5 | 13.5 (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
+
+Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is sourced by the CobraPin bulk capacitors, not the supply.
+
+### Separately powered (not on DP-29 or DP-30)
+
+| Device | Source |
+|---|---|
+| DP-25 Display monitor | Own AC |
+| DP-26 Speakers | Own / amplifier AC |
+| DP-27 Host computer | Own AC brick |
+| DP-28A Blue Pill x2, DP-28B expansion processor | USB 5 V from host |
+| DP-13 Master power switch | Mains; no load current |
