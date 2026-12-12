@@ -305,7 +305,7 @@ Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5,
 
 ## Power budget
 
-Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors source the brief coil fire pulse, so the DP-29 24 V coil supply is sized to the gameplay average, not the peak. Coil current is seeded from the measured JF-1039B solenoid resistance (5.2 to 5.4 ohm, DC-05 Drop target bank (side-by-side) 7-blade lift test; cross-checked at 1.5 A at 8 V, drop-target single-blade solenoid test). The test_solenoid_current run fills the Bench columns.
+Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors source the brief coil fire pulse, so the DP-29 24 V coil supply is sized to the gameplay average, not the peak. Coil current is a coil-only upper bound from the JF-1039B DC resistance (5.2 to 5.4 ohm), cross-checked by a direct-to-supply measurement of 1.5 A at 8 V (one coil, no driver in circuit; drop-target single-blade solenoid test). At 24 V that is 24 / 5.3 ohm = about 4.5 A per coil. The actual in-circuit fire current is lower: the series MOSFET RDS(on), the CobraPin surge thermistor TH1 (near 1.5 ohm cold at the start of a pulse) and the wiring add series resistance. No through-driver coil current is measured yet; the test_solenoid_current run (MOSFET driver, as in the final machine) fills the Bench columns.
 
 ### 5 V rail (DP-30 5 V supply)
 
@@ -371,7 +371,7 @@ Covers DP-28A CobraPin controller and DP-28B SweetLED expansion.
 | Board element | Rail / source |
 |---|---|
 | Processor logic (2 Blue Pill on DP-28A, SweetLED processor on DP-28B), MOSFET gate drive, NeoPixel level shifters | Host USB 5 V (DP-27 Host computer), not DP-29 or DP-30 |
-| MOSFET conduction loss | Series loss within the coil current, about I-squared times RDS(on): about 0.45 W per coil output at 4.5 A (IRLZ44N RDS(on) about 0.022 ohm, about 0.1 V drop). Not an added supply draw; heat sinking is thermal margin for continuous, stuck-on and PWM-switching conditions |
+| MOSFET conduction loss | Series loss within the coil current, about I-squared times RDS(on): about 0.45 W per coil output at the 4.5 A coil-only upper bound (IRLZ44N RDS(on) about 0.022 ohm, about 0.1 V drop); in-circuit current and loss are lower. Not an added supply draw; heat sinking is thermal margin for continuous, stuck-on and PWM-switching conditions |
 | Bank indicator LEDs | About 2.2 mA total on the 24 V rail (3 x 33 kohm) |
 | Bulk capacitors (2 x 10,000 uF) | Energy storage, not a steady draw; see inrush below. They also source the coil fire peaks (the cap-buffered peak rows) |
 | On-board flyback diodes | Conduct only at coil turn-off; no steady draw |
