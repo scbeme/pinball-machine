@@ -363,3 +363,18 @@ Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 1
 | DP-27 Host computer | Own AC brick |
 | DP-28A Blue Pill x2, DP-28B expansion processor | USB 5 V from host |
 | DP-13 Master power switch | Mains; no load current |
+
+### Controller board overhead and power-on inrush
+
+Covers DP-28A CobraPin controller and DP-28B SweetLED expansion.
+
+| Board element | Rail / source |
+|---|---|
+| Processor logic (2 Blue Pill on DP-28A, SweetLED processor on DP-28B), MOSFET gate drive, NeoPixel level shifters | Host USB 5 V (DP-27 Host computer), not DP-29 or DP-30 |
+| MOSFET conduction loss | Series loss within the coil current, about I-squared times RDS(on): about 0.45 W per coil output at 4.5 A (IRLZ44N RDS(on) about 0.022 ohm, about 0.1 V drop). Not an added supply draw; heat sinking is thermal margin for continuous, stuck-on and PWM-switching conditions |
+| Bank indicator LEDs | About 2.2 mA total on the 24 V rail (3 x 33 kohm) |
+| Bulk capacitors (2 x 10,000 uF) | Energy storage, not a steady draw; see inrush below. They also source the coil fire peaks (the cap-buffered peak rows) |
+| On-board flyback diodes | Conduct only at coil turn-off; no steady draw |
+| Light group 3 LEDs (DP-28B SweetLED NeoPixel output) | 5 V lighting rail, included in the 103-LED total; SweetLED J7 carries data and ground only, LED chain power is supplied separately |
+
+Power-on inrush: charging the 20,000 uF bulk capacitance through the CobraPin surge thermistor TH1 (1.5 ohm) draws about 16 A at 24 V for about 0.1 to 0.15 s, decaying as the capacitors charge. This is a transient, not a steady load, and sets the DP-29 24 V coil supply constant-current (recover-automatically) requirement.
