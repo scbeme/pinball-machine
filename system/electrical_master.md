@@ -318,13 +318,18 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 | DB-03 Ball trough phototransistors | Optical | 5 | 1 mA | — | 0.005 | — | Receiver, negligible |
 | DP-03 Spinner (ITR9606-F) | Optical | 1 | 20 mA | — | 0.020 | — | Slotted interrupter emitter |
 | Leaf and button switch inputs (DP-01 Standup targets, DP-09 Flipper buttons, DP-12 Game setup/start button, DP-19 Standup target (single), DP-20 Programmable button, DP-21 Exit button, DP-24 Rebound switch, DP-04 Tilt sensor) | Logic-switch | — | 0 | — | 0.000 | — | Dry contacts, internal pull-up |
-| 5 V total | | | | | 6.43 | — | Full-white worst case |
+| DP-28A CobraPin controller board | Controller | 1 | 0 | — | 0.000 | — | Logic, MOSFET gate drive, NeoPixel level shifters on host USB 5 V, not DP-30 |
+| DP-28B SweetLED expansion board | Controller | 1 | 0 | — | 0.000 | — | Processor and level shifting on host USB 5 V, not DP-30 |
+| 5 V total | | | | | 6.43 | — | Full-white worst case; controller boards draw from host USB, not DP-30 |
 
 ### 24 V rail (DP-29 24 V coil supply) — continuous
 
 | Device | Type | Qty | Unit (Est) | Unit (Bench) | Subtotal A (Est) | Subtotal A (Bench) | Basis |
 |---|---|---|---|---|---|---|---|
 | DB-01 Scoop/hole, DB-04 Shooter lane ball-present sensor, DP-18 Rollover sensor (GoHz M12) | Inductive sensor | 9 | 15 mA | — | 0.135 | — | Typical M12 inductive; no datasheet, low confidence |
+| DP-28A CobraPin controller board | Controller | 1 | 2.2 mA | — | 0.002 | — | Bank indicator LEDs, 3 x 33 kohm; MOSFET and TH1 losses are in-line with coil current, not separate |
+| DP-28B SweetLED expansion board | Controller | 1 | 0 | — | 0.000 | — | No coil banks; no 24 V load |
+| 24 V continuous total | | | | | 0.137 | — | Sensors plus controller board bank LEDs |
 
 ### 24 V rail — coils (JF-1039B)
 
@@ -350,7 +355,7 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 | Rail | Continuous A (Est) | Coil avg A (Est) | Total avg A (Est) | Peak A (Est) | Supply | Rated A | Load (avg) |
 |---|---|---|---|---|---|---|---|
 | 5 V | 6.43 | — | 6.43 | 6.43 | DP-30 5 V | 10 | 64% |
-| 24 V | 0.135 | 3 to 5 | 3 to 5 | 13.5 single-ball / 18 multiball (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
+| 24 V | 0.137 | 3 to 5 | 3 to 5 | 13.5 single-ball / 18 multiball (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
 
 Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is sourced by the CobraPin bulk capacitors, not the supply.
 
@@ -361,18 +366,17 @@ Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 1
 | DP-25 Display monitor | Own AC |
 | DP-26 Speakers | Own / amplifier AC |
 | DP-27 Host computer | Own AC brick |
-| DP-28A Blue Pill x2, DP-28B expansion processor | USB 5 V from host |
+| DP-28A CobraPin controller board (2 Blue Pill processors) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
+| DP-28B SweetLED expansion board (processor) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
 | DP-13 Master power switch | Mains; no load current |
 
 ### Controller board overhead and power-on inrush
 
-Covers DP-28A CobraPin controller and DP-28B SweetLED expansion.
+DP-28A CobraPin controller and DP-28B SweetLED expansion appear as line items on the 5 V, 24 V continuous and separately-powered tables above. This section covers the loss and transient mechanisms behind those rows.
 
-| Board element | Rail / source |
+| Board element | Note |
 |---|---|
-| Processor logic (2 Blue Pill on DP-28A, SweetLED processor on DP-28B), MOSFET gate drive, NeoPixel level shifters | Host USB 5 V (DP-27 Host computer), not DP-29 or DP-30 |
 | MOSFET conduction loss | Series loss within the coil current, about I-squared times RDS(on): about 0.45 W per coil output at the 4.5 A coil-only upper bound (IRLZ44N RDS(on) about 0.022 ohm, about 0.1 V drop); in-circuit current and loss are lower. Not an added supply draw; heat sinking is thermal margin for continuous, stuck-on and PWM-switching conditions |
-| Bank indicator LEDs | About 2.2 mA total on the 24 V rail (3 x 33 kohm) |
 | Bulk capacitors (2 x 10,000 uF) | Energy storage, not a steady draw; see inrush below. They also source the coil fire peaks (the cap-buffered peak rows) |
 | On-board flyback diodes | Conduct only at coil turn-off; no steady draw |
 | Light group 3 LEDs (DP-28B SweetLED NeoPixel output) | 5 V lighting rail, included in the 103-LED total; SweetLED J7 carries data and ground only, LED chain power is supplied separately |
