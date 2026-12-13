@@ -30,6 +30,7 @@ Settled the user interface design: the DP-27 host plus DP-25 monitor are the pri
 | D98 | Button lighting / colors | The EG STARTS kit button LEDs are constant-on (not host-controlled) — simpler; this closes the earlier lamp-control question. Button colors default to the kit's supplied colors (red / yellow / blue / green / white); no separate button-color spec. |
 | D99 | BUY list | The EG STARTS 1-player arcade kit (Amazon ASIN B01M2X88QP, ~$22) is the source for DP-23 joystick + DP-12 Button-1 + DP-20 Button-2/3, kept as separate line items so a kit failure means swapping one part. DP-21 and DP-22 rows removed. |
 | D100 | UI drawings | Two SYSTEM-level drawings added — `ui_functional_diagram.svg` (control-to-host architecture) and `ui_game_timeline.svg` (power-ON to power-OFF UI flow) — placed in System → Function & Design Inputs, after the Architecture block diagram. |
+| D101 | Hall + opto sourcing | US5781 Hall grade for the build is **EUA** (TO-92, −40 to 85 °C) — same AAA-000 magnetic option as the bench-tested LUA, so BOP/BRP (7/12/15 and 3.5/7.5/10 mT) are identical; only the temperature range differs (ample indoors). LUA is 16-week lead at Mouser, EUA in stock. DB-03 opto confirmed Mouser-stocked: Everlight **IR204/H60** emitter + **PT204-6C** phototransistor (the earlier IR204/H16/L10 is a DigiKey-only line). |
 
 ## 4. Document revisions
 
@@ -50,7 +51,8 @@ Settled the user interface design: the DP-27 host plus DP-25 monitor are the pri
 | `system/drawings/ui_game_timeline.svg` | New |
 | `system/drawings/draft_system_architecture.svg`, `draft_system_electrical_schematic.svg` | DP-21/DP-22 labels removed |
 | `dashboard/data.json`, `dashboard/scan.py` | DP-21/DP-22 device rows removed; sw-schematic label updated; two UI items added to System → Function & Design Inputs (new SYSTEM_ITEMS rules) |
-| `system/buy_list.xlsx` | DP-23/DP-12/DP-20 sourced from the EG STARTS kit (separate line items); DP-21/DP-22 rows removed. Marked ordered: EG STARTS kit (×1); Pinball Life order 2026-12-13 — flipper button ×3 (black), pal nut ×3, tilt switch, 1-1/16 in ball, 1"/1-1/4"/2" rings. Purchase List: the two Source columns merged into one Source column |
+| `system/buy_list.xlsx` | DP-23/DP-12/DP-20 sourced from the EG STARTS kit (separate line items); DP-21/DP-22 rows removed. Marked ordered: EG STARTS kit (×1); Pinball Life order 2026-12-13 — flipper button ×3 (black), pal nut ×3, tilt switch, 1-1/16 in ball, 1"/1-1/4"/2" rings. Purchase List: the two Source columns merged into one Source column. Mouser order marked ordered (US5781 Hall ×15 as EUA grade, IR204/H60 ×7, PT204-6C ×7, ITR9606-F ×3); green LED/330 Ω/10 kΩ inventories updated (now stocked); corrected flipper/pal-nut unit prices |
+| `devices/drop_targets/common_components/README.md` | 20261213-01 — Hall grade set to US5781EUA (in-stock; magnetically identical to the bench-tested LUA) |
 
 ## 5. Limits and carry-forward
 
