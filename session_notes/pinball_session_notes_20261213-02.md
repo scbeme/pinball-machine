@@ -11,8 +11,9 @@
 | OI-01 | Move DC-07 Drop target 4-blade (inline) Hall perf board fire LED downstream of D1 | Scott | Open | — |
 | OI-03 | Record DP-28B CobraPin SweetLED pin numbers; confirm whether a processor board ships with it and a third host USB port. Open until 100% resolved | Claude | Open | Cobra Amusements pinout |
 | OI-14 | Define optimum shooter plunger (ML-01) inside spring for the 22 mm ball (lighter inner spring) | Claude | Open | — |
+| OI-15 | Remove DP-21 Exit button and DP-22 Volume control from the CAD / Device Registry graphic (`system/drawings/device_registry.svg`) at the next registry update | Scott | Open | — |
 
-**OI changes this session:** none. Theme accent pairs and the playfield lower-field background stay deferred to the playfield-graphic design task (a final design task); they are not Open Items (Scott).
+**OI changes this session:** OI-15 added (CAD removal of DP-21 Exit button and DP-22 Volume control from the Device Registry graphic, approved by Scott 2026-12-13). Theme accent pairs and the playfield lower-field background stay deferred to the playfield-graphic design task (a final design task); they are not Open Items (Scott).
 
 ## 2. Session scope
 
@@ -49,7 +50,7 @@ Settled the user interface design: the DP-27 host plus DP-25 monitor are the pri
 | `system/drawings/ui_game_timeline.svg` | New |
 | `system/drawings/draft_system_architecture.svg`, `draft_system_electrical_schematic.svg` | DP-21/DP-22 labels removed |
 | `dashboard/data.json`, `dashboard/scan.py` | DP-21/DP-22 device rows removed; sw-schematic label updated; two UI items added to System → Function & Design Inputs (new SYSTEM_ITEMS rules) |
-| `system/buy_list.xlsx` | DP-23/DP-12/DP-20 sourced from the EG STARTS kit (separate line items); DP-21/DP-22 rows removed |
+| `system/buy_list.xlsx` | DP-23/DP-12/DP-20 sourced from the EG STARTS kit (separate line items); DP-21/DP-22 rows removed. Marked ordered: EG STARTS kit (×1); Pinball Life order 2026-12-13 — flipper button ×3 (black), pal nut ×3, tilt switch, 1-1/16 in ball, 1"/1-1/4"/2" rings. Purchase List: the two Source columns merged into one Source column |
 
 ## 5. Limits and carry-forward
 
