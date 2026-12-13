@@ -1,6 +1,6 @@
 # Drop Targets — Common Components
 
-**Revision:** 20261210-01 · Hall board J1 changed to 0.1 in 10-position terminal (session 2026-12-10)
+**Revision:** 20261213-01 · Hall sensor grade set to US5781EUA (in stock; magnetically identical to the bench-tested LUA)
 
 **Applies to:** DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)
 
@@ -12,7 +12,7 @@
 |---|---|
 | Function | Target drops on a ball hit; resets via a solenoid-driven lifter arm |
 | Supply | Sensors 5 V (P-06, fuse F_5V_LOGIC) through the Hall board; solenoids 24 V (P-02) switched by the CobraPin coil outputs |
-| Sensor | Melexis US5781LUA-AAA-000-BU Hall-effect switch (TO-92), one per blade, in the bracket floor; ~2 mm nominal flush gap; one Hall board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). The US5781 design is the preferred design; a generic A3144 alternate design is defined under Alternate Hall sensor design (A3144). Both designs use the 5 V supply (P-06) |
+| Sensor | Melexis US5781EUA-AAA-000-BU Hall-effect switch (TO-92), one per blade, in the bracket floor; ~2 mm nominal flush gap; one Hall board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). The US5781 design is the preferred design; a generic A3144 alternate design is defined under Alternate Hall sensor design (A3144). Both designs use the 5 V supply (P-06) |
 | Magnet position | In the blade bottom tab, south pole toward the sensor branded face |
 | Actuator | JF-1039B, 12 V-rated, 10 mm stroke, push-pull; solenoids lift through one common rod and share the load equally |
 | Plunger spring | None. OEM plunger spring and C-clip removed on all drop targets |
@@ -49,6 +49,7 @@ Pin assignments: [Electrical Master I/O map](../../../system/electrical_master.m
 | US5781 supply | VDD 3.5–24 V operating (Melexis US5781 Rev 016, 13 Jun 2019, §6) |
 | US5781 operate point | BOP 7 / 12 / 15 mT (min / typ / max); TA 25 °C, VDD 12 V (Melexis US5781 Rev 016, 13 Jun 2019) |
 | US5781 release point | BRP 3.5 / 7.5 / 10 mT (min / typ / max); TA 25 °C, VDD 12 V (Melexis US5781 Rev 016, 13 Jun 2019) |
+| US5781 grade | EUA (TO-92, −40 to 85 °C) specified for build — same AAA-000 magnetic option as the LUA used in the bench tests, so BOP/BRP are identical; only the temperature range differs (ample for indoor use). EUA is the Mouser in-stock part; LUA is back-ordered. Bench-test cards remain as tested (LUA) |
 
 | Magnet state | OUT |
 |---|---|
@@ -61,7 +62,7 @@ The US5781 design above (D1 = 1N4007) is the preferred design. The alternate des
 
 | Item | US5781 design (preferred) | A3144 alternate design |
 |---|---|---|
-| Sensor | Melexis US5781LUA-AAA-000-BU | Generic A3144 (Amazon, ALLECIN ALL-3144) |
+| Sensor | Melexis US5781EUA-AAA-000-BU | Generic A3144 (Amazon, ALLECIN ALL-3144) |
 | D1 | 1N4007, band toward the sensors | 1N5817, band toward the sensors |
 | Supply | 5 V (P-06) | 5 V (P-06) |
 | D1 drop | About 0.7 V | 0.32 V or less at 0.1 A (onsemi 1N5817-1N5819 datasheet, maximum) |
@@ -86,7 +87,7 @@ Reason for the different D1: the A3144 operating supply minimum is 4.5 V, above 
 
 | Part | Number | Supplier | Datasheet |
 |---|---|---|---|
-| Hall-effect switch | Melexis US5781LUA-AAA-000-BU (TO-92 flat) | Not recorded | [Melexis US5781, Rev 016](https://www.melexis.com/en/documents/documentation/datasheets/datasheet-us5781) |
+| Hall-effect switch | Melexis US5781EUA-AAA-000-BU (TO-92 flat) | Not recorded | [Melexis US5781, Rev 016](https://www.melexis.com/en/documents/documentation/datasheets/datasheet-us5781) |
 | Magnet (DC-05, DC-06) | SRENMSMT 6×2 mm round neodymium | Not recorded | None |
 | Magnet (DC-07) | Generic 4×4 mm rare-earth | Amazon | None |
 | Solenoid | JF-1039B, coil about 5.2–5.4 Ω | Not recorded | None; no manufacturer datasheet |
@@ -117,7 +118,7 @@ One board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). Chann
 
 | Part | Qty | Value | Notes |
 |---|---|---|---|
-| U1–U7 | 7 | Melexis US5781LUA-AAA-000-BU | Pins viewed from the branded face: 1 = VDD, 2 = GND, 3 = OUT (open drain) |
+| U1–U7 | 7 | Melexis US5781EUA-AAA-000-BU | Pins viewed from the branded face: 1 = VDD, 2 = GND, 3 = OUT (open drain) |
 | D1 | 1 | 1N4007 | One shared series reverse-protection diode, band on the sensor side (Melexis US5781 Rev 016 §13); about 0.7 V drop (Melexis Rev 016 §13), VDD at the sensors about 4.3 V; 1N4001 is an acceptable substitute |
 | C1–C7 | 7 | 100 nF | At each sensor's pins, VDD to GND (Melexis US5781 Rev 016 §13) |
 | R1 | 1 | 330 Ω, ¼ W | LED current limit, about 7 mA at 4.3 V |
