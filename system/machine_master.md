@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261211-02 · **Date:** 2026-12-11
+**Revision:** 20261213-01 · **Date:** 2026-12-13
 
 ## System overview
 
@@ -31,6 +31,8 @@
 | 3 | Rules engine & asset management | Computer supporting MPF + Godot Media Controller (GMC) running Mission Pinball Framework (MPF) — game logic, scoring, game scenarios; GMC for audio/video/monitor display |
 | 4 | Comm bus | USB serial between host and controller board(s) |
 | 5 | Coil driver location | Coil drivers are on the DP-28A CobraPin controller board; each coil connects to a bank output and that bank's supply pin. See Electrical Master, Board architecture |
+| 6 | System power | DP-13 Master power switch is the single machine master: one ON energizes all AC mains — the DP-29 24 V coil supply, DP-30 5 V supply, DP-27 Host computer, DP-25 Display monitor and DP-26 Speakers. The DP-27 host is shut down on-screen ("safe to power off") before DP-13 is switched OFF, so its storage is not cut while running |
+| 7 | User interface | The DP-27 host plus the DP-25 monitor are the primary UI (MPF + GMC on-screen menus). DP-23 Monitor menu joystick highlights a menu choice and DP-12 Game setup/start button (Button-1) enters it; DP-20 Programmable button (Button-2, Button-3) are scenario actions. These reach the host through the cabinet USB encoder (EG STARTS kit); the CobraPin switch inputs are the fallback. Volume and exit/quit are on-screen choices — no separate volume or exit control. See the UI functional diagram and game timeline under System architecture |
 
 
 ### Software
@@ -93,6 +95,14 @@ Controller and node are roles only; boards are identified by serial number. Each
 ## System architecture
 
 ![System architecture](drawings/draft_system_architecture.svg)
+
+### User interface — functional diagram
+
+![UI functional diagram](drawings/ui_functional_diagram.svg)
+
+### User interface — game timeline
+
+![UI game timeline](drawings/ui_game_timeline.svg)
 
 ## Device Register
 
@@ -160,8 +170,6 @@ Controller and node are roles only; boards are identified by serial number. Each
 | DP-20 | Programmable button | Primitive | 2 | Y |
 | DP-20L |  |  |  |  |
 | DP-20R |  |  |  |  |
-| DP-21 | Exit button | Primitive | 1 | Y |
-| DP-22 | Volume control | Primitive | 1 | Y |
 | DP-23 | Monitor menu joystick | Primitive | 1 | Y |
 | DP-24 | Rebound switch (leaf behind rubber ring) | Primitive | 2 | Y |
 | DP-24A |  |  |  |  |

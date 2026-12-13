@@ -31,7 +31,7 @@
  "shared": {
   "sw-schematic": {
    "name": "Schematic",
-   "label": "Generic switch input: DP-01, DP-09, DP-12, DP-19, DP-20, DP-21, DP-24"
+   "label": "Generic switch input: DP-01, DP-09, DP-12, DP-19, DP-20, DP-24"
   },
   "led-schematic": {
    "name": "Schematic",
@@ -83,6 +83,12 @@
     },
     {
      "name": "Architecture block diagram"
+    },
+    {
+     "name": "UI functional diagram"
+    },
+    {
+     "name": "UI game timeline"
     },
     {
      "name": "Game rules"
@@ -1059,68 +1065,6 @@
       "elec": [
        {
         "ref": "sw-schematic"
-       }
-      ],
-      "fw": [
-       {
-        "name": "Control logic"
-       }
-      ],
-      "it": [
-       {
-        "name": "Tests + results table"
-       }
-      ]
-     }
-    },
-    {
-     "id": "DP-21",
-     "name": "Exit button",
-     "cells": {
-      "fdi": [
-       {
-        "name": "Functions, constraints, parameters"
-       }
-      ],
-      "mech": [
-       {
-        "name": "3D CAD model"
-       }
-      ],
-      "elec": [
-       {
-        "ref": "sw-schematic"
-       }
-      ],
-      "fw": [
-       {
-        "name": "Control logic"
-       }
-      ],
-      "it": [
-       {
-        "name": "Tests + results table"
-       }
-      ]
-     }
-    },
-    {
-     "id": "DP-22",
-     "name": "Volume control",
-     "cells": {
-      "fdi": [
-       {
-        "name": "Functions, constraints, parameters"
-       }
-      ],
-      "mech": [
-       {
-        "name": "3D CAD model"
-       }
-      ],
-      "elec": [
-       {
-        "name": "Schematic"
        }
       ],
       "fw": [

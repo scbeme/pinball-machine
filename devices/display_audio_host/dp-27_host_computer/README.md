@@ -1,6 +1,6 @@
 # DP-27 Host computer
 
-**Revision:** 20261211-02 · **Date:** 2026-12-11
+**Revision:** 20261213-01 · **Date:** 2026-12-13
 
 ## Role
 
@@ -19,7 +19,9 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | Form factor | Mini PC; VESA mount preferred (cabinet-mounted) |
 | OS | TBD — Windows 11 Home (as installed) or Linux (Ubuntu lightweight variant, or Linux Mint). Final selection pending installation and MPF+GMC integration testing |
 | Audio | 3.5 mm jack to DP-26 Speakers chain |
-| Power | External DC brick acceptable; cabinet-internal routing TBD |
+| Power | External DC brick acceptable; cabinet-internal routing TBD. AC mains switched by DP-13 Master power switch (whole-machine master) |
+| Shutdown | Provides an on-screen "Shut down" command (MPF/GMC) that halts the OS and shows "safe to power off"; DP-13 is switched OFF only after the host is fully down |
+| UI input | Receives the cabinet UI controls — DP-23 Monitor menu joystick and DP-12 / DP-20 buttons — as one USB gamepad through the EG STARTS kit encoder (one USB-A port) |
 
 ## 2. Selected part
 
