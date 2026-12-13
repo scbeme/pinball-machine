@@ -1,20 +1,20 @@
 # DP-23 Monitor menu joystick
 
-**Revision:** 20261210-01 · **CAD base name:** controls-tilt · Best-match part proposed (session 2026-12-10)
+**Revision:** 20261213-01 · **CAD base name:** controls-tilt
 
 ## 1. Requirements
 
 | Tier | Qty | Requirements |
 |---|---|---|
-| Primitive | 1 | **Function:** Navigate the on-screen monitor / OSD menu |
+| Primitive | 1 | **Function:** Highlight (navigate) the on-screen game menus on DP-27 Host computer. Control name: Joystick. 4/8-way direction only (no push-select) |
 
 ## 2. Electrical
 
 | Item | Design solution |
 |---|---|
-| Control | Best-match: mini navigation joystick to the **host** (DP-27), not the controller board |
-| Interface | Host USB (or monitor OSD). Confirm host interface (Open Item OI-08) |
+| Control | 8-way arcade joystick from the EG STARTS kit (ASIN B01M2X88QP) |
+| Interface | USB to the DP-27 host via the kit's zero-delay encoder (one USB gamepad); GMC (Godot) reads it for menu navigation |
 
 ## 3. Status
 
-Best-match part; routed to the host. Pending host-interface confirmation (OI-08). Sourcing in `system/buy_list.xlsx`.
+Joystick supplied by the EG STARTS kit (shared with DP-12 and DP-20); constant-on LED buttons. Sourcing in `system/buy_list.xlsx`.

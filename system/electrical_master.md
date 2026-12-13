@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261212-02 · **Date:** 2026-12-12
+**Revision:** 20261213-01 · **Date:** 2026-12-13
 
 ## Block diagram
 
@@ -217,7 +217,6 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | DP-01E Standup target | DP-28B, pin TBD |
 | DP-01F Standup target | DP-28B, pin TBD |
 | DP-19 Standup target (single) | DP-28B, pin TBD |
-| DP-21 Exit button | DP-28B, pin TBD |
 | DB-03 Ball trough optical ×5 (4 balls + 1 jam) | DP-28B, pins TBD (OI-03) |
 | DP-03 Spinner (ITR9606-F) | DP-28B, pin TBD |
 | DP-04 Tilt (plumb-bob, digital) | DP-28B or board spare, pin TBD |
@@ -269,11 +268,11 @@ Session 2026-12-11. Main-board counts are from the CobraPin v2.01 design files w
 
 | Resource | Required | DP-28A (main) | DP-28B (SweetLED) | Total available | Spare |
 |---|---|---|---|---|---|
-| Direct switch inputs | 48 (33 on main, 15 on expansion) | 36 | 30 | 66 | 18 (3 main, 15 expansion) |
+| Direct switch inputs | 47 (33 on main, 14 on expansion) | 36 | 30 | 66 | 19 (3 main, 16 expansion) |
 | Coil outputs | 18 | 22 | 0 | 22 | 4 |
 | NeoPixel pixels (103 required) | 103 | 2 chains J11, J12 | 1 chain J7 (256 RGB) | well above 103 | — |
 
-Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5, DP-03, DP-04.
+Expansion inputs required (14): DP-01A–F (6), DP-19, DB-03 optical ×5, DP-03, DP-04.
 
 | Open point | Effect |
 |---|---|
@@ -289,8 +288,12 @@ Expansion inputs required (15): DP-01A–F (6), DP-19, DP-21, DB-03 optical ×5,
 | DP-03 Spinner | Everlight ITR9606-F slotted optical; DP-28B input; slot vs flag CAD check pending (OI-05) |
 | DP-04 Tilt sensor | DIY plumb-bob (digital) input; no analog accelerometer (no analog wing type) |
 | DB-02 Ball lock | Quantity 0–1 |
-| DP-22 Volume control, DP-23 Monitor menu joystick | To host |
+| DP-23 Monitor menu joystick | To host via the cabinet USB encoder (EG STARTS kit) |
 | DP-31 to DP-41 lights | LED chain index not assigned |
+
+### User interface inputs
+
+DP-23 Monitor menu joystick and the cabinet buttons DP-12 Game setup/start button (Button-1, Enter) and DP-20 Programmable button (Button-2, Button-3) connect to the DP-27 host through one USB encoder (EG STARTS kit; presents as a single USB gamepad). The kit's button LEDs are constant-on, not host-controlled. The CobraPin board-0 J2 inputs for DP-12 and DP-20 (C13–C15) stay wired as the fallback if the encoder is not used; the DP-23 joystick has no CobraPin pin. DP-21 Exit button and DP-22 Volume control are removed from the design — exit/quit and volume are on-screen menu functions driven by the joystick and Button-1.
 
 ### Open notes
 
@@ -317,7 +320,7 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 | DB-03 Ball trough IR emitters | Optical | 5 | 20 mA | — | 0.100 | — | 180 ohm series at 5 V |
 | DB-03 Ball trough phototransistors | Optical | 5 | 1 mA | — | 0.005 | — | Receiver, negligible |
 | DP-03 Spinner (ITR9606-F) | Optical | 1 | 20 mA | — | 0.020 | — | Slotted interrupter emitter |
-| Leaf and button switch inputs (DP-01 Standup targets, DP-09 Flipper buttons, DP-12 Game setup/start button, DP-19 Standup target (single), DP-20 Programmable button, DP-21 Exit button, DP-24 Rebound switch, DP-04 Tilt sensor) | Logic-switch | — | 0 | — | 0.000 | — | Dry contacts, internal pull-up |
+| Leaf and button switch inputs (DP-01 Standup targets, DP-09 Flipper buttons, DP-12 Game setup/start button, DP-19 Standup target (single), DP-20 Programmable button, DP-24 Rebound switch, DP-04 Tilt sensor) | Logic-switch | — | 0 | — | 0.000 | — | Dry contacts, internal pull-up |
 | DP-28A CobraPin controller board | Controller | 1 | 0 | — | 0.000 | — | Logic, MOSFET gate drive, NeoPixel level shifters on host USB 5 V, not DP-30 |
 | DP-28B SweetLED expansion board | Controller | 1 | 0 | — | 0.000 | — | Processor and level shifting on host USB 5 V, not DP-30 |
 | 5 V total | | | | | 6.43 | — | Full-white worst case; controller boards draw from host USB, not DP-30 |
@@ -363,12 +366,14 @@ Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 1
 
 | Device | Source |
 |---|---|
-| DP-25 Display monitor | Own AC |
-| DP-26 Speakers | Own / amplifier AC |
-| DP-27 Host computer | Own AC brick |
+| DP-25 Display monitor | Own AC brick, switched by DP-13 |
+| DP-26 Speakers | Own / amplifier AC, switched by DP-13 |
+| DP-27 Host computer | Own AC brick, switched by DP-13 |
 | DP-28A CobraPin controller board (2 Blue Pill processors) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
 | DP-28B SweetLED expansion board (processor) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
 | DP-13 Master power switch | Mains; no load current |
+
+All AC feeds above are switched by DP-13 Master power switch — one machine master energizes the whole machine (Machine Master, Electrical item 6). The DP-27 host is shut down on-screen ("safe to power off") before DP-13 is switched OFF, so host storage is never cut while running.
 
 ### Controller board overhead and power-on inrush
 

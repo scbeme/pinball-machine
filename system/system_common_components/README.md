@@ -1,6 +1,6 @@
 # System common components
 
-**Revision:** 20261208-02 · **Date:** 2026-12-08
+**Revision:** 20261213-01 · **Date:** 2026-12-13
 
 **Rule:** A part used by two or more device groups is specified once, here. Device READMEs link to it and do not copy it.
 
@@ -15,7 +15,7 @@
 
 **Coil flyback:** each CobraPin coil output has an on-board flyback diode; no diode is fitted at the coil. The wire to the supply (HV) pin of the same connector is mandatory: see the [Electrical Master I/O map](../electrical_master.md#io-map).
 
-**Generic switch-input schematic** (system common for DP-09, DP-12, DP-20, DP-21, DP-24; also DP-01 and DP-19 per the workflow): not yet drawn.
+**Generic switch-input schematic** (system common for DP-09, DP-12, DP-20, DP-24; also DP-01 and DP-19 per the workflow): not yet drawn.
 
 ## Tests
 

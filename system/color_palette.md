@@ -1,6 +1,6 @@
 # Color Palette
 
-**Revision:** 20261213-01
+**Revision:** 20261213-02
 
 ## Scope
 - Playfield and cabinet art
@@ -42,7 +42,7 @@
 |---|---|
 | Theme accent pairs | Not set |
 | Playfield lower-field background (ball contrast) | Not set |
-| Button colors | UI design (next session) |
+| Button colors | Default to EG STARTS kit colors (red / yellow / blue / green / white); no separate spec |
 | LED values; filament, ink and stock-part color matching | Lighting design |
 
 ## Example playfield (illustrative only — not design data)

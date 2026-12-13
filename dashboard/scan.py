@@ -56,6 +56,8 @@ SYSTEM_ITEMS = {
     "Description (bullet list)": ("section", "system/machine_master.md", "System overview"),
     "Functions, constraints, parameters": ("section", "system/machine_master.md", "Requirements"),
     "Architecture block diagram": ("file", "system/drawings/system_architecture.svg"),
+    "UI functional diagram": ("file", "system/drawings/ui_functional_diagram.svg"),
+    "UI game timeline": ("file", "system/drawings/ui_game_timeline.svg"),
     "Game rules": ("section", "system/machine_master.md", "Game rules"),
     "Playfield layout with IDs": ("file", "system/drawings/device_registry.svg"),
     "Device registry table": ("section", "system/machine_master.md", "Device Register"),

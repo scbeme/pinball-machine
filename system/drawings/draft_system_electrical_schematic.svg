@@ -285,7 +285,7 @@
 <rect x="1160" y="1420" width="520" height="100" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="1170" y="1438" font-size="12" fill="#111" font-weight="bold">DP-28B Expansion board</text>
 <text x="1170" y="1453" font-size="11" fill="#333">CobraPin SweetLED board (OPP 252). Backup: CobraPin Satellite board.</text>
-<text x="1170" y="1468" font-size="11" fill="#333">Inputs: DP-01A–F, DP-19, DP-21; LED group 3.</text>
+<text x="1170" y="1468" font-size="11" fill="#333">Inputs: DP-01A–F, DP-19; LED group 3.</text>
 <text x="1170" y="1483" font-size="11" fill="#333">Power, ground, USB and pins: TBD</text>
 <rect x="1910" y="880" width="320" height="92" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
 <text x="1920" y="898" font-size="12" fill="#111" font-weight="bold">Lights: WS2812B, ~103</text>
