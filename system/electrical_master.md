@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261215-02 · **Date:** 2026-12-13
+**Revision:** 20261215-03 · **Date:** 2026-12-15
 
 ## Block diagram
 
