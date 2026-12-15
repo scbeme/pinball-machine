@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261215-01 · **Date:** 2026-12-13
+**Revision:** 20261215-02 · **Date:** 2026-12-13
 
 ## Block diagram
 
@@ -77,7 +77,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 | ID | Board | Content |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
-| DP-28B | Expansion board | **CobraPin SweetLED board** (decision D83, session 2026-12-11; supersedes D75). Per Cobra Amusements: same processor and firmware as the other CobraPin boards, OPP number 252, a 60 V blocking diode on each input, J7 data and ground only (LED chain power supplied separately). Cobra shop listing: 30 direct inputs, NeoPixel output 256 RGB or 192 RGBW pixels. The ~103 WS2812 LEDs (DP-31–41) split over J11, J12 and DP-28B J7. **Backup:** CobraPin Satellite (23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C). **Pending (OI-03):** SweetLED pin numbers (marked on the silkscreen only; pinout requested from Cobra) and whether a processor board ships with it. Pins TBD |
+| DP-28B | Expansion board | **CobraPin SweetLED board** (decision D83, session 2026-12-11; supersedes D75). Per Cobra Amusements: same processor and firmware as the other CobraPin boards, OPP number 252, a 60 V blocking diode on each input, J7 data and ground only (LED chain power supplied separately). Cobra shop listing: 30 direct inputs, NeoPixel output 256 RGB or 192 RGBW pixels. The ~103 WS2812 LEDs (DP-31–41) split over J11, J12 and DP-28B J7. **Backup:** CobraPin Satellite (23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C). Processor and USB-C on the board; pin numbers in the [DP-28 Controller board README](../devices/controllers_power/dp-28_controller_board/README.md). Device pin assignments TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
 - **Firing rule:** a firing input and its coil are on the same processor board.
@@ -202,7 +202,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 4 | 1-0-20 | A0 | spare |
 | 5 | GND | — | ground |
 | 6 | 1-0-19 | C15 | DB-01 Scoop sensor |
-| 7 | 1-0-18 | C14 | spare (was DB-03 single sensor; trough is now 5 optical positions on DP-28B, OI-03) |
+| 7 | 1-0-18 | C14 | spare (was DB-03 single sensor; trough is now 5 optical positions on DP-28B) |
 | 8 | 1-0-17 | C13 | DB-04 Shooter lane sensor |
 | 9 | 1-0-16 | A14 | unwired (kept free) |
 
@@ -217,7 +217,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | DP-01E Standup target | DP-28B, pin TBD |
 | DP-01F Standup target | DP-28B, pin TBD |
 | DP-19 Standup target (single) | DP-28B, pin TBD |
-| DB-03 Ball trough optical ×5 (4 balls + 1 jam) | DP-28B, pins TBD (OI-03) |
+| DB-03 Ball trough optical ×5 (4 balls + 1 jam) | DP-28B, pins TBD |
 | DP-03 Spinner (ITR9606-F) | DP-28B, pin TBD |
 | DP-04 Tilt (plumb-bob, digital) | DP-28B or board spare, pin TBD |
 
@@ -264,7 +264,7 @@ Input and coil are on processor board 0.
 
 ### Pin quantity assessment
 
-Session 2026-12-11. Main-board counts are from the CobraPin v2.01 design files with A13 and A14 kept free on both processor boards. SweetLED counts are from the Cobra shop listing; its pin numbers are unverified.
+Session 2026-12-11. Main-board counts are from the CobraPin v2.01 design files with A13 and A14 kept free on both processor boards. SweetLED counts are from the Cobra shop listing; its pin numbers are from the board silkscreen.
 
 | Resource | Required | DP-28A (main) | DP-28B (SweetLED) | Total available | Spare |
 |---|---|---|---|---|---|
@@ -276,15 +276,13 @@ Expansion inputs required (14): DP-01A–F (6), DP-19, DB-03 optical ×5, DP-03,
 
 | Open point | Effect |
 |---|---|
-| SweetLED pin numbers unknown | Expansion pins cannot be assigned (OI-03) |
-| Blue Pill included with SweetLED, and a third host USB port | Unknown; ask Cobra |
 | Five main-board inputs on C13–C15 (DP-12, DP-20L, DP-20R, DB-01, DB-04) | 3.3 V-only pins shared with the 32 kHz crystal and LED; not tested as inputs |
 
 ### Not assigned
 
 | Item | Reason |
 |---|---|
-| DP-28B pin numbers | Marked on the board silkscreen; not yet recorded. Pinout requested from Cobra Amusements (OI-03) |
+| DP-28B pin numbers | Recorded in the [DP-28 Controller board README](../devices/controllers_power/dp-28_controller_board/README.md); device assignments TBD |
 | DP-03 Spinner | Everlight ITR9606-F slotted optical; DP-28B input; slot vs flag CAD check pending (OI-05) |
 | DP-04 Tilt sensor | DIY plumb-bob (digital) input; no analog accelerometer (no analog wing type) |
 | DB-02 Ball lock | Quantity 0–1 |
