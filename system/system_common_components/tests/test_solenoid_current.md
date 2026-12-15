@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261209-01
+**Revision:** 20261215-01
 
-**Supersedes:** 20261208-02
+**Supersedes:** 20261209-01
 
 ## Header
 
@@ -59,7 +59,7 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
 | Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
 
-Rig drawing: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png) (rev 20261209-04; source [`draft_solenoid_rig_interconnect_20261209-04.pdf`](draft_solenoid_rig_interconnect_20261209-04.pdf)). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). Schematic: [`solenoid_heating_rig_schematic.svg`](solenoid_heating_rig_schematic.svg). **The schematic is out of date:** it shows switches on PB12 / PB13 (not used), no channel 3, and predates the grounding fix. The Outputs table below controls.
+Rig drawing: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png) (rev 20261209-04). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; the Outputs table below controls the channel assignments.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
