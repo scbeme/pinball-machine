@@ -1,6 +1,6 @@
 # DC-07 Drop target 4-blade (inline)
 
-**Revision:** 20261215-01 · CobraPin controller connections; coil board removed
+**Revision:** 20261215-02 · Hall perf board photos added
 
 **Common design:** see [Drop Targets — Common Components](../common_components/README.md) (supply, sensor, actuator, drive, lifter, blade, mounting, spring attachment, forward bias, protection, coil termination, controller connections, schematics).
 
@@ -15,7 +15,7 @@
 | Solenoid count | 2, one at each end of the bank (locations 1 and 4); set by the 4-blade bench test (tests/test_drop_target_4blade_two_solenoid_lift.md) |
 | Module | One blade per repeated module; module width 1.3" (sensor pitch compatible with 0.1" perf-board hole spacing) |
 | Return spring | McMaster-Carr 9665K84 (catalog data in common components); cut to 38 mm free length (end loops excluded); 37 mm coil length with mounting loops |
-| Hall board | Up to 4 channels (common design; [Hall board schematic](../common_components/hall_board_schematic.svg); US5781 preferred, A3144 alternate; the current board uses the A3144) |
+| Hall board | Up to 4 channels (common design; [Hall board schematic](../common_components/hall_board_schematic.svg); US5781 preferred, A3144 alternate; the current board uses the A3144; perf board photos: [top](dc-07_drop_target_hall_perf_bd_photo_top.png), [bottom](dc-07_drop_target_hall_perf_bd_photo_bottom.png), [bottom detail](dc-07_drop_target_hall_perf_bd_photo_bottom_detail.png)) |
 | Coil terminals | One output terminal per solenoid plus the shared supply terminal (common design) |
 | Pin assignments | [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
 | Lifter axle | 3 mm dia stainless steel rod, 150 mm long |

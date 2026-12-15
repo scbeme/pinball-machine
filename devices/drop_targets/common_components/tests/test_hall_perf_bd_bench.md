@@ -1,6 +1,6 @@
 # Test — Drop Target Hall Perf Board, Bench Test (1, 4 and 7 Blade Configurations; 5 V, 4×4mm Magnet)
 
-**Revision:** 20261215-02
+**Revision:** 20261215-03
 
 ## Header
 
@@ -104,9 +104,9 @@ Allegro A3141, A3142, A3143 and A3144 datasheet (manufacturer): supply voltage o
 |---|---|
 | Perf board layout, bottom (solder side) | ![Layout bottom](test_hall_perf_bd_bench_layout_bottom.png) |
 | Perf board layout, top (component side) | ![Layout top](test_hall_perf_bd_bench_layout_top.png) |
-| Photo, bottom (sensors) | ![Photo bottom](test_hall_perf_bd_bench_photo_bottom.png) |
-| Photo, bottom detail (sensor and terminal block joints) | ![Photo bottom detail](test_hall_perf_bd_bench_photo_bottom_detail.png) |
-| Photo, top (D1, LED1, R1, C1–C4, terminal block) | ![Photo top](test_hall_perf_bd_bench_photo_top.png) |
+| Photo, bottom (sensors) | ![Photo bottom](../../dc-07_drop_target_bank_inline/dc-07_drop_target_hall_perf_bd_photo_bottom.png) |
+| Photo, bottom detail (sensor and terminal block joints) | ![Photo bottom detail](../../dc-07_drop_target_bank_inline/dc-07_drop_target_hall_perf_bd_photo_bottom_detail.png) |
+| Photo, top (D1, LED1, R1, C1–C4, terminal block) | ![Photo top](../../dc-07_drop_target_bank_inline/dc-07_drop_target_hall_perf_bd_photo_top.png) |
 | A3144 Amazon listing | ![A3144 listing](test_hall_perf_bd_bench_a3144_listing.png) |
 
 ## Supersedes
