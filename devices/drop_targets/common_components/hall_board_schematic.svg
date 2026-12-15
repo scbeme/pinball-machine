@@ -1,9 +1,8 @@
-<!-- Status: In Progress -->
 <!-- Revision: 20261215-01 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 780" width="1110" height="780" font-family="Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1110" height="780" fill="#ffffff"/>
 <text x="555" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Drop target Hall board schematic (5 V): power section and channels CH1 to CH7</text>
-<text x="555" y="46" text-anchor="middle" font-size="12" fill="#555">Common to DC-05 (7 blades), DC-06 (1 blade) and DC-07 (4 blades) · Revision 20261215-01 · Status: In Progress</text>
+<text x="555" y="46" text-anchor="middle" font-size="12" fill="#555">Common to DC-05 (7 blades), DC-06 (1 blade) and DC-07 (4 blades) · Revision 20261215-01</text>
 <text x="40" y="82" font-weight="bold" fill="#b00020">J1-1   +5V</text>
 <circle cx="40" cy="100" r="6" fill="#fff" stroke="#b00020" stroke-width="2"/>
 <line x1="46" y1="100" x2="120" y2="100" stroke="#b00020" stroke-width="2.5"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" width="680" height="470" font-family="Helvetica, Arial, sans-serif" role="img">
-<title>Bench test setup: DC-07 Drop target 4-blade (inline) Hall perf board v2</title>
+<title>Bench test setup: DC-07 Drop target 4-blade (inline) Hall perf board</title>
 <desc>A 5 V bench supply feeds the 4-channel Hall board at J1-1 and J1-2. Each output OUT1 to OUT4 has a 10 kilohm pull-up to the 5 V rail. A multimeter on DC volts has COM on GND and its red lead on the output under test.</desc>
 <rect width="680" height="470" fill="#ffffff"/>
 <rect x="20" y="150" width="120" height="130" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>

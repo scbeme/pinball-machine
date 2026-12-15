@@ -100,7 +100,7 @@ Reason for the different D1: the A3144 operating supply minimum is 4.5 V, above 
 
 ## Schematics
 
-One common Hall board schematic, [hall_board_schematic.svg](hall_board_schematic.svg), serves DC-05, DC-06 and DC-07 (status: In Progress; its dashboard status applies to all three). The solenoid and connector drawings are per device.
+One common Hall board schematic, [hall_board_schematic.svg](hall_board_schematic.svg), serves DC-05, DC-06 and DC-07 (validated; its dashboard status applies to all three). The solenoid and connector drawings are per device.
 
 ### Hall board (5 V, 1 to 7 channels)
 

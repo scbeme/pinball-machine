@@ -30,11 +30,11 @@ Steps for each configuration:
 4. Move the magnet toward each sensor face; read the output (OUTn to GND) with the multimeter on DC volts. Off ≈ 5 V, on ≈ 0 V expected.
 5. Record the distance at which each output switches, and the VDD measured at the sensors.
 
-## Test Setup (4-blade board, labeled v2)
+## Test Setup (4-blade board)
 
 | Item | Value |
 |---|---|
-| Unit | Hall effect sensor perf board labeled v2 (4 channels), bench tested stand-alone; no blades or solenoids |
+| Unit | Hall effect sensor perf board (4 channels; stick-on label A3144 + 1N5817), bench tested stand-alone; no blades or solenoids |
 | Sensors | Generic A3144 Hall effect sensor, Amazon (ALLECIN, model ALL-3144, ASIN B0CZ6QXMZ2), 4 each. A3144 alternate design sensor; the preferred design uses the US5781 (see Deviations) |
 | Magnet | Generic rare-earth 4×4mm (COTS, Amazon) |
 | Supply | Bench supply, 5 V, through D1 (1N4007); VDD at the sensors 4.3 V (Scott, 2026-11-24) |
@@ -44,9 +44,9 @@ Steps for each configuration:
 
 ### Bench circuit
 
-Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board v2, one 10 kΩ pull-up per output, multimeter.
+Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board, one 10 kΩ pull-up per output, multimeter.
 
-![Bench test setup: Hall perf board v2](test_hall_perf_bd_bench_circuit.svg)
+![Bench test setup: Hall perf board](test_hall_perf_bd_bench_circuit.svg)
 
 | Net | Connects |
 |---|---|
@@ -57,7 +57,7 @@ Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board v2, o
 
 | Ref | Qty | Value | Notes |
 |---|---|---|---|
-| Hall perf board v2 | 1 | 4 channels | D1 1N4007 (as tested), R1 with green LED1, C1–C4 100 nF, U1–U4 A3144, 6-position 0.1" terminal block (photos below) |
+| Hall perf board | 1 | 4 channels | D1 1N4007 (as tested), R1 with green LED1, C1–C4 100 nF, U1–U4 A3144, 6-position 0.1" terminal block (photos below) |
 | Pull-up | 4 | 10 kΩ, ¼ W | Test fixture, one per output (open-drain/open-collector output needs a pull-up for the meter reading) |
 | Multimeter | 1 | DC volts, 20 V range | Off ≈ 5 V, on ≈ 0 V expected |
 
@@ -65,7 +65,7 @@ Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board v2, o
 
 | Item | Bench circuit | Final design (Hall board, drop-target §3) | Reason |
 |---|---|---|---|
-| Sensor | Generic A3144 (Amazon) | US5781 (preferred); A3144 is the alternate design (common components) | Generic sensor from Amazon; v2 board built with it (Scott, 2026-11-24) |
+| Sensor | Generic A3144 (Amazon) | US5781 (preferred); A3144 is the alternate design (common components) | Generic sensor from Amazon; board built with it (Scott, 2026-11-24) |
 | D1 | 1N4007 | A3144 alternate design: 1N5817 | 1N4007 leaves 4.3 V at the sensors, below the A3144 4.5 V minimum; the 1N5817 (Schottky) swap was fitted and measured a 0.3 V drop → 4.7 V at the sensors, within the 4.5 V minimum (Scott, 2026-11-25) |
 | Output | 10 kΩ pull-up to +5 V, read with a multimeter | OUT to a controller-board direct input (pin assignment not yet defined in the PMDD Assignment Table) | Bench observation |
 | Supply | Bench supply, 5 V | P-06 fused 5 V supply | Bench testing uses a bench supply until the machine supply is complete |
@@ -81,7 +81,7 @@ Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board v2, o
 | Sensor 4 triggers with the 4×4mm magnet | Same | Triggered at approximately 7 mm from the sensor face | PASS |
 | D1 = 1N5817 (Schottky): sensor VDD | ≥ 4.5 V (A3144 operating minimum, Allegro) | 4.7 V (5 V − 0.3 V measured diode drop) (Scott, 2026-11-25) | PASS |
 
-Original result obtained with D1 = 1N4007, VDD 4.3 V — below the A3144 operating minimum of 4.5 V (Allegro) — yet all four sensors triggered (PASS). Replacing D1 with a 1N5817 Schottky (measured 0.3 V drop) raises VDD to 4.7 V, within the 4.5 V minimum (Scott, 2026-11-25). The Hall effect sensor perf board labeled v2 passed the bench test, and the 1N5817 brings the sensor supply into specification.
+Original result obtained with D1 = 1N4007, VDD 4.3 V — below the A3144 operating minimum of 4.5 V (Allegro) — yet all four sensors triggered (PASS). Replacing D1 with a 1N5817 Schottky (measured 0.3 V drop) raises VDD to 4.7 V, within the 4.5 V minimum (Scott, 2026-11-25). The Hall effect sensor perf board (stick-on label A3144 + 1N5817) passed the bench test, and the 1N5817 brings the sensor supply into specification.
 
 ## Sensor reference: generic A3144 (Amazon listing)
 
