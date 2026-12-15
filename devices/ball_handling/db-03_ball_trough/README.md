@@ -1,6 +1,6 @@
 # DB-03 Ball trough
 
-**Revision:** 20261210-01 · **CAD base name:** ball-handling · Trough sensing changed from single inductive to optical multi-position (session 2026-12-10)
+**Revision:** 20261215-01 · **CAD base name:** ball-handling · Trough sensing changed from single inductive to optical multi-position (session 2026-12-10)
 
 ## 1. Requirements
 
@@ -28,7 +28,7 @@ Trough sensing is **through-beam IR break-beam**, one emitter/detector pair per 
 | Emitter drive | 180 Ω series resistor at 5 V (~20 mA per emitter) |
 | Detector interface | Common-emitter: collector to the CobraPin input node (pulled to 3.3 V), emitter to GND; 10 kΩ pull-up to 3.3 V (or the STM32 internal pull-up). 3.3 V-safe |
 | Polarity | Beam clear (no ball) = input LOW; ball present (beam broken) = HIGH. Opposite of the inductive sensors — set inverted / NC in the MPF switch config |
-| Inputs | 5 switch inputs required. DP-28A is full (board 0: 0 spare, board 1: 2 spare), so the trough inputs use the **DP-28B expansion** board — pending input-board verification (Open Item OI-03). Pin assignments: [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
+| Inputs | 5 switch inputs required. DP-28A is full (board 0: 0 spare, board 1: 2 spare), so the trough inputs use the **DP-28B expansion** board. Pin assignments: [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
 | Actuator | JF-1039B, 12 V-rated, 10 mm stroke, push-pull; driven at 24 V; solenoid eject to shooter lane. Ball retention in the shooter lane at full-power eject: TBD |
 | Driver | CobraPin on-board MOSFET LSGG10R085W3 (TO-252), one per coil output; 3.3 V gate drive through 100 Ω, 10 kΩ gate pulldown. Ratings not verified against a manufacturer datasheet |
 | Protection | CobraPin on-board flyback diode per coil output; coil supply (HV) pin wired. Bank fuse CobraPin F1, rating TBD |

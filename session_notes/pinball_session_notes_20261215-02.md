@@ -1,0 +1,17 @@
+# Pinball Session Notes
+
+**Revision:** pinball_session_notes_20261215-02
+**Date:** 2026-12-15
+
+## 1. Open Items
+
+| ID | Deliverable | Owner | Status | Blocked by |
+|---|---|---|---|---|
+| OI-01 | Move DC-07 Drop target 4-blade (inline) Hall perf board fire LED downstream of D1 | Scott | Open | — |
+| OI-15 | Remove DP-21 Exit button and DP-22 Volume control from the CAD / Device Registry graphic (`system/drawings/device_registry.svg`) at the next registry update | Scott | Open | — |
+
+**OI changes this session (Scott):** OI-03 DP-28B CobraPin SweetLED pin numbers closed; OI-14 ML-01 shooter plunger inside spring deleted. OI-16 to OI-18 remain proposed in notes 20261215-01, not yet approved.
+
+## 2. Work
+
+- DP-28B CobraPin SweetLED board photo and silkscreen image added to `devices/controllers_power/dp-28_controller_board/drawings/`; pin numbers recorded in the DP-28 Controller board README; OI-03 references removed from the Electrical Master and DB-03 Ball trough README.

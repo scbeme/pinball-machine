@@ -1,27 +1,32 @@
 # DP-28 controller board
 
-**Revision:** 20261215-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261215-02 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller, with two plug-in Blue Pill (STM32F103C8T6) processor boards, board 0 and board 1 | Coil drivers, switch inputs, light groups 1 and 2 |
-| DP-28B | Expansion board: CobraPin SweetLED board. Backup: CobraPin Satellite board | Further switch inputs and light group 3; pins TBD |
+| DP-28B | Expansion board: CobraPin SweetLED board. Backup: CobraPin Satellite board | Further switch inputs and light group 3; device pin assignments TBD |
 
 ### Expansion board (DP-28B): CobraPin SweetLED
 
-Source: Cobra Amusements reply, received 2026-12-07.
+Sources: Cobra Amusements reply, received 2026-12-07; board [photo](drawings/dp-28b_sweetled_photo_top.png) and [silkscreen](drawings/dp-28b_sweetled_silkscreen_top.png).
 
 | Item | Value |
 |---|---|
 | Processor and firmware | Same processor as the other CobraPin boards; same firmware |
 | OPP number | 252 ([configuration file](../../../system/software/opp/README.md#expansion-board-dp-28b)) |
-| Pin numbers | Marked on the board silkscreen; not yet recorded |
+| Pin numbers | J2: 0, 1, 2, 3, G, CK, 5, 6, 7 · J3: 8, 9, 10, 11, G, 12, 13, 14, 15 · J4: 23, 22, 21, 20, G, 19, 18, 17, 16 · J5: 31, 30, 29, 28, G, 27, 26, 25, 24 (order as read on the silkscreen; pin 2 and CK are highlighted) |
+| Processor and USB | Processor and USB-C (J6) on the board; no plug-in processor board |
 | Inputs | 60 V blocking diode per input; 30 direct inputs (Cobra shop listing) |
 | NeoPixel capacity | 256 RGB or 192 RGBW pixels (Cobra shop listing) |
 | Backup | CobraPin Satellite: 23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C |
 | Pin quantity assessment | [Electrical Master](../../../system/electrical_master.md#pin-quantity-assessment) |
-| Open | Pinout requested from Cobra; whether a processor board ships with it and a third host USB port |
-| LED output | J7: data and ground only. LED chain power is supplied separately |
+| LED output | J7: N/C, DOUT, GND (data and ground only). LED chain power is supplied separately |
+
+| File | Supplied as |
+|---|---|
+| `drawings/dp-28b_sweetled_photo_top.png` | `1797373393008_Image.jpg` (pinside.com photo; converted to PNG) |
+| `drawings/dp-28b_sweetled_silkscreen_top.png` | `1797373409208_4148a4b902cae73e8ffb1802451d1830a2c9a09e.png` |
 
 ## 1. Requirements
 
