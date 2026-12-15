@@ -1,6 +1,6 @@
 # DP-27 Host computer
 
-**Revision:** 20261215-01 · **Date:** 2026-12-15
+**Revision:** 20261215-02 · **Date:** 2026-12-15
 
 ## Role
 
