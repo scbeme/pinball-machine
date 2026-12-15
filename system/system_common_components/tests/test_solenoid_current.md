@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261215-01
+**Revision:** 20261215-02
 
-**Supersedes:** 20261209-01
+**Supersedes:** 20261215-01
 
 ## Header
 
@@ -13,7 +13,7 @@
 | Date | 2026-12-08 |
 | Tester | Scott |
 | Status | Approved 2026-12-08 (Scott). Rig not built; firmware not written. No results recorded |
-| Data log | [test_data_log_20261208-02.xlsx](test_data_log_20261208-02.xlsx) — Setup tab + one tab per configuration |
+| Data log | [test_data_log.xlsx](test_data_log.xlsx) — Setup tab + one tab per configuration |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
 ## Objectives
@@ -232,7 +232,7 @@ Not deviations (mirror the CobraPin channel): low-side N-channel MOSFET; gate ne
 
 ## Test Results
 
-Record in [test_data_log_20261208-02.xlsx](test_data_log_20261208-02.xlsx). Tables below mirror the workbook.
+Record in [test_data_log.xlsx](test_data_log.xlsx). Tables below mirror the workbook.
 
 ### Config 1 — 1 solenoid (flipper)
 
