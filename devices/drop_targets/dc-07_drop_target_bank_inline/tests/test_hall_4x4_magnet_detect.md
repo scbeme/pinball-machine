@@ -1,6 +1,6 @@
 # Test — Hall Sensor with 4×4mm Magnet, Detect Distance (5 V, 4 Blades)
 
-**Revision:** 20261122-01
+**Revision:** 20261215-01
 
 ## Header
 
@@ -24,7 +24,7 @@
 
 Figure 1 — 4-blade 5 V bench circuit (drawn from the drop target Hall board schematic cut to 4 channels; 4-blade circuit and 5 V supply per Scott, 2026-11-05).
 
-![Bench circuit: US5781 Hall switch, 4 blades, 5 V supply](hall_4x4_bench_circuit.svg)
+![Bench circuit: US5781 Hall switch, 4 blades, 5 V supply](test_hall_4x4_magnet_detect_circuit.svg)
 
 | Net | Connects |
 |---|---|
