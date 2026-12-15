@@ -1,6 +1,6 @@
 # Test — Single-Blade Prototype Hall Sensor (12 V, 6×2 mm Magnet)
 
-**Revision:** 20261122-01
+**Revision:** 20261215-01
 
 ## Header
 
@@ -25,7 +25,7 @@
 
 Figure 1 — Single-blade 12 V bench circuit (same circuit as test_us5781_hall_effect_detect_distance.md, per Scott, 2026-11-05: the first single-blade circuit with the 6×2 magnet used a 12 V supply).
 
-![Bench circuit: US5781 Hall switch, single blade, 12 V supply](us5781_single_blade_12v_bench_circuit.svg)
+![Bench circuit: US5781 Hall switch, single blade, 12 V supply](test_us5781_hall_effect_detect_distance_circuit.svg)
 
 | Net | Connects |
 |---|---|
