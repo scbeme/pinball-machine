@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261215-01 · **Date:** 2026-12-13
+**Revision:** 20261215-02 · **Date:** 2026-12-15
 
 ## System overview
 
@@ -298,6 +298,7 @@ Controller and node are roles only; boards are identified by serial number. Each
 | DP-41-30 |  |  |  |  |
 | DP-41-31 |  |  |  |  |
 | DP-41-32 |  |  |  |  |
+| DP-42 | USB hub | System | 1 | Y |
 | MC-01 | Cabinet body | Mechanical | Per CAD | N |
 | MC-02 | Hinged playfield support | Mechanical | Per CAD | N |
 | MC-03 | Glass top and slide retention | Mechanical | Per CAD | N |

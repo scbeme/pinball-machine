@@ -106,7 +106,7 @@
 <text x="965" y="456" font-size="10" fill="#7a3fb0">USB-A 2 (OPP)</text>
 <text x="970" y="778" font-size="10" fill="#7a3fb0">USB-A 3 (OPP)</text>
 <rect x="1070" y="430" width="410" height="70" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="1080" y="448" font-size="12" fill="#111" font-weight="bold">Maintenance USB hub (self-powered)</text>
+<text x="1080" y="448" font-size="12" fill="#111" font-weight="bold">DP-42 USB hub (self-powered)</text>
 <text x="1080" y="464" font-size="11" fill="#333">EG STARTS encoder: DP-23 joystick, DP-12, DP-20</text>
 <text x="1080" y="480" font-size="11" fill="#333">+ free maintenance port (kbd, mouse, flash drive)</text>
 <text x="1285" y="415" font-size="10" fill="#7a3fb0">USB-A 4</text>

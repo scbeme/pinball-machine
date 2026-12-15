@@ -1,5 +1,5 @@
 {
- "title": "Pinball Machine — Design Documentation",
+ "title": "Pinball Machine \u2014 Design Documentation",
  "subtitle": "Engineering Design Dashboard",
  "repo": {
   "name": "scbeme/pinball-machine",
@@ -1573,6 +1573,25 @@
     {
      "id": "DP-27",
      "name": "Host computer",
+     "cells": {
+      "fdi": [
+       {
+        "name": "Functions, constraints, parameters"
+       }
+      ],
+      "mech": [],
+      "elec": [],
+      "fw": [],
+      "it": [
+       {
+        "name": "Tests + results table"
+       }
+      ]
+     }
+    },
+    {
+     "id": "DP-42",
+     "name": "USB hub",
      "cells": {
       "fdi": [
        {
