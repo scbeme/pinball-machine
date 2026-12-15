@@ -16,17 +16,14 @@
 <text x="30" y="133" font-size="11" fill="#333">DC-01 Pop bumpers and DC-02 Slingshots switches,</text>
 <text x="30" y="148" font-size="11" fill="#333">DP-24 Rebound switch; DP-18 outlane Rollover sensors (2)</text>
 <rect x="20" y="195" width="360" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="30" y="213" font-size="12" fill="#111" font-weight="bold">Sensors for processor board 1 (20)</text>
+<text x="30" y="213" font-size="12" fill="#111" font-weight="bold">Sensors for processor board 1 (19)</text>
 <text x="30" y="228" font-size="11" fill="#333">Hall: DC-05 Drop target bank (side-by-side),</text>
 <text x="30" y="243" font-size="11" fill="#333">DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)</text>
 <text x="30" y="258" font-size="11" fill="#333">Inductive: DP-18 Rollover sensor (5), DB-01 Scoop/hole,</text>
-<text x="30" y="273" font-size="11" fill="#333">DB-03 Ball trough, DB-04 Shooter lane ball-present sensor</text>
-<rect x="20" y="320" width="360" height="80" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="30" y="338" font-size="12" fill="#111" font-weight="bold">Inputs for DP-28B expansion board (8)</text>
-<text x="30" y="353" font-size="11" fill="#333">DP-01 Standup targets, DP-19 Standup target (single)</text>
-<rect x="20" y="415" width="360" height="62" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="30" y="433" font-size="12" fill="#111" font-weight="bold">Not assigned</text>
-<text x="30" y="448" font-size="11" fill="#333">DP-03 Spinner, DP-04 Tilt sensor (sensors undefined)</text>
+<text x="30" y="273" font-size="11" fill="#333">DB-04 Shooter lane ball-present sensor</text>
+<rect x="20" y="320" width="360" height="157" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
+<text x="30" y="338" font-size="12" fill="#111" font-weight="bold">Inputs for DP-28B expansion board (14)</text>
+<text x="30" y="357" font-size="11" fill="#333">DP-01 Standup targets (6)</text><text x="30" y="374" font-size="11" fill="#333">DP-19 Standup target (single)</text><text x="30" y="391" font-size="11" fill="#333">DB-03 Ball trough, optical (5)</text><text x="30" y="408" font-size="11" fill="#333">DP-03 Spinner</text><text x="30" y="425" font-size="11" fill="#333">DP-04 Tilt sensor (or a DP-28A spare input)</text><text x="30" y="454" font-size="11" fill="#333">Pin assignments TBD</text>
 <rect x="20" y="495" width="360" height="92" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
 <text x="30" y="513" font-size="12" fill="#111" font-weight="bold">Coils on processor board 0 (12)</text>
 <text x="30" y="528" font-size="11" fill="#333">J6, J7: DC-04 Flipper assembly, DC-01 Pop bumpers,</text>
@@ -68,11 +65,11 @@
 <text x="535" y="598" font-size="11" fill="#333">18 coils used; 4 spare; 2 pins kept free</text>
 <text x="535" y="613" font-size="11" fill="#333">Gate resistor, gate pulldown, flyback diode per output</text>
 <text x="535" y="628" font-size="11" fill="#333">Switch inputs: resettable fuse, 3.3 V clamp</text>
-<rect x="510" y="705" width="450" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="510" y="705" width="450" height="110" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="520" y="723" font-size="12" fill="#111" font-weight="bold">DP-28B Expansion board (Node)</text>
 <text x="520" y="738" font-size="11" fill="#333">CobraPin SweetLED board (OPP 252)</text>
 <text x="520" y="753" font-size="11" fill="#333">Backup: CobraPin Satellite board</text>
-<text x="520" y="768" font-size="11" fill="#333">Switch inputs and one NeoPixel output; pins TBD</text>
+<text x="520" y="768" font-size="11" fill="#333">USB-C, powered from host. Switch inputs and one NeoPixel output; pin assignments TBD</text>
 <text x="520" y="783" font-size="11" fill="#333">Firmware not verified</text>
 <polyline points="380,125 524,125" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
 <polyline points="380,250 450,250 450,410 524,410" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
@@ -88,7 +85,8 @@
 <text x="392" y="517" font-size="10" fill="#c0392b">coil drive</text>
 <text x="392" y="632" font-size="10" fill="#c0392b">coil drive</text>
 <rect x="1070" y="70" width="410" height="320" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="2"/>
-<text x="1085" y="92" font-size="14" fill="#111" font-weight="bold">DP-27 Host computer (x86_64, Linux)</text>
+<text x="1085" y="92" font-size="14" fill="#111" font-weight="bold">DP-27 Host computer</text>
+<text x="1260" y="92" font-size="11" fill="#333">Beelink Mini S12 N95 (OS TBD)</text>
 <rect x="1090" y="112" width="370" height="125" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
 <text x="1100" y="130" font-size="12" fill="#111" font-weight="bold">Mission Pinball Framework (MPF) v0.80+</text>
 <text x="1100" y="145" font-size="11" fill="#333">Rules engine: game logic, scoring, game scenarios,</text>
@@ -103,26 +101,27 @@
 <polyline points="1275,238 1275,271" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
 <polyline points="946,180 1069,180" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
 <polyline points="946,440 1010,440 1010,220 1069,220" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
-<polyline points="961,760 1040,760 1040,350 1069,350" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)" marker-start="url(#ak)"/>
-<text x="970" y="172" font-size="10" fill="#7a3fb0">USB (OPP)</text>
-<text x="965" y="456" font-size="10" fill="#7a3fb0">USB (OPP)</text>
-<text x="970" y="778" font-size="10" fill="#555">USB TBD</text>
+<polyline points="961,760 1040,760 1040,350 1069,350" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
+<text x="970" y="172" font-size="10" fill="#7a3fb0">USB-A 1 (OPP)</text>
+<text x="965" y="456" font-size="10" fill="#7a3fb0">USB-A 2 (OPP)</text>
+<text x="970" y="778" font-size="10" fill="#7a3fb0">USB-A 3 (OPP)</text>
 <rect x="1070" y="430" width="410" height="62" rx="5" fill="#eaf0fa" stroke="#2b4b7a" stroke-width="1.5"/>
-<text x="1080" y="448" font-size="12" fill="#111" font-weight="bold">DP-23 Monitor menu joystick (via kit USB)</text>
-<text x="1080" y="463" font-size="11" fill="#333">To host</text>
+<text x="1080" y="448" font-size="12" fill="#111" font-weight="bold">DP-23 Monitor menu joystick, DP-12, DP-20 buttons</text>
+<text x="1080" y="463" font-size="11" fill="#333">EG STARTS USB gamepad encoder</text>
+<text x="1285" y="415" font-size="10" fill="#7a3fb0">USB-A 4</text>
 <polyline points="1275,430 1275,391" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
 <rect x="1070" y="515" width="410" height="76" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
 <text x="1080" y="533" font-size="12" fill="#111" font-weight="bold">DP-25 Display monitor</text>
 <text x="1080" y="548" font-size="11" fill="#333">22–24 in color LCD, 1920x1080 (16:9), HDMI input;</text>
-<text x="1080" y="563" font-size="11" fill="#333">detached, tabletop-positioned</text>
+<text x="1080" y="563" font-size="11" fill="#333">detached, tabletop-positioned. Part TBD</text>
 <polyline points="1480,360 1492,360 1492,553 1481,553" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
 <text x="1470" y="508" font-size="10" fill="#7a3fb0" text-anchor="end">HDMI video</text>
-<rect x="1070" y="615" width="410" height="76" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="1070" y="615" width="410" height="76" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
 <text x="1080" y="633" font-size="12" fill="#111" font-weight="bold">DP-26 Speakers</text>
 <text x="1080" y="648" font-size="11" fill="#333">Internal monitor speakers preferred; powered external</text>
 <text x="1080" y="663" font-size="11" fill="#333">speakers if internal quality is poor. Part TBD</text>
-<polyline points="1275,592 1275,614" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ak)"/>
-<text x="1285" y="608" font-size="10" fill="#555">audio path TBD</text>
+<polyline points="1480,340 1497,340 1497,653 1481,653" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
+<text x="1470" y="608" font-size="10" fill="#7a3fb0" text-anchor="end">3.5 mm audio from host</text>
 <rect x="1070" y="712" width="410" height="76" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="1080" y="730" font-size="12" fill="#111" font-weight="bold">Power</text>
 <text x="1080" y="745" font-size="11" fill="#333">DP-13 Master power switch → DP-29 24 V coil supply and</text>

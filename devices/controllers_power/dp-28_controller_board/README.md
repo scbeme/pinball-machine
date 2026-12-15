@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261215-02 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261215-03 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -33,7 +33,7 @@ Sources: Cobra Amusements reply, received 2026-12-07; board [photo](drawings/dp-
 | Item | Requirement |
 |---|---|
 | Board content and pins | [Electrical Master](../../../system/electrical_master.md#board-architecture): Board architecture and I/O map |
-| Power | 24 V to J9 from [DP-29 24 V coil supply](../dp-29_24v_coil_supply/README.md); NeoPixel 5 V to J10 from [DP-30 5 V supply](../dp-30_5v_supply/README.md). Processor boards powered over USB from the host. Expansion board power TBD |
+| Power | 24 V to J9 from [DP-29 24 V coil supply](../dp-29_24v_coil_supply/README.md); NeoPixel 5 V to J10 from [DP-30 5 V supply](../dp-30_5v_supply/README.md). Processor boards and the DP-28B expansion board powered over USB from the host |
 | Jumpers | JP9 open (surge-limiter thermistor TH1 active). JP10 and JP11 open (relay output J15 not used) |
 | Coil flyback | On-board diode per coil output; no diode at the coil. The wire to the supply (HV) pin of the same connector is mandatory: [Coil flyback](../../../system/system_common_components/README.md) |
 | Grounds | Single star ground at the CobraPin board ground: [Electrical Master](../../../system/electrical_master.md#grounding-architecture) |
