@@ -11,9 +11,8 @@
 | OI-01 | Move DC-07 Drop target 4-blade (inline) Hall perf board fire LED downstream of D1 | Scott | Open | — |
 | OI-15 | Remove DP-21 Exit button and DP-22 Volume control from the Device Registry graphic (`system/drawings/device_registry.svg`) at the next registry update | Scott | Open | — |
 | OI-16 | Supply the remaining Hall perf board CAD files as `dc-06_drop_target_hall_perf_bd.<ext>` and `dc-07_...` (DC-05 supplied; Claude reminds Scott to fix names on submit) | Scott | Open | — |
-| OI-18 | Implement R2 on the coil test rig drawing as 2 × 4.7 kΩ 1/4 W in parallel (2.35 kΩ, ~0.10 W each) in place of a single 1/2 W part | Scott | Open | — |
 
-**OI changes this session (approved by Scott):** OI-03 closed; OI-14 deleted; OI-16 carried from last session's proposal (now approved); OI-18 approved with the 2 × 4.7 kΩ parallel solution (supersedes the "1/2 W" wording); OI-17 (bench test 1/7-blade Hall boards) not added — bench-test items are not tracked as Open Items.
+**OI changes this session (approved by Scott):** OI-03 closed; OI-14 deleted; OI-16 carried from last session's proposal (now approved); OI-18 approved with the 2 × 4.7 kΩ parallel solution and closed this session (drawing uploaded, D116); OI-17 (bench test 1/7-blade Hall boards) not added — bench-test items are not tracked as Open Items.
 
 ## 2. Scope
 
@@ -28,6 +27,8 @@ Recorded the DP-28B CobraPin SweetLED pin numbers from supplied photos, document
 | D113 | Maintenance USB | Permanent self-powered USB hub on host USB-A port 4, carrying the EG STARTS encoder plus a free maintenance port, so a keyboard/mouse/flash drive can be connected for setup and service without unplugging a proven link. The three OPP serial links (DP-28A boards 0/1, DP-28B) stay on direct host ports so the hub does not reorder their serial device paths. A passive USB Y-splitter will not run two data devices; a hub controller is required. (PR #103) |
 | D114 | DP-42 | The maintenance hub is registered as DP-42 USB hub (System tier, qty 1) with a device README and a `system/buy_list.xlsx` row. (PR #104) |
 | D115 | R2 on rig drawing | R2 (2.2 kΩ, D1 power-on LED, ~0.22 W across the 24 V rail) exceeds a 1/4 W part. It will be built as 2 × 4.7 kΩ 1/4 W in parallel (2.35 kΩ, ~0.10 W each, LED current ~9.3 mA). Scott applies this to the rig drawing (OI-18). |
+
+| D116 | OI-18 closed | Rig drawing rev 20261215-01 uploaded: R2 power-on LED resistor replaced by R2 ‖ R9, two 4.7 kΩ 1/4 W in parallel (2.35 kΩ, ~0.10 W each), so no 1/2 W part is needed and the R8 designator (100 kΩ gate-to-source) is no longer duplicated. Test card updated to rev 20261215-05. OI-18 closed. |
 
 ## 4. Limitations
 
