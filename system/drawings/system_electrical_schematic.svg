@@ -287,7 +287,7 @@
 <text x="1170" y="1438" font-size="12" fill="#111" font-weight="bold">DP-28B Expansion board</text>
 <text x="1170" y="1453" font-size="11" fill="#333">CobraPin SweetLED board (OPP 252). Backup: CobraPin Satellite board.</text>
 <text x="1170" y="1468" font-size="11" fill="#333">Inputs: DP-01A–F, DP-19; LED group 3.</text>
-<text x="1170" y="1483" font-size="11" fill="#333">Power, ground, USB and pins: TBD</text>
+<text x="1170" y="1483" font-size="11" fill="#333">USB-C to DP-27, powered over USB. Ground and pins: TBD</text>
 <rect x="1910" y="880" width="320" height="92" rx="5" fill="#e8f6ea" stroke="#1a7a2e" stroke-width="1.5"/>
 <text x="1920" y="898" font-size="12" fill="#111" font-weight="bold">Lights: WS2812B, ~103</text>
 <text x="1920" y="912.5" font-size="10.5" fill="#333">DP-31 to DP-41</text>
@@ -309,7 +309,7 @@
 <text x="1920" y="1232.5" font-size="10.5" fill="#333">x86_64; MPF + GMC</text>
 <text x="1920" y="1247.0" font-size="10.5" fill="#333">USB to each processor board (P-07);</text>
 <text x="1920" y="1261.5" font-size="10.5" fill="#333">processor boards powered over USB</text>
-<text x="1920" y="1276.0" font-size="10.5" fill="#333">expansion USB TBD</text>
+<text x="1920" y="1276.0" font-size="10.5" fill="#333">and to DP-28B expansion board (USB-C)</text>
 <polyline points="1909,1255 1750,1255 1750,160 1681,160" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)" marker-start="url(#ap)"/>
 <text x="1758" y="156" font-size="10.5" fill="#7a3fb0">USB</text>
 <rect x="1910" y="1340" width="320" height="70" rx="5" fill="#efe6f8" stroke="#7a3fb0" stroke-width="1.5"/>
@@ -383,7 +383,7 @@
 <rect x="20" y="1769" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1782.5" font-size="10.5" fill="#111">USB</text>
 <text x="136" y="1782.5" font-size="10.5" fill="#111">Host serial + processor power</text>
-<text x="366" y="1782.5" font-size="10.5" fill="#111">DP-27 → processor boards 0, 1; expansion TBD</text>
+<text x="366" y="1782.5" font-size="10.5" fill="#111">DP-27 → processor boards 0, 1; DP-28B expansion</text>
 <text x="780" y="1552" font-size="13" fill="#111" font-weight="bold">Parts table</text>
 <rect x="780" y="1560" width="860" height="19" fill="#e8e8e8" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1573.5" font-size="10.5" fill="#111" font-weight="bold">Ref</text>
