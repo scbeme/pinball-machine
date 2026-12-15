@@ -68,6 +68,10 @@
   "pwr-timing": {
    "name": "Control and timing table",
    "label": "Controllers & Power: DP-28, DP-29, DP-30, DP-13"
+  },
+  "hall-schematic": {
+   "name": "Schematic",
+   "label": "Drop target Hall board, 1, 4 and 7 channels: DC-05, DC-06, DC-07"
   }
  },
  "system": {
@@ -271,7 +275,7 @@
       ],
       "elec": [
        {
-        "name": "Schematic"
+        "ref": "hall-schematic"
        },
        {
         "name": "Board layout"
@@ -308,7 +312,7 @@
       ],
       "elec": [
        {
-        "name": "Schematic"
+        "ref": "hall-schematic"
        },
        {
         "name": "Board layout"
@@ -345,7 +349,7 @@
       ],
       "elec": [
        {
-        "name": "Schematic"
+        "ref": "hall-schematic"
        },
        {
         "name": "Board layout"

@@ -248,7 +248,7 @@ function backLink(path, title) {
 
 function imgPage(path) {
   const tc = s => s.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-  const parts = path.split("/"), fn = parts.pop(), draft = fn.startsWith("draft_"), file = tc(fn.replace(/^draft_/, "").replace(/\.svg$/, "")) + (draft ? " (draft)" : ""), m = parts[0] === "devices" && parts[parts.length - 1].match(/^([a-z]{2}-\d+)_(.*)$/);
+  const parts = path.split("/"), fn = parts.pop(), draft = DRAFTS.has(path), file = tc(fn.replace(/\.svg$/, "")) + (draft ? " (in progress)" : ""), m = parts[0] === "devices" && parts[parts.length - 1].match(/^([a-z]{2}-\d+)_(.*)$/);
   const v = el("div"), name = m ? m[1].toUpperCase() + " " + tc(m[2]) + " \u2014 " + file : file;
   v.innerHTML = `${backLink(path, name)}<a class="back" href="${esc(D.repo.url + "/blob/main/" + path)}">View in GitHub</a><h2 class="ptitle">${esc(name)}</h2>` +
     `<p class="note">Click the image to switch between fit-to-width and full size.</p><div class="scroll"><img class="pf zoom" src="${esc(path)}?v=${VER}" alt="${esc(name)}"></div>`;
@@ -288,8 +288,10 @@ function route() {
 }
 
 // Merge the deploy-time status (status.json) into the structure from data.json.
+let DRAFTS = new Set();  // files carrying a "Status: In Progress" line (from status.json)
 function applyStatus(S) {
   S = S || {items: {}, shared: {}, folders: {}};
+  DRAFTS = new Set(S.drafts || []);
   const put = (it, key) => {
     if (it.status === "na") return;
     const x = S.items[key] || {};
