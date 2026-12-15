@@ -16,3 +16,4 @@
 
 - DP-28B CobraPin SweetLED board photo and silkscreen image added to `devices/controllers_power/dp-28_controller_board/drawings/`; pin numbers recorded in the DP-28 Controller board README; OI-03 references removed from the Electrical Master and DB-03 Ball trough README.
 - DP-27 Host computer connections and selected part names added to the System architecture diagram; DP-28B inputs (DB-03 Ball trough, DP-03 Spinner, DP-04 Tilt sensor) matched to the Electrical Master; DP-28B USB and power TBDs closed in the system electrical schematic and DP-28 Controller board README.
+- Added a permanent self-powered maintenance USB hub on the DP-27 host's 4th USB-A port (carries the EG STARTS encoder plus a free maintenance port); the three OPP serial links stay on direct host ports. Documented in the System architecture diagram, DP-27 Host computer README and Electrical Master. (Approved by Scott in chat.)
