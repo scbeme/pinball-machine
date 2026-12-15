@@ -1,14 +1,14 @@
 # Electrical Master
 
-**Revision:** 20261213-01 · **Date:** 2026-12-13
+**Revision:** 20261215-01 · **Date:** 2026-12-13
 
 ## Block diagram
 
-![System electrical block diagram](drawings/draft_electrical_block_diagram.svg)
+![System electrical block diagram](drawings/electrical_block_diagram.svg)
 
 ## Schematic
 
-![System electrical schematic](drawings/draft_system_electrical_schematic.svg)
+![System electrical schematic](drawings/system_electrical_schematic.svg)
 
 First draft. Supplies, coil-rail protection, controller boards, grounds and device blocks. Safety layers (Mains, Tier 1 to Tier 3) are marked on the drawing. Coil and input pin numbers are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
 
@@ -59,7 +59,7 @@ Coils on CobraPin F1–F3 total 18 (power-budget counts; the DC-05 and DC-07 coi
 
 ## Grounding architecture
 
-![System grounding architecture](drawings/draft_grounding_architecture.svg)
+![System grounding architecture](drawings/grounding_architecture.svg)
 
 Single-point **star ground** at the CobraPin board ground, which is common to its power inputs and connector ground pins. The system bonds to earth at one point.
 

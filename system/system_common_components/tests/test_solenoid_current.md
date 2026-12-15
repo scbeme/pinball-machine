@@ -59,7 +59,7 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
 | Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
 
-Rig drawing: [`draft_solenoid_rig_interconnect.png`](draft_solenoid_rig_interconnect.png) (rev 20261209-04). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; the Outputs table below controls the channel assignments.
+Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261209-04). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; the Outputs table below controls the channel assignments.
 
 ### OPP PWM pattern (replicated by the test firmware)
 

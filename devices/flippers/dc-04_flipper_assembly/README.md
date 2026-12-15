@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly (L/R/Upper-L)
 
-**Revision:** 20261130-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
+**Revision:** 20261215-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
 
 ## 1. Requirements
 
@@ -28,7 +28,7 @@ Geometry and positions: CAD (`flipper`). Mechanical sub-parts (body, rubber, lev
 
 ## 4. Software
 
-See [draft_control_logic.md](draft_control_logic.md).
+See [control_logic.md](control_logic.md).
 
 ## 5. Acceptance Criteria
 

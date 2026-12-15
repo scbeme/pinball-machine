@@ -1,6 +1,6 @@
 # DC-02 Slingshots
 
-**Revision:** 20261211-01 · **CAD base name:** slingshot
+**Revision:** 20261215-01 · **CAD base name:** slingshot
 
 ## 1. Requirements
 
@@ -37,7 +37,7 @@ Geometry and positions: CAD (`slingshot`).
 
 ## 4. Software
 
-One MPF `autofire_coils` entry per slingshot. OPP firmware on processor board 0 fires the solenoid on closure of either switch; MPF receives the event for scoring. See [draft_control_logic.md](draft_control_logic.md).
+One MPF `autofire_coils` entry per slingshot. OPP firmware on processor board 0 fires the solenoid on closure of either switch; MPF receives the event for scoring. See [control_logic.md](control_logic.md).
 
 ## 5. Acceptance Criteria
 

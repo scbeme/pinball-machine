@@ -1,6 +1,6 @@
 # Drop Targets — Common Components
 
-**Revision:** 20261213-01 · Hall sensor grade set to US5781EUA (in stock; magnetically identical to the bench-tested LUA)
+**Revision:** 20261215-01 · Hall sensor grade set to US5781EUA (in stock; magnetically identical to the bench-tested LUA)
 
 **Applies to:** DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)
 
@@ -100,13 +100,13 @@ Reason for the different D1: the A3144 operating supply minimum is 4.5 V, above 
 
 ## Schematics
 
-Interim drawing, not a deliverable. Each of DC-05, DC-06 and DC-07 gets its own KiCad schematic (Hall and solenoid circuits, connector pin assignments); KiCad work not started.
+One common Hall board schematic, [hall_board_schematic.svg](hall_board_schematic.svg), serves DC-05, DC-06 and DC-07 (status: In Progress; its dashboard status applies to all three). The solenoid and connector drawings are per device.
 
-### Hall board (5 V, 7 channels)
+### Hall board (5 V, 1 to 7 channels)
 
-One board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). Channels CH2–CH7 are identical to CH1 (U2–U7, C2–C7, OUT2–OUT7).
+The schematic draws the circuit once for CH1–CH7. Each device builds its own perf board with CH1 to CHn: DC-06 1 channel (J1-3), DC-07 4 channels (J1-3 to J1-6), DC-05 7 channels (J1-3 to J1-9). The three perf boards have different form factors; their CAD layouts are supplied by Scott as `dc-05_drop_target_hall_perf_bd.<ext>`, `dc-06_drop_target_hall_perf_bd.<ext>` and `dc-07_drop_target_hall_perf_bd.<ext>` in each device folder. The bench test for all three configurations is [test_hall_perf_bd_bench.md](tests/test_hall_perf_bd_bench.md).
 
-![Hall board schematic](interim_hall_board_schematic.svg)
+![Hall board schematic](hall_board_schematic.svg)
 
 | Net | Connects |
 |---|---|
@@ -125,4 +125,4 @@ One board design serves DC-05 (7 channels), DC-06 (1) and DC-07 (up to 4). Chann
 | LED1 | 1 | Green | Power-on indicator; Vf about 2 V; anode toward R1 |
 | J1 | 1 | 10-position screw terminal, 0.1 in (2.54 mm) pitch | 1 = +5V, 2 = GND, 3–9 = OUT1–OUT7, 10 = spare |
 
-Alternate A3144 design: U1–U7 are A3144 sensors (same pins) and D1 is a 1N5817 (band on the sensor side); everything else is unchanged. The interim drawing above shows the preferred US5781 design.
+Alternate A3144 design: U1–U7 are A3144 sensors (same pins) and D1 is a 1N5817 (band on the sensor side); everything else is unchanged. The drawing above shows the preferred US5781 design and carries the A3144 alternate as a note. The current DC-07 4-blade drop target board uses the A3144.

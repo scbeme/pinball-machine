@@ -1,6 +1,6 @@
 # Lights — common components (DP-31 to DP-41)
 
-**Revision:** 20261211-01 · **CAD base name:** light (variants: light-recessed, light-post)
+**Revision:** 20261215-01 · **CAD base name:** light (variants: light-recessed, light-post)
 
 ## 1. Requirements
 
@@ -31,7 +31,7 @@ Geometry is defined by CAD (Scott's STEP export, 2026-11-14; not stored in the r
 | Data in / out | DIN from the previous LED's DOUT (first LED of each group from a controller NeoPixel output, see Data topology); DOUT to the next LED's DIN |
 | Data topology | 3 LED groups, each one daisy chain: group 1 on DP-28A CobraPin J11 (processor board 0), group 2 on J12 (processor board 1), group 3 on the DP-28B expansion board, output TBD |
 | Level shifting | Groups 1 and 2: CobraPin on-board level translator (3.3 V to 5 V) and 68 Ω series resistor to J11 and J12; the translator 5 V supply is the processor board's USB-powered 5 V pin (from the design files; not verified on the board). Group 3: TBD, pending the expansion board output voltage |
-| Schematic | [draft_schematic.svg](draft_schematic.svg) (single WS2812B LED) |
+| Schematic | [schematic.svg](schematic.svg) (single WS2812B LED) |
 
 **WS2812B disk specifications (BTF-LIGHTING WS2812BLEDW-W100pcs)**
 

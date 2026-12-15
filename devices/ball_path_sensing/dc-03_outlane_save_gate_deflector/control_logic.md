@@ -1,6 +1,8 @@
 # DC-03 Outlane save gate/deflector — Control logic
 
-**Revision:** 20261130-01
+**Revision:** 20261215-01
+
+**Status:** In Progress
 
 | Item | Definition |
 |---|---|

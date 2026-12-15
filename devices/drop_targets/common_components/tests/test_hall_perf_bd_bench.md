@@ -1,18 +1,36 @@
-# Test — Drop Target 4-Blade Hall Perf Board v2, Bench Test (5 V, A3144 Sensors, 4×4mm Magnet)
+# Test — Drop Target Hall Perf Board, Bench Test (1, 4 and 7 Blade Configurations; 5 V, 4×4mm Magnet)
 
-**Revision:** 20261125-01
+**Revision:** 20261215-01
 
 ## Header
 
 | Field | Value |
 |---|---|
-| Test ID / name | Drop target 4-blade Hall perf board v2 bench test |
-| Device | DC-07 Drop target 4-blade (inline) |
+| Test ID / name | Drop target Hall perf board bench test |
+| Device | DC-05 Drop target bank (side-by-side), 7 blades; DC-06 Drop target (single), 1 blade; DC-07 Drop target bank (inline), 4 blades. Results so far: DC-07 only |
 | Date | 2026-11-24 (reported by Scott; bench test date not stated) |
 | Tester | Scott |
-| Revision | 20261125-01 |
+| Revision | 20261215-01 |
 
-## Test Setup
+## Configurations
+
+One Hall board circuit ([hall_board_schematic.svg](../hall_board_schematic.svg)), three perf boards of different form factors. Each configuration is bench tested stand-alone with the same method (setup below, per channel).
+
+| Config | Device | Channels (J1) | Perf board file | Sensor | Result |
+|---|---|---|---|---|---|
+| 1 blade | DC-06 | CH1 (J1-3) | `dc-06_drop_target_hall_perf_bd.<ext>` (to be supplied) | US5781 preferred; A3144 alternate | Not run |
+| 4 blades | DC-07 | CH1 to CH4 (J1-3 to J1-6) | `dc-07_drop_target_hall_perf_bd.<ext>` (to be supplied) | A3144 (current board) | Tested; see Results |
+| 7 blades | DC-05 | CH1 to CH7 (J1-3 to J1-9) | `dc-05_drop_target_hall_perf_bd.<ext>` (to be supplied) | US5781 preferred; A3144 alternate | Not run |
+
+Steps for each configuration:
+
+1. Build the perf board for the configuration and fit the sensors (US5781, or A3144 with D1 = 1N5817).
+2. Connect the bench supply, 5 V, to J1-1 (+5V) and J1-2 (GND); connect one 10 kΩ pull-up from each output (J1-3 to J1-n) to +5 V.
+3. Measure VDD at the sensors and check that LED1 lights.
+4. Move the magnet toward each sensor face; read the output (OUTn to GND) with the multimeter on DC volts. Off ≈ 5 V, on ≈ 0 V expected.
+5. Record the distance at which each output switches, and the VDD measured at the sensors.
+
+## Test Setup (4-blade board, labeled v2)
 
 | Item | Value |
 |---|---|
@@ -26,9 +44,9 @@
 
 ### Bench circuit
 
-Figure 1 — Bench test setup: 5 V supply, Hall perf board v2, one 10 kΩ pull-up per output, multimeter.
+Figure 1 — Bench test setup (4-blade board): 5 V supply, Hall perf board v2, one 10 kΩ pull-up per output, multimeter.
 
-![Bench test setup: Hall perf board v2](test_hall_perf_bd_v2_bench_circuit.svg)
+![Bench test setup: Hall perf board v2](test_hall_perf_bd_bench_circuit.svg)
 
 | Net | Connects |
 |---|---|
@@ -53,7 +71,7 @@ Figure 1 — Bench test setup: 5 V supply, Hall perf board v2, one 10 kΩ pull-u
 | Supply | Bench supply, 5 V | P-06 fused 5 V supply | Bench testing uses a bench supply until the machine supply is complete |
 | Magnet and blade | Hand-held 4×4mm magnet, no blade | Magnet in the blade bottom tab | Sensor-only test |
 
-## Results
+## Results (4-blade board, DC-07; the 1-blade and 7-blade configurations are not run)
 
 | Test Title / Description | Requirement | Result | Pass / Fail |
 |---|---|---|---|
@@ -67,7 +85,7 @@ Original result obtained with D1 = 1N4007, VDD 4.3 V — below the A3144 operati
 
 ## Sensor reference: generic A3144 (Amazon listing)
 
-Source: the seller listing (unofficial; saved as `test_hall_perf_bd_v2_bench_a3144_listing.png`). Parameters as listed; the listing's reverse output value is shown as "-0.5V" for a current item. The device marking in the photos reads 3144 (the listing shows 3144 402). The generic part's conformance to the Allegro A3141-A3144 datasheet is not verified.
+Source: the seller listing (unofficial; saved as `test_hall_perf_bd_bench_a3144_listing.png`). Parameters as listed; the listing's reverse output value is shown as "-0.5V" for a current item. The device marking in the photos reads 3144 (the listing shows 3144 402). The generic part's conformance to the Allegro A3141-A3144 datasheet is not verified.
 
 | Parameter | Listing value |
 |---|---|
@@ -84,12 +102,12 @@ Allegro A3141, A3142, A3143 and A3144 datasheet (manufacturer): supply voltage o
 
 | Item | File |
 |---|---|
-| Perf board layout, bottom (solder side) | ![Layout bottom](test_hall_perf_bd_v2_bench_layout_bottom.png) |
-| Perf board layout, top (component side) | ![Layout top](test_hall_perf_bd_v2_bench_layout_top.png) |
-| Photo, bottom (sensors) | ![Photo bottom](test_hall_perf_bd_v2_bench_photo_bottom.png) |
-| Photo, bottom detail (sensor and terminal block joints) | ![Photo bottom detail](test_hall_perf_bd_v2_bench_photo_bottom_detail.png) |
-| Photo, top (D1, LED1, R1, C1–C4, terminal block) | ![Photo top](test_hall_perf_bd_v2_bench_photo_top.png) |
-| A3144 Amazon listing | ![A3144 listing](test_hall_perf_bd_v2_bench_a3144_listing.png) |
+| Perf board layout, bottom (solder side) | ![Layout bottom](test_hall_perf_bd_bench_layout_bottom.png) |
+| Perf board layout, top (component side) | ![Layout top](test_hall_perf_bd_bench_layout_top.png) |
+| Photo, bottom (sensors) | ![Photo bottom](test_hall_perf_bd_bench_photo_bottom.png) |
+| Photo, bottom detail (sensor and terminal block joints) | ![Photo bottom detail](test_hall_perf_bd_bench_photo_bottom_detail.png) |
+| Photo, top (D1, LED1, R1, C1–C4, terminal block) | ![Photo top](test_hall_perf_bd_bench_photo_top.png) |
+| A3144 Amazon listing | ![A3144 listing](test_hall_perf_bd_bench_a3144_listing.png) |
 
 ## Supersedes
 

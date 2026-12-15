@@ -33,7 +33,7 @@
 <line x1="390" y1="261" x2="570" y2="261" stroke="#b33" stroke-width="3" stroke-dasharray="8 6"/>
 <text x="410" y="282" font-size="12" fill="#b33" font-weight="bold">3.3V: NOT connected</text>
 <rect x="30" y="350" width="800" height="100" fill="#fff8e1" stroke="#a80"/>
-<text x="40" y="370" font-size="12">Power the Blue Pill from USB only (see interim_bench_usb_power.svg). Never power from USB and the ST-Link 3.3V wire together.</text>
+<text x="40" y="370" font-size="12">Power the Blue Pill from USB only (see bench_usb_power.svg). Never power from USB and the ST-Link 3.3V wire together.</text>
 <text x="40" y="390" font-size="12">Never put 5V on the Blue Pill 3V3 pin.</text>
 <text x="40" y="416" font-size="12" font-weight="bold">Remove the Blue Pill from its CobraPin socket to flash it.</text>
 <text x="40" y="436" font-size="12">Programming while fitted is not verified.</text>
