@@ -1,6 +1,6 @@
 # DP-27 Host computer
 
-**Revision:** 20261213-01 · **Date:** 2026-12-13
+**Revision:** 20261215-01 · **Date:** 2026-12-15
 
 ## Role
 
@@ -10,7 +10,7 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 
 | Item | Requirement |
 |---|---|
-| USB-A ports | ≥ 3 (one per DP-28A processor board 0, one per DP-28A processor board 1, one per DP-28B expansion board processor) plus kbd/mouse during setup |
+| USB-A ports | 4, all used. Direct ports: DP-28A processor board 0, DP-28A processor board 1, DP-28B SweetLED (OPP serial, one each). The 4th port feeds a permanent self-powered USB hub carrying the EG STARTS encoder plus a free maintenance port, so a keyboard, mouse or flash drive can be connected for setup and service without unplugging a proven link |
 | Display output | Dual HDMI, 4K@60 Hz capable (DP-25 monitor + development display) |
 | CPU | Intel N95 class or better (4C/4T, ≥ 3.0 GHz turbo) |
 | RAM | ≥ 8 GB (16 GB recommended for MPF + GMC headroom) |
@@ -21,7 +21,7 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | Audio | 3.5 mm jack to DP-26 Speakers chain |
 | Power | External DC brick acceptable; cabinet-internal routing TBD. AC mains switched by DP-13 Master power switch (whole-machine master) |
 | Shutdown | Provides an on-screen "Shut down" command (MPF/GMC) that halts the OS and shows "safe to power off"; DP-13 is switched OFF only after the host is fully down |
-| UI input | Receives the cabinet UI controls — DP-23 Monitor menu joystick and DP-12 / DP-20 buttons — as one USB gamepad through the EG STARTS kit encoder (one USB-A port) |
+| UI input | Receives the cabinet UI controls — DP-23 Monitor menu joystick and DP-12 / DP-20 buttons — as one USB gamepad through the EG STARTS kit encoder, connected via the maintenance hub (USB-A ports row) |
 
 ## 2. Selected part
 
@@ -83,7 +83,7 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | CPU stress | Sustained load ≥ 30 minutes without thermal throttling or crash |
 | SSD check | SMART attributes nominal; sequential read ≥ 400 MB/s |
 | Dual HDMI | Both HDMI outputs drive 4K@60 Hz simultaneously |
-| USB ports | All 4 USB-A ports enumerate a known device |
+| USB ports | All 4 host USB-A ports enumerate a known device (port 4 through the maintenance hub); the hub's free port enumerates a test device |
 | Ethernet / Wi-Fi | Both connect to a known network |
 
 Any failure → return via eBay within window.

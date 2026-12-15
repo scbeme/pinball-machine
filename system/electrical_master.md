@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261215-02 · **Date:** 2026-12-13
+**Revision:** 20261215-03 · **Date:** 2026-12-15
 
 ## Block diagram
 
@@ -69,6 +69,7 @@ Single-point **star ground** at the CobraPin board ground, which is common to it
 - **LED 5 V return:** heavy (~6 A); routing to the star TBD.
 - **Single earth bond:** CobraPin board ground bonds to chassis / mains protective earth (PE) at one point; GFCI protection depends on this bond.
 - **Host ground:** the host PC is mains-earthed and connects to the processor boards over USB (P-07), so its USB ground ties board ground to the same earth reference. If a ground loop appears, add a USB isolator.
+- **Maintenance USB hub:** the EG STARTS encoder connects through a permanent self-powered USB hub on the host's 4th USB-A port, which also provides a free maintenance port (keyboard, mouse, flash drive). The three OPP serial links (DP-28A processor boards 0 and 1, DP-28B SweetLED) stay on direct host ports so a hub does not reorder their serial device paths.
 
 ## Board architecture
 
