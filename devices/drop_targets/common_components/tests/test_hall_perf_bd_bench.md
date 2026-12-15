@@ -1,6 +1,6 @@
 # Test — Drop Target Hall Perf Board, Bench Test (1, 4 and 7 Blade Configurations; 5 V, 4×4mm Magnet)
 
-**Revision:** 20261215-01
+**Revision:** 20261215-02
 
 ## Header
 
@@ -20,7 +20,7 @@ One Hall board circuit ([hall_board_schematic.svg](../hall_board_schematic.svg))
 |---|---|---|---|---|---|
 | 1 blade | DC-06 | CH1 (J1-3) | `dc-06_drop_target_hall_perf_bd.<ext>` (to be supplied) | US5781 preferred; A3144 alternate | Not run |
 | 4 blades | DC-07 | CH1 to CH4 (J1-3 to J1-6) | `dc-07_drop_target_hall_perf_bd.<ext>` (to be supplied) | A3144 (current board) | Tested; see Results |
-| 7 blades | DC-05 | CH1 to CH7 (J1-3 to J1-9) | `dc-05_drop_target_hall_perf_bd.<ext>` (to be supplied) | US5781 preferred; A3144 alternate | Not run |
+| 7 blades | DC-05 | CH1 to CH7 (J1-3 to J1-9) | [`dc-05_drop_target_hall_perf_bd.png`](../../dc-05_drop_target_bank_side-by-side/dc-05_drop_target_hall_perf_bd.png) | US5781 preferred; A3144 alternate | Not run |
 
 Steps for each configuration:
 
