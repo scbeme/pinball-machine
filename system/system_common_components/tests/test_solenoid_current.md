@@ -1,6 +1,6 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261215-02
+**Revision:** 20261215-03
 
 **Supersedes:** 20261215-01
 
@@ -59,7 +59,7 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
 | Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
 
-Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261209-04). This revision corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; the Outputs table below controls the channel assignments.
+Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261215). This revision corrects the coil wiring at the 3-pin terminal (coil now switched by the MOSFET: terminal 1 = source and GND*, terminal 2 = drain, flyback anode and coil low side, terminal 3 = +24 V, flyback cathode and coil high side), the flyback diode designator (D2), and earlier corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; the Outputs table below controls the channel assignments.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
@@ -272,6 +272,6 @@ Record in [test_data_log.xlsx](test_data_log.xlsx). Tables below mirror the work
 
 ## Supersedes
 
-- 20261208-02 (rig drawing updated to rev 20261209-04: fuse corrected in series, flyback orientation, single-star GND* home-run grounding; Power-path wiring/gauge note added — pure-copper bus wire, 18 AWG, not CCA).
+- 20261208-02 (rig drawing updated to rev 20261209-04; rev 20261215 corrects the coil terminal wiring and labels the flyback diode D2: fuse corrected in series, flyback orientation, single-star GND* home-run grounding; Power-path wiring/gauge note added — pure-copper bus wire, 18 AWG, not CCA).
 - 20261208-01.
 - test_solenoid_heating.md 20261207-01 (renamed to test_solenoid_current.md; all temperature tests removed; restructured to three current-only configurations; fuse-selection tasks added).
