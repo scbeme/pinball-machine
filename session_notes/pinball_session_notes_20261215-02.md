@@ -2,19 +2,33 @@
 
 **Revision:** pinball_session_notes_20261215-02
 **Date:** 2026-12-15
+**Status:** Second session of the day. Closed OI-03 (DP-28B SweetLED pin numbers recorded from photos); deleted OI-14. Added the DP-27 host USB connection map and part names to the architecture diagram, matched DP-28B inputs to the Electrical Master, and added a permanent self-powered maintenance USB hub, registered as DP-42. Published as PRs #101 to #104 and this session's notes; Release v2026.12.15.5.
 
 ## 1. Open Items
 
 | ID | Deliverable | Owner | Status | Blocked by |
 |---|---|---|---|---|
 | OI-01 | Move DC-07 Drop target 4-blade (inline) Hall perf board fire LED downstream of D1 | Scott | Open | — |
-| OI-15 | Remove DP-21 Exit button and DP-22 Volume control from the CAD / Device Registry graphic (`system/drawings/device_registry.svg`) at the next registry update | Scott | Open | — |
+| OI-15 | Remove DP-21 Exit button and DP-22 Volume control from the Device Registry graphic (`system/drawings/device_registry.svg`) at the next registry update | Scott | Open | — |
+| OI-16 | Supply the remaining Hall perf board CAD files as `dc-06_drop_target_hall_perf_bd.<ext>` and `dc-07_...` (DC-05 supplied; Claude reminds Scott to fix names on submit) | Scott | Open | — |
+| OI-18 | Implement R2 on the coil test rig drawing as 2 × 4.7 kΩ 1/4 W in parallel (2.35 kΩ, ~0.10 W each) in place of a single 1/2 W part | Scott | Open | — |
 
-**OI changes this session (Scott):** OI-03 DP-28B CobraPin SweetLED pin numbers closed; OI-14 ML-01 shooter plunger inside spring deleted. OI-16 to OI-18 remain proposed in notes 20261215-01, not yet approved.
+**OI changes this session (approved by Scott):** OI-03 closed; OI-14 deleted; OI-16 carried from last session's proposal (now approved); OI-18 approved with the 2 × 4.7 kΩ parallel solution (supersedes the "1/2 W" wording); OI-17 (bench test 1/7-blade Hall boards) not added — bench-test items are not tracked as Open Items.
 
-## 2. Work
+## 2. Scope
 
-- DP-28B CobraPin SweetLED board photo and silkscreen image added to `devices/controllers_power/dp-28_controller_board/drawings/`; pin numbers recorded in the DP-28 Controller board README; OI-03 references removed from the Electrical Master and DB-03 Ball trough README.
-- DP-27 Host computer connections and selected part names added to the System architecture diagram; DP-28B inputs (DB-03 Ball trough, DP-03 Spinner, DP-04 Tilt sensor) matched to the Electrical Master; DP-28B USB and power TBDs closed in the system electrical schematic and DP-28 Controller board README.
-- Added a permanent self-powered maintenance USB hub on the DP-27 host's 4th USB-A port (carries the EG STARTS encoder plus a free maintenance port); the three OPP serial links stay on direct host ports. Documented in the System architecture diagram, DP-27 Host computer README and Electrical Master. (Approved by Scott in chat.)
-- Registered the maintenance hub as DP-42 USB hub (System tier, qty 1) in the Device Register and dashboard (data.json), with a device README in devices/display_audio_host/dp-42_usb_hub/ and a buy_list row; architecture diagram box and DP-27/Electrical Master references updated to the DP-42 name. (Approved by Scott in chat; name "USB hub".)
+Recorded the DP-28B CobraPin SweetLED pin numbers from supplied photos, documented the DP-27 host USB connection map and selected part names, and added a permanent maintenance USB port (registered device DP-42).
+
+## 3. Decisions
+
+| ID | Tag | Decision |
+|---|---|---|
+| D111 | OI-03 / OI-14 | DP-28B CobraPin SweetLED pin numbers recorded from a pinside board photo and a silkscreen image (stored in `devices/controllers_power/dp-28_controller_board/drawings/`); processor and USB-C are on the board. OI-03 closed, OI-14 deleted. (PR #101) |
+| D112 | Architecture diagram | DP-27 host USB connections (4 USB-A, HDMI, 3.5 mm audio) and selected part names (Beelink Mini S12 N95, CobraPin Controller, CobraPin SweetLED, EG STARTS encoder) added. DB-03 Ball trough, DP-03 Spinner and DP-04 Tilt sensor shown on DP-28B per the Electrical Master; host OS marked TBD; Power box corrected to DP-13 feeding host, monitor and speakers. SweetLED USB-C / host-powered TBDs closed. (PR #102) |
+| D113 | Maintenance USB | Permanent self-powered USB hub on host USB-A port 4, carrying the EG STARTS encoder plus a free maintenance port, so a keyboard/mouse/flash drive can be connected for setup and service without unplugging a proven link. The three OPP serial links (DP-28A boards 0/1, DP-28B) stay on direct host ports so the hub does not reorder their serial device paths. A passive USB Y-splitter will not run two data devices; a hub controller is required. (PR #103) |
+| D114 | DP-42 | The maintenance hub is registered as DP-42 USB hub (System tier, qty 1) with a device README and a `system/buy_list.xlsx` row. (PR #104) |
+| D115 | R2 on rig drawing | R2 (2.2 kΩ, D1 power-on LED, ~0.22 W across the 24 V rail) exceeds a 1/4 W part. It will be built as 2 × 4.7 kΩ 1/4 W in parallel (2.35 kΩ, ~0.10 W each, LED current ~9.3 mA). Scott applies this to the rig drawing (OI-18). |
+
+## 4. Limitations
+
+- With all four host USB-A ports assigned (two CobraPin processors, SweetLED, and the maintenance hub carrying the encoder), the maintenance hub's free port is the only path for a keyboard/mouse during setup. A self-powered hub is specified so hub current does not load the host port.
