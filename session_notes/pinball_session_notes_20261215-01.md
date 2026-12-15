@@ -17,7 +17,7 @@
 
 | Proposed | Deliverable | Owner | Status | Blocked by |
 |---|---|---|---|---|
-| Add OI-16 | Supply the three Hall perf board CAD files as `dc-05_drop_target_hall_perf_bd.<ext>`, `dc-06_...` and `dc-07_...` (Claude reminds Scott to fix names on submit) | Scott | Open | — |
+| Add OI-16 | Supply the remaining Hall perf board CAD files as `dc-06_drop_target_hall_perf_bd.<ext>` and `dc-07_...` (DC-05 supplied and uploaded; Claude reminds Scott to fix names on submit) | Scott | Open | — |
 | Add OI-17 | Bench test the 1-blade and 7-blade Hall perf boards (card `test_hall_perf_bd_bench.md`; 4-blade done) | Scott | Open | OI-16 |
 | Add OI-18 | Show the R2 power rating (1/2 W) on the rig drawing | Scott | Open | — |
 
@@ -36,6 +36,8 @@ Cleaned up the coil test rig drawings (one drawing only), made file names static
 | D106 | Rig LED | R6 stays 1 kΩ with D3 (green-dome LED, 1 kΩ worked on the WS2812B rig). No design change. |
 | D107 | Rig coil wiring | Terminal 1 = MOSFET source and GND*, terminal 2 = drain, flyback anode and coil low side, terminal 3 = +24 V, flyback cathode and coil high side (the earlier drawing tied the coil across the supply). Flyback diode is D2, UF4007 (ultrafast), replacing the 1N4007. A note says to add a coil by repeating the circuit to the right of the yellow dashed line. |
 | D108 | Test file names | `test_data_log_20261208-02.xlsx` renamed `test_data_log.xlsx`; the two Hall bench circuit SVGs carry their card stems (`test_us5781_hall_effect_detect_distance_circuit.svg`, `test_hall_4x4_magnet_detect_circuit.svg`). |
+| D109 | DC-05 Hall perf board | Layout image uploaded as `devices/drop_targets/dc-05_drop_target_bank_side-by-side/dc-05_drop_target_hall_perf_bd.png` (supplied as `dc-05_drop_target_perf_board.png`; in-drawing rev 20261215). PR #98, Release v2026.12.15.2. |
+| D110 | DC-07 Hall perf board photos | The three existing photos (4-blade board) moved from the shared test folder to the DC-07 folder as `dc-07_drop_target_hall_perf_bd_photo_top.png`, `_photo_bottom.png`, `_photo_bottom_detail.png`. The re-sent photos duplicated them and were not added. Scott said "dc-05"; the photos show the DC-07 board, so the DC-07 name was used (to confirm). |
 
 ## 4. Document revisions
 
@@ -52,12 +54,15 @@ Cleaned up the coil test rig drawings (one drawing only), made file names static
 | `devices/drop_targets/common_components/README.md`, `dc-05_`, `dc-06_`, `dc-07_` READMEs | 20261215-01 — link to the common Hall schematic |
 | 14 files renamed without `draft_` or `interim_` | `devices/ball_path_sensing/dc-03_...`, `devices/flippers/dc-04_...`, `devices/slingshots/dc-02_...` `control_logic.md`; `schematic.svg` in DP-28, DC-06 and lights common components; DP-28 bench drawings and photo; four `system/drawings/` SVGs; links and revision IDs updated |
 | `dashboard/scan.py`, `dashboard/dashboard.js`, `dashboard/data.json` | Status from the in-file line; `hall-schematic` shared item for DC-05/06/07; `draft_`/`interim_` names fail the scan |
+| `devices/drop_targets/dc-05_drop_target_bank_side-by-side/README.md`, `dc-05_drop_target_hall_perf_bd.png` | README 20261215-02; layout image added |
+| `devices/drop_targets/dc-07_drop_target_bank_inline/README.md`, three `dc-07_drop_target_hall_perf_bd_photo_*.png` | README 20261215-02; photos moved and renamed |
+| `devices/drop_targets/common_components/tests/test_hall_perf_bd_bench.md` | 20261215-03 — DC-05 layout link, photo links |
 
 ## 5. Limits and carry-forward
 
 | Item | State |
 |---|---|
-| Hall perf board CAD | Three files to be supplied by Scott (proposed OI-16) |
+| Hall perf board CAD | DC-05 uploaded (PR #98); DC-06 and DC-07 files to be supplied by Scott (proposed OI-16) |
 | Hall bench tests | 1-blade and 7-blade not run (proposed OI-17) |
 | DC-06 connection drawing | `schematic.svg` still shows an inline 1-channel Hall block; the common schematic is the reference |
 | Rig drawing | R2 power rating (1/2 W) not shown (proposed OI-18); the PNG is a 1682 × 1564 screenshot export; the 24 V bus runs off the right edge crossing the coil wires without a junction |
