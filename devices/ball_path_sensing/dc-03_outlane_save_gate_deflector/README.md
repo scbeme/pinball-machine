@@ -1,6 +1,6 @@
 # DC-03 Outlane save gate/deflector
 
-**Revision:** 20261210-01 · **CAD base name:** ball-path-sensing · Kickback solenoid set to JF-1039B (session 2026-12-10)
+**Revision:** 20261215-01 · **CAD base name:** ball-path-sensing · Kickback solenoid set to JF-1039B (session 2026-12-10)
 
 ## 1. Requirements
 
@@ -27,7 +27,7 @@ Geometry and positions: CAD (`ball-path-sensing`). Mounting and bracket parts: T
 
 ## 4. Software
 
-See [draft_control_logic.md](draft_control_logic.md).
+See [control_logic.md](control_logic.md).
 
 ## 5. Acceptance Criteria
 

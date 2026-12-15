@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261211-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261215-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -41,7 +41,7 @@ TBD, defined by CAD.
 
 ## 3. Electrical
 
-Connection drawing: [draft_schematic.svg](draft_schematic.svg) (DP-28A connectors, fuses, jumpers and pin assignments).
+Connection drawing: [schematic.svg](schematic.svg) (DP-28A connectors, fuses, jumpers and pin assignments).
 
 Board circuit: [CobraPin design files](https://github.com/cobra18t/cobrapin/tree/db459d9ed5b3528c2ab9b2fb72c7eb50baca628b/KiCad). Not copied into this repository.
 
@@ -49,7 +49,7 @@ Board circuit: [CobraPin design files](https://github.com/cobra18t/cobrapin/tree
 
 Source: Amazon vendor listing (ASIN B0G1S5M8YB), read 2026-11-19. The listing is the only documentation: no board schematic or datasheet exists, and the seller is a reseller, not the manufacturer. The chip is documented by ST (DS5319); the board is not. The seller may change or stop selling this board; the ASIN is not a controlled part source.
 
-Photo of the board as used: [interim_bluepill_actual.png](interim_bluepill_actual.png)
+Photo of the board as used: [bluepill_actual.png](bluepill_actual.png)
 
 | Item | Listing value |
 |---|---|
@@ -79,7 +79,7 @@ Blue Pill firmware and driver map: Software Master. Board configuration: [OPP](.
 
 ### 4.1 Bench programming setup
 
-Diagrams: [ST-Link SWD wiring](interim_bench_stlink_wiring.svg), [USB power chain](interim_bench_usb_power.svg).
+Diagrams: [ST-Link SWD wiring](bench_stlink_wiring.svg), [USB power chain](bench_usb_power.svg).
 
 | Item | Setup |
 |---|---|

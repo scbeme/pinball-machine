@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261213-01 · **Date:** 2026-12-13
+**Revision:** 20261215-01 · **Date:** 2026-12-13
 
 ## System overview
 
@@ -94,7 +94,7 @@ Controller and node are roles only; boards are identified by serial number. Each
 
 ## System architecture
 
-![System architecture](drawings/draft_system_architecture.svg)
+![System architecture](drawings/system_architecture.svg)
 
 ### User interface — functional diagram
 

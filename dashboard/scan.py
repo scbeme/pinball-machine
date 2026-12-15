@@ -7,7 +7,9 @@ Run by .github/workflows/pages.yml on every deploy; no dependencies.
 1. Checks: lowercase names (README.md excepted), no spaces, every path in data.json exists,
    no device ID matches two folders. Any error exits 1, so the deploy stops and the live site stays.
 2. Derives status from the repository contents (rules in dashboard.md terms):
-   item absent = not_started; draft_ prefix = in_progress; present = complete; na stays na.
+   item absent = not_started; file carrying a "Status: In Progress" line (md: **Status:** In Progress after the title;
+   svg: <!-- Status: In Progress --> in the first lines) = in_progress; present = complete; na stays na.
+   File names are static: a draft_ or interim_ prefix is an error.
    A document section holding a "Not assigned" subheading = in_progress.
    A "no_baseline" directory rule (Firmware code) ignores README.md and files with "baseline" in
    the name: a folder holding only open-source baseline references is in_progress, not complete.
@@ -33,7 +35,7 @@ DEVICE_RULES = {
     "Assembly drawing": ("dir", "drawings"),
     "Schematic": ("file", "schematic.svg"),
     "Schematic (Hall channel)": ("file", "schematic.svg"),
-    "Board layout": ("glob", "board_layout"),
+    "Board layout": ("glob", r"(?:board_layout|dc-\d+_[a-z0-9_-]*perf_bd)"),
     "Control logic": ("file", "control_logic.md"),
     "Control logic (per-group rule sets)": ("file", "control_logic.md"),
     "Tests + results table": ("dir", "tests"),
@@ -42,6 +44,7 @@ DEVICE_RULES = {
 SHARED_RULES = {
     "sw-schematic": ("system/system_common_components", ("file", "schematic.svg")),
     "led-schematic": ("devices/lights/common_components", ("file", "schematic.svg")),
+    "hall-schematic": ("devices/drop_targets/common_components", ("file", "hall_board_schematic.svg")),
     "led-cad-recessed": ("devices/lights/common_components", ("dir", "cad")),
     "led-print-recessed": ("devices/lights/common_components", ("dir", "print")),
     "display-audio-map": ("system", ("section", "software_master.md", "Display and audio map")),
@@ -70,7 +73,11 @@ SYSTEM_ITEMS = {
     "Drawings": None,
     "Tests + results table": ("dir", "system/tests"),
 }
-DEVICE_ITEMS_OK = {"readme.md", "schematic.svg", "control_logic.md", "cad", "print", "drawings", "tests"}
+DEVICE_ITEMS_OK = {"readme.md", "schematic.svg", "control_logic.md", "cad", "print", "drawings", "tests",
+                   "hall_board_schematic.svg", "bench_stlink_wiring.svg", "bench_usb_power.svg", "bluepill_actual.png"}
+DEVICE_ITEMS_RE = re.compile(r"board_layout.*|dc-\d+_[a-z0-9_-]*perf_bd\..+")
+STATUS_MD = re.compile(r"^\*\*Status:\*\*\s*In Progress", re.M | re.I)
+STATUS_SVG = re.compile(r"<!--\s*Status:\s*In Progress\s*-->", re.I)
 
 def href_for(path, kind, section=None):
     """Dashboard route for a derived item: .md and .svg open in the dashboard viewer; folders and others link to GitHub."""
@@ -156,6 +163,14 @@ class Repo:
                 d = d.rsplit("/", 1)[0]
                 self.dirs.add(d)
 
+    def draft(self, path):
+        """True when the file carries a Status: In Progress line (md: first 15 lines; svg: first 800 characters)."""
+        if path not in self.files or not path.endswith((".md", ".svg")):
+            return False
+        with open(os.path.join(self.root, path), encoding="utf-8", errors="replace") as fh:
+            head = fh.read(800) if path.endswith(".svg") else "".join(fh.readline() for _ in range(15))
+        return bool((STATUS_SVG if path.endswith(".svg") else STATUS_MD).search(head))
+
     def headings(self, path):
         with open(os.path.join(self.root, path), encoding="utf-8") as fh:
             return {slug(m.group(2)) for l in fh if (m := re.match(r"^(#{1,6})\s+(.*)", l))}
@@ -184,18 +199,17 @@ class Repo:
         """Return (status, path, kind) for one expected item under base."""
         kind = rule[0]
         if kind == "file":
-            p, dp = f"{base}/{rule[1]}", f"{base}/draft_{rule[1].lower()}"
-            return ("complete", p, "file") if p in self.files else ("in_progress", dp, "file") if dp in self.files else ("not_started", None, "file")
+            p = f"{base}/{rule[1]}"
+            return ("not_started", None, "file") if p not in self.files else ("in_progress" if self.draft(p) else "complete", p, "file")
         if kind == "glob":
             hit = sorted(f for f in self.files if re.fullmatch(rf"{re.escape(base)}/{rule[1]}\.[^/]+", f))
-            dr = sorted(f for f in self.files if re.fullmatch(rf"{re.escape(base)}/draft_{rule[1]}\.[^/]+", f))
-            return ("complete", hit[0], "file") if hit else ("in_progress", dr[0], "file") if dr else ("not_started", None, "file")
+            return ("not_started", None, "file") if not hit else ("in_progress" if self.draft(hit[0]) else "complete", hit[0], "file")
         if kind == "dir":
             pre = f"{base}/{rule[1]}/"
             inside = [f for f in self.files if f.startswith(pre)]
             skip = len(rule) > 2 and rule[2] == "no_baseline"
             isb = lambda f: os.path.basename(f) == "README.md" or "baseline" in os.path.basename(f)
-            real = [f for f in inside if not os.path.basename(f).startswith("draft_") and not (skip and isb(f))]
+            real = [f for f in inside if not self.draft(f) and not (skip and isb(f))]
             return ("complete", pre[:-1], "dir") if real else ("in_progress", pre[:-1], "dir") if inside else ("not_started", None, "dir")
         if kind == "section":  # a heading inside a document
             p = f"{base}/{rule[1]}"
@@ -224,6 +238,9 @@ def main():
             errors.append(f"uppercase in path (only README.md may have capitals): {f}")
         if " " in f:
             errors.append(f"space in path: {f}")
+    for f in sorted(R.files):
+        if os.path.basename(f).startswith(("draft_", "interim_")):
+            errors.append(f"status prefix in file name (names are static; put 'Status: In Progress' inside the file): {f}")
     for d in sorted(R.dirs):
         if d != d.lower():
             errors.append(f"uppercase in folder: {d}")
@@ -257,8 +274,8 @@ def main():
     for key, p in folders.items():
         if p and key != "system":
             for c in R.children(p):
-                lc = c.lower().replace("draft_", "", 1)
-                if lc not in DEVICE_ITEMS_OK and not lc.startswith(("board_layout", "interim_")):
+                lc = c.lower()
+                if lc not in DEVICE_ITEMS_OK and not DEVICE_ITEMS_RE.fullmatch(lc):
                     warns.append(f"unrecognised item in device folder: {p}/{c}")
 
     # 3. Derive status
@@ -390,7 +407,8 @@ def main():
                 os.makedirs(os.path.join(a.site, os.path.dirname(f)), exist_ok=True)
                 shutil.copy(os.path.join(a.root, f), os.path.join(a.site, f))
                 n += 1
-        json.dump({"build": build, "updated": updated, "folders": folders, "items": items, "shared": shared},
+        json.dump({"build": build, "updated": updated, "folders": folders, "items": items, "shared": shared,
+                   "drafts": sorted(f for f in R.files if R.draft(f))},
                   open(os.path.join(a.site, "status.json"), "w"), indent=1)
         print(f"site assembled: {n} published documents, {len(items)} derived items, build {build}")
     print(f"checks passed ({len(warns)} warning(s))")

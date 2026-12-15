@@ -1,6 +1,8 @@
 # DC-04 Flipper assembly — Control logic
 
-**Revision:** 20261130-02
+**Revision:** 20261215-01
+
+**Status:** In Progress
 
 | Item | Definition |
 |---|---|
