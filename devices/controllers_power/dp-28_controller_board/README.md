@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261215-03 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261216-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
