@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261215-05
+**Revision:** 20261216-01
 
-**Supersedes:** 20261215-04
+**Supersedes:** 20261215-05
 
 ## Header
 
@@ -20,7 +20,7 @@
 
 | # | Objective |
 |---|---|
-| 1 | Select the slow-blow bank fuse for safe operation: a blown fuse prevents a fire hazard on any stuck-on coil while passing all normal game actions |
+| 1 | Select the slow-blow bank fuse for safe operation and verify it by a destructive blow test: the fuse must open on a stuck-on coil before a fire hazard develops, while passing all normal game actions |
 | 2 | Determine the PWM parameters (minimum to maximum) for reliable solenoid operation across all pertinent game actions |
 | 3 | Verify the solenoid current for worst-case game play is compatible with MPF, OPP and the CobraPin (DP-28A) controller board |
 
@@ -53,13 +53,13 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Build | +24 V power board + three solenoid driver boards (copies of one CobraPin v2.01 coil channel); grounding and feeds per Power path |
 | Power path | Solid tinned **pure-copper** bus/jumper wire (not solder-bridged pads, not CCA). +24 V is a shared rail, 18 AWG (16 AWG optional for margin). Each coil's +24 V feed and its GND* source return are 18 AWG; the GND* return is a **home-run from each coil to the GND* bus terminal (single-star ground)**, while +24 V may share the rail. The GNDREF (Blue Pill) rail carries logic only. (CobraPin reference: 2-layer, 1 oz assumed; +24 V distributed as a copper pour, per-coil traces 2.54 mm / 0.100″.) |
 | Controller | Blue Pill STM32F103C8T6 (USB-C board), powered from USB; custom test firmware |
-| Driver | IRLZ44NPbF (TO-220), one per channel; 100 Ω gate series, 10 kΩ gate pulldown, 1 kΩ + LED on the GPIO side, 100 kΩ gate-to-source |
-| Flyback | UF4007 per channel (D2; ultrafast, replaces the 1N4007), anode at the drain, cathode (band) at +V |
+| Driver / flyback | Per the rig drawing (IRLZ44NPbF low-side MOSFET, gate network, and the D2 ‖ D4 flyback pair) |
 | Solenoid | JF-1039B, 5.2–5.4 Ω bench resistance (no manufacturer datasheet); plunger return spring and C-clip removed (default drop-target configuration; record configuration per run) |
 | Mounting | Solenoid vertical, plunger hanging below on a block at the start position. Gravity pulls the plunger out for the hold test and resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged |
-| Fuse | 5×20 mm slow-blow. Fitted while measuring: 10 A / 6.3 A / 4 A for 3 / 2 / 1 driver boards. Machine candidate 1.25 A, Littelfuse 218 series (see Fuse selection) |
+| Measuring fuse | 5×20 mm slow-blow, 10 / 6.3 / 4 A for 3 / 2 / 1 driver boards (protects the bench while reading) |
+| Machine bank fuse | Rating TBD, determined from the solenoid firing data (see Fuse selection); candidate Littelfuse 218 series |
 
-Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261215-01). This revision corrects the coil wiring at the 3-pin terminal (coil now switched by the MOSFET: terminal 1 = source and GND*, terminal 2 = drain, flyback anode and coil low side, terminal 3 = +24 V, flyback cathode and coil high side), the flyback diode (designator D2; UF4007 replaces the 1N4007), and earlier corrects the +24 V path (F1 in series so the coil is fused), the 1N4007 flyback orientation (band/cathode to +24 V), and the grounding (MOSFET source returns on a dedicated GND* home-run to the GND* bus — single-star ground — off the GNDREF rail). This drawing is the only rig drawing; To add a coil, repeat the driver circuit to the right of the yellow dashed line on the drawing. The D1 power-on LED indicator on the +24 V board uses R2 and R9, two 4.7 kΩ 1/4 W resistors in parallel (2.35 kΩ, ~0.10 W each), in place of a single 1/2 W part. The Outputs table below controls the channel assignments.
+Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261216). The drawing is the single source of truth for the circuit, parts, terminal net assignment, flyback, grounding and the inline +24 V ON-OFF switch. To add a coil, repeat the driver circuit to the right of the yellow dashed line. The Outputs table below controls the channel assignments.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
@@ -97,14 +97,33 @@ Selected analytically from the measured currents and the **official Littelfuse 2
 
 Official 218 nominal melting I²t (A²·s): 1.25 A = 12.65, 1.6 A = 23.35, 2 A = 14.45, 2.5 A = 23.25, 3.15 A = 38.15 (datasheet table is non-monotonic between 1.6 A and 2 A as published; voltage rating 250 VAC; no DC rating published). A time-lag fuse is guaranteed to open only at ≥ 210% of rating (120 s max) and guaranteed not to open below 150%.
 
-**Candidate: 1.25 A.** It opens on one stuck coil (4.5 A = 362%) and passes three coils once the fire pulse or effective drive is bounded (3 coils fit under a 1.25 A fuse at ≤ ~30 ms fire pulse, or at ≤ ~22 V effective at 50 ms, using a 20% life-derate against the official I²t). The final rating is confirmed against the measured Config 3 pass current and Config 1 trip current.
+**Rating deferred.** The final bank-fuse rating is set once the solenoid firing data (Config 1 and Config 3) is in hand. Working estimate 1.25 A: opens on one stuck coil (4.5 A = 362%) and passes three coils once the fire pulse is bounded (≤ ~30 ms fire, 20% life-derate against the official I²t). Not finalized.
 
-**Tasks (recorded in this card):**
+**Analytic tasks (recorded in this card):**
 
 1. From Config 3 Run 3, record the worst-case total current; use a fire pulse width of 30 ms (`fire_ms`, not `read_ms`) and compute the per-event I²t.
 2. From Config 1 Run 3, record the single-coil stuck current (trip basis).
 3. Select the slow-blow rating that passes task 1 (≤ 20% of the official melting I²t per event) and opens on task 2 (≥ 210% of rating). Record the selected rating and part number.
 4. If no single rating meets both, the design falls back to rail-current detection or a firmware max-on timer (Electrical Master, D44). This applies to the machine, not to this test firmware.
+
+### Fuse blow verification (destructive)
+
+Confirms with bench data that the selected rating actually opens on a stuck-on coil fault. A **cement (wirewound) power resistor** stands in for the coil so no solenoid is subjected to the fault — a stuck coil is a steady DC load (purely resistive), so the resistor reproduces the real fault current faithfully.
+
+| Item | Value |
+|---|---|
+| Fuse under test | The selected machine bank fuse (5×20 mm slow-blow, Littelfuse 218), fitted in the F1 holder — not the measuring fuse |
+| Fault load | Cement resistor ≈5.1 Ω, ≥100 W, heatsinked (≈4.6 A at 24 V, matches a stuck JF-1039B coil at 5.2 Ω) |
+| Apply | Resistor from fused +24 V (downstream of the fuse) to GND*; energize with the inline +24 V ON-OFF switch at 24.0 V |
+| Cutoff | Open the switch if the fuse has not blown in the safe time; that candidate then fails the trip requirement |
+| Measure | Fault current (CL800); time-to-open; repeat on **3 fuses** for part-to-part spread |
+
+| Side | Requirement |
+|---|---|
+| Trip (safety) | Each fuse opens at the stuck-coil current (~4.6 A) within the **safe time-to-open** |
+| Survive | With the same rating, real worst-case normal duty (Config 3, 3-coil 30 ms pulses at max rate, sustained) does not open the fuse |
+
+**Safe time-to-open:** specified once testing is complete (basis: how long a stuck JF-1039B coil at 24 V remains below a fire/damage risk). TBD.
 
 ## Firmware specification
 
@@ -221,14 +240,14 @@ All runs: supply 24.0 V, `count` 1, `refire_ms` 1000.
 | Programming | STM32duino USB DFU bootloader (`generic_boot20_pc13`, app at 0x08002000) | OPP bootloader + firmware | USB programming on the bench (Scott) |
 | Build | Perf-board copy of three channels | CobraPin v2.01 board | Rig driver choice (Scott) |
 | MOSFET | IRLZ44NPbF, TO-220 | LSGG10R085W3, TO-252 | No manufacturer datasheet for the CobraPin MOSFET |
-| Diode | UF4007, through-hole (ultrafast; replaces the 1N4007) | 1 A 1000 V SOD-123 | Through-hole package |
+| Diode | UF4007 ×2 in parallel (D2 ‖ D4), through-hole ultrafast | 1 A 1000 V SOD-123 | Through-hole package; paired for freewheel-current margin |
 | Firmware | Custom test firmware | OPP 3.0.0.1 | Test firmware choice |
 | PWM pattern | Copied from the OPP source; output timing not measured | Generated by OPP | Source-to-image equivalence not verified |
-| Load | Bare bench solenoid | Device mechanism (flipper lever, drop-target lifter, kicker, eject) | Current depends on the coil's electrical drive; mechanical load is not on the rig |
-| Fuse | 10 / 6.3 / 4 A while measuring; 1.25 A candidate by calculation | CobraPin bank fuse F1–F3, 5×20 mm slow-blow (10 A max) | Rating set by this test |
+| Load | Bare bench solenoid (cement resistor for the fuse blow test) | Device mechanism (flipper lever, drop-target lifter, kicker, eject) | Current depends on the coil's electrical drive; a cement resistor emulates a stuck coil for the blow test so no solenoid is destroyed |
+| Fuse | 10 / 6.3 / 4 A while measuring; machine rating TBD from firing data | CobraPin bank fuse F1–F3, 5×20 mm slow-blow (10 A max) | Rating set by this test |
 | Grounds | Star at the power-board ground | Machine single star ground | Single-supply rig |
 
-Not deviations (mirror the CobraPin channel): low-side N-channel MOSFET; gate network (GPIO → 100 Ω → gate; 10 kΩ pulldown and 1 kΩ + LED on the GPIO side); flyback with anode at the coil output and cathode at the coil supply; coil between the output and the supply; firmware-fired.
+Not deviations (mirror the CobraPin channel; see the rig drawing): low-side N-channel MOSFET, 100 Ω gate series, 10 kΩ gate pulldown, 1 kΩ + LED indicator, flyback across the coil (anode at the coil output, cathode at the coil supply), coil between output and supply, firmware-fired.
 
 ## Test Results
 
