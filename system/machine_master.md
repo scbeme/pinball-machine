@@ -1,6 +1,6 @@
 # Machine Master
 
-**Revision:** 20261215-02 · **Date:** 2026-12-15
+**Revision:** 20261218-01 · **Date:** 2026-12-18
 
 ## System overview
 
@@ -39,7 +39,7 @@
 
 | # | Item | Description |
 |---|---|---|
-| 1 | Firmware | Same OPP base firmware on both CobraPin processor boards (same STM32F103 processor as standard OPP); each holds its own configuration and serial number (0, 1). Expansion board firmware not verified. MPF config (not firmware) defines game scenario behavior |
+| 1 | Firmware | Same OPP base firmware on both CobraPin processor boards (same STM32F103 processor as standard OPP); each holds its own configuration and serial number (0, 1). Expansion board (DP-28B CobraPin SweetLED, OPP number 252): same processor and OPP firmware as the CobraPin processor boards, per the maker (Cobra Amusements); not bench verified. MPF config (not firmware) defines game scenario behavior |
 | 2 | Game scenarios | A game scenario is defined by populating a Game Scenario Framework — requires no firmware changes |
 | 3 | Playing field devices | <b>Primitive</b> — single physical switch/coil/sensor, no sub-components, assigned unique ID.<br><b>Composite</b> — 2 or more primitives combined to perform one coordinated physical action, e.g., button + coil + EOS sensor = flipper assembly.<br><b>Ball-state Device</b> — tracks ongoing ball location/count/presence as persistent state, e.g., scoop, ball lock, or trough |
 | 4 | Game setup | Players select game preferences before starting a game. Setup parameters include standard parameters applicable to all scenarios + scenario-specific parameters |

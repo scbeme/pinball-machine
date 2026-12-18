@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261215-04 · **Date:** 2026-12-15
+**Revision:** 20261218-01 · **Date:** 2026-12-18
 
 ## Block diagram
 
@@ -78,7 +78,7 @@ All coil drivers are on the controller board. There are no per-device driver boa
 | ID | Board | Content |
 |---|---|---|
 | DP-28A | CobraPin Pinball Controller | Two plug-in STM32F103 (Blue Pill) processor boards, board 0 and board 1, OPP firmware; 24 MOSFET coil outputs in three fused banks (J6–J8), each with gate resistor, gate pulldown, indicator LED and flyback diode; 38 direct switch inputs (J1–J5); two NeoPixel outputs (J11, J12) with on-board level shifting; relay control output J15 (not used); coil power input J9 with surge limiter and capacitors |
-| DP-28B | Expansion board | **CobraPin SweetLED board** (decision D83, session 2026-12-11; supersedes D75). Per Cobra Amusements: same processor and firmware as the other CobraPin boards, OPP number 252, a 60 V blocking diode on each input, J7 data and ground only (LED chain power supplied separately). Cobra shop listing: 30 direct inputs, NeoPixel output 256 RGB or 192 RGBW pixels. The ~103 WS2812 LEDs (DP-31–41) split over J11, J12 and DP-28B J7. **Backup:** CobraPin Satellite (23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C). Processor and USB-C on the board; pin numbers in the [DP-28 Controller board README](../devices/controllers_power/dp-28_controller_board/README.md). Device pin assignments TBD |
+| DP-28B | Expansion board | **CobraPin SweetLED board** (decision D83, session 2026-12-11; supersedes D75). Per Cobra Amusements: same processor and OPP firmware as the other CobraPin boards (not bench verified), OPP number 252, a 60 V blocking diode on each input, J7 data and ground only (LED chain power supplied separately). Cobra shop listing: 30 direct inputs, NeoPixel output 256 RGB or 192 RGBW pixels. The ~103 WS2812 LEDs (DP-31–41) split over J11, J12 and DP-28B J7. **Backup:** CobraPin Satellite (23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C). Processor and USB-C on the board; pin numbers in the [DP-28 Controller board README](../devices/controllers_power/dp-28_controller_board/README.md). Device pin assignments TBD |
 
 - **Pins kept free:** A13 and A14 on both CobraPin processor boards (coil output 0 and input 16) stay unwired, leaving 22 coil outputs and 36 direct inputs.
 - **Firing rule:** a firing input and its coil are on the same processor board.
