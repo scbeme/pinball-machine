@@ -17,7 +17,7 @@ Sources: Cobra Amusements reply, received 2026-12-07; board [photo](drawings/dp-
 | OPP number | 252 ([configuration file](../../../system/software/opp/README.md#expansion-board-dp-28b)) |
 | Pin numbers | J2: 0, 1, 2, 3, G, CK, 5, 6, 7 · J3: 8, 9, 10, 11, G, 12, 13, 14, 15 · J4: 23, 22, 21, 20, G, 19, 18, 17, 16 · J5: 31, 30, 29, 28, G, 27, 26, 25, 24 (order as read on the silkscreen; pin 2 and CK are highlighted) |
 | Processor and USB | Processor and USB-C (J6) on the board; no plug-in processor board |
-| Inputs | 60 V blocking diode per input; 30 direct inputs (Cobra shop listing; the listing also offers reconfiguring 8 inputs as 8 RC servo outputs, not used). The silkscreen above shows 31 numbered pins (the listing counts 30); unresolved, no design effect (14 inputs required) |
+| Inputs | 60 V blocking diode per input; 30 direct inputs (Cobra shop listing; the listing also offers reconfiguring 8 inputs as 8 RC servo outputs, not used). The silkscreen shows 31 numbered pins; the design uses the listed 30, so one numbered pin is not counted as an input (which one is not identified) |
 | NeoPixel capacity | 256 RGB or 192 RGBW pixels (Cobra shop listing) |
 | Backup | CobraPin Satellite: 23 inputs, 8 coil outputs, 1 NeoPixel output, own processor board and USB-C |
 | Pin quantity assessment | [Electrical Master](../../../system/electrical_master.md#pin-quantity-assessment) |
