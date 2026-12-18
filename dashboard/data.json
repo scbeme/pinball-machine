@@ -1,5 +1,5 @@
 {
- "title": "Pinball Machine \u2014 Design Documentation",
+ "title": "Pinball Machine — Design Documentation",
  "subtitle": "Engineering Design Dashboard",
  "repo": {
   "name": "scbeme/pinball-machine",
@@ -131,6 +131,9 @@
    "it": [
     {
      "name": "Drawings"
+    },
+    {
+     "name": "Test firmware code"
     },
     {
      "name": "Tests + results table"

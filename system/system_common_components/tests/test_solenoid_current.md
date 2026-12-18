@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261216-01
+**Revision:** 20261218-01
 
-**Supersedes:** 20261215-05
+**Supersedes:** 20261216-01
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-08 |
 | Tester | Scott |
-| Status | Approved 2026-12-08 (Scott). Rig not built; firmware not written. No results recorded |
+| Status | Approved 2026-12-08 (Scott). Rig not built; firmware not written. No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx) — Setup tab + one tab per configuration |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
@@ -173,8 +173,8 @@ Confirms with bench data that the selected rating actually opens on a stuck-on c
 | PWM timing | 0.5 ms hardware timer interrupt, free-running. Outputs and time limits are handled in the interrupt |
 | Watchdog | IWDG 100 ms, started after clock, USB CDC and timer init, refreshed by the main loop only while the timer is ticking. Serial printing must not block |
 | Framework | STM32Cube HAL with the ST USB Device Library (CDC_ACM, virtual COM port) for the serial command interface; application at 0x08002000. Same framework, `bluepill_usb` env, bootloader, linker script and DFU upload as the WS2812B dome baseline rig ([USB bootloader card](test_bluepill_usb_bootloader.md)) — the same Blue Pill board. The WS2812B app used no USB device (SW1 + PC13 only); this app adds the ST CDC middleware, bootloader and env unchanged |
-| Files | `test_solenoid_current_main.c`, `test_solenoid_current_host.py`. No test-specific platformio.ini: build with the shared bench `test_bluepill_usb_bootloader_platformio.ini` (env `bluepill_usb`), as the WS2812B rig does |
-| PlatformIO project on the Air | Shared bench project `pio-bluepill` (the WS2812B rig project). Copy `test_solenoid_current_main.c` to `src/main.c`, build/upload env `bluepill_usb`; bootloader, linker and DFU scripts as in the USB bootloader card |
+| Files | [`system/test_firmware/test_solenoid_current_main.c`](../../test_firmware/README.md), `system/test_firmware/test_solenoid_current_host.py` (test firmware home, github_workflow section 10). Standalone firmware: characterization only, no device functional test modules. No test-specific platformio.ini: build with the shared bench `test_bluepill_usb_bootloader_platformio.ini` (env `bluepill_usb`), as the WS2812B rig does |
+| PlatformIO project on the Air | Shared bench project `pio-bluepill` (the WS2812B rig project). Copy `system/test_firmware/test_solenoid_current_main.c` to `src/main.c`, build/upload env `bluepill_usb`; bootloader, linker and DFU scripts as in the USB bootloader card |
 
 ### Build order
 
@@ -291,6 +291,7 @@ Record in [test_data_log.xlsx](test_data_log.xlsx). Tables below mirror the work
 
 ## Supersedes
 
+- 20261216-01 (firmware files moved to `system/test_firmware/`; standalone characterization firmware confirmed, no multi-module `mode` command).
 - 20261215-05 (rig drawing rev 20261215-01: R2 power-LED resistor replaced by R2 || R9, two 4.7 kΩ 1/4 W in parallel, so no 1/2 W part is needed).
 - 20261208-02 (rig drawing updated to rev 20261209-04; rev 20261215 corrects the coil terminal wiring and labels the flyback diode D2: fuse corrected in series, flyback orientation, single-star GND* home-run grounding; Power-path wiring/gauge note added — pure-copper bus wire, 18 AWG, not CCA).
 - 20261208-01.

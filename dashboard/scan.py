@@ -70,6 +70,7 @@ SYSTEM_ITEMS = {
     "Cable + harness layout": ("file", "system/interface_harness_list.md"),
     "State machine diagram": ("file", "system/drawings/state_machine_diagram.svg"),
     "Firmware code": ("dir", "system/software", "no_baseline"),
+    "Test firmware code": ("dir", "system/test_firmware", "no_baseline"),
     "Drawings": None,
     "Tests + results table": ("dir", "system/tests"),
 }
