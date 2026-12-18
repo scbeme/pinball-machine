@@ -8,8 +8,8 @@ Single home for Blue Pill bench **test firmware source** and its host scripts (g
 
 | File | Purpose | Owning test card | Status |
 |---|---|---|---|
-| `test_solenoid_current_main.c` | Solenoid characterization firmware: USB serial command channel, three coil outputs, OPP PWM fire / hold / read | [Solenoid current test](../system_common_components/tests/test_solenoid_current.md) | Not written |
-| `test_solenoid_current_host.py` | Host script: serial, command/reply log, writes answers into a copy of the data workbook | Same | Not written |
+| `test_solenoid_current_main.c` | Solenoid characterization firmware: USB serial command channel, three coil outputs, OPP PWM fire / hold / read | [Solenoid current test](../system_common_components/tests/test_solenoid_current.md) | Written 2026-12-18; compiled, replication gate passed, independently audited. Not run on hardware |
+| `test_solenoid_current_host.py` | Host script: serial, command/reply log, writes answers into a copy of the data workbook | Same | Written 2026-12-18; tested offline only. Not run on the real port |
 | `device_functional_test_main.c` | Multi-module device functional test firmware: shared core plus one module per device, module selected over USB serial. First module is the WS2812B lights module | Per device test card | Not written (future) |
 
 ## Two firmwares, not one
@@ -36,3 +36,10 @@ Bootloader tooling (linker script, DFU upload and flash scripts, `platformio.ini
 ## Version
 
 The file here is the version. Older versions stay in Git history; no firmware tag or register is kept.
+
+## Notes (2026-12-18)
+
+- **Build environment.** The ST USB Device Core and CDC library files and `usbd_conf.h` are build-environment files kept outside this repo, in `pio-bluepill/lib/st_usb_device/` on the MacBook Air. Build settings: STM32duino `generic_boot20_pc13` bootloader, application at 0x08002000 (`-DAPP_VTOR_OFFSET=0x2000U`), PlatformIO env `bluepill_usb`.
+- **License.** The `PWM_MASK` table is copied from Open Pinball Project (GPLv3), `digital.c` at commit c639757, and cited in the firmware source. This file's license scope is not decided; no LICENSE file has been added.
+- **Host script session folder.** The `--session DIR` folder is chosen per test session and is not in this repo. The original workbook is never written; each session works on a copy.
+- **Open code note.** `blink_n()` in the firmware is unused (marked unused; no effect on behavior).

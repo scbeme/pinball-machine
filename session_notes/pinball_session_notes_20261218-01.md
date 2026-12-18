@@ -27,6 +27,7 @@ Verify the DP-28B CobraPin SweetLED expansion board information and correct ever
 | D131 | Test firmware structure | **Two separate firmware files, both built by revising the proven WS2812B dome baseline firmware.** (1) Solenoid characterization firmware: standalone, characterizes the JF-1039B solenoid only, never used to operate a prototype device, so coil-firing code stays out of any firmware that runs on prototype devices. (2) Device functional test firmware: one file holding a shared core plus one module per device, module selected over USB serial; first module is the WS2812B lights module; written when the next device functional test needs it. Supersedes D124 Firmware architecture, which placed the coil test as a module inside the single multi-module firmware |
 | D132 | Test firmware home | Both firmware files and the solenoid host script live in `system/test_firmware/` (D126 Test firmware home). Amends D126: the bootloader tooling (linker script, DFU and flash scripts, `platformio.ini`) stays in `system/system_common_components/tests/` with the USB bootloader test card that owns it, so that card's links are unaffected. `github_workflow.md` section 10 revised to carry the test firmware location exception; dashboard line **System > Integration & Test > "Test firmware code"** added with its scan rule |
 | D133 | Solenoid test card firmware spec | The approved firmware specification in the solenoid current test card stands unchanged. The multi-module `mode` command proposed 2026-12-17 does not apply and is withdrawn. Only the file paths changed |
+| D134 | Solenoid firmware escalation dispositions | Scott approved: one `RUN` line per repeat kept; cooldown after a stop kept; USB VID:PID 0483:5740, 10 ms PA12 re-enumeration, buffer sizes and interrupt priorities accepted as implementation details; `lib/st_usb_device` build files stay outside the repo; `pyserial` and `openpyxl` to be installed on the Air for step 0. Remaining administrative items dispositioned by Claude on Scott's delegation: GPLv3 scope recorded in the test firmware README (no LICENSE file added); unused `blink_n()` left and noted; host `--session DIR` chosen per session, outside the repo; unstated run-map settings keep the board's value and the `RUN` line records every value; README and card status text updated |
 
 ## 4. Work this session
 
@@ -37,13 +38,13 @@ Verify the DP-28B CobraPin SweetLED expansion board information and correct ever
 - Added `system/test_firmware/README.md`, the dashboard "Test firmware code" line and its scan rule.
 - Produced the Claude Code build brief for the solenoid characterization firmware.
 
-## 5. Next session (Claude Code, on the MacBook Air)
+## 5. Next steps
 
-Write `system/test_firmware/test_solenoid_current_main.c` and `test_solenoid_current_host.py` from the brief and the approved test card, on this session's branch, and build through the four-step build order. Run the OPP `PWM_MASK[32]` faithful-replication gate (host-side, no hardware) before any bench run. Merge the branch as one batch, then tag, release and verify the scan, Pages deploy and the live site.
+Bench step 1 (Scott): flash the bare Blue Pill and confirm `ver`. Held for Scott: approval of the `scan.py` rule line and the publish trigger (merge, tag, release, verify scan, Pages deploy, live site). Original plan, now done except bench and publish: write `system/test_firmware/test_solenoid_current_main.c` and `test_solenoid_current_host.py` from the brief and the approved test card, on this session's branch, and build through the four-step build order. Run the OPP `PWM_MASK[32]` faithful-replication gate (host-side, no hardware) before any bench run. Merge the branch as one batch, then tag, release and verify the scan, Pages deploy and the live site.
 
 ## 6. Limitations
 
-- Firmware is not written or built. The structure and plan are approved; the code is not.
+- Firmware and host script are written and committed (Claude Code, 3 audit rounds, then independent audit by Claude: no defects). Compiled and replication gate passed on the Air. Not run on hardware: USB enumeration, timing, parser, stop latency, watchdog and the host script against the real port are untested until bench steps 1-3.
 - The DP-28B CobraPin SweetLED processor and firmware rest on the maker's statement and his published configuration file. Not bench verified; the processor part number is not named by any Cobra document.
 - The 30 versus 31 input-pin discrepancy is recorded, not resolved.
 - The MacBook Air was not connected this session, so the branch is pushed but not merged, and the brief was delivered as a file rather than saved to the Air.

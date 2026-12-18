@@ -12,7 +12,7 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-08 |
 | Tester | Scott |
-| Status | Approved 2026-12-08 (Scott). Rig not built; firmware not written. No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
+| Status | Approved 2026-12-08 (Scott). Rig not built. Firmware and host script written 2026-12-18 (compiled, replication gate passed, independently audited; not run on hardware). No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx) — Setup tab + one tab per configuration |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
