@@ -70,7 +70,7 @@
 <text x="520" y="738" font-size="11" fill="#333">CobraPin SweetLED board (OPP 252)</text>
 <text x="520" y="753" font-size="11" fill="#333">Backup: CobraPin Satellite board</text>
 <text x="520" y="768" font-size="11" fill="#333">USB-C, powered from host. Switch inputs and one NeoPixel output; pin assignments TBD</text>
-<text x="520" y="783" font-size="11" fill="#333">Firmware not verified</text>
+<text x="520" y="783" font-size="11" fill="#333">Same processor and OPP firmware as boards 0 and 1 (maker); not bench verified</text>
 <polyline points="380,125 524,125" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
 <polyline points="380,250 450,250 450,410 524,410" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
 <polyline points="380,360 430,360 430,735 509,735" fill="none" stroke="#7a3fb0" stroke-width="1.6" marker-end="url(#ap)"/>
