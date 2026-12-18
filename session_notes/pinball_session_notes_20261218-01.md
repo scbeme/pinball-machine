@@ -2,7 +2,7 @@
 
 **Revision:** pinball_session_notes_20261218-01
 **Date:** 2026-12-18
-**Status:** Verified the DP-28B CobraPin SweetLED expansion board processor and firmware against Cobra Amusements sources and corrected the conflicting statements across five documents. Reconsidered the bench test firmware structure: the solenoid characterization firmware becomes a standalone file, separate from the multi-module device functional test firmware. Documents revised and the Claude Code build brief produced. No firmware written or built.
+**Status:** Verified the DP-28B CobraPin SweetLED expansion board processor and firmware against Cobra Amusements sources and corrected the conflicting statements across five documents. Reconsidered the bench test firmware structure: the solenoid characterization firmware becomes a standalone file, separate from the multi-module device functional test firmware. Documents revised and the Claude Code build brief produced. Solenoid characterization firmware and host script written (Claude Code), audited and published (release v2026.12.18.1); not yet run on hardware.
 
 ## 1. Open Items
 
@@ -38,9 +38,30 @@ Verify the DP-28B CobraPin SweetLED expansion board information and correct ever
 - Added `system/test_firmware/README.md`, the dashboard "Test firmware code" line and its scan rule.
 - Produced the Claude Code build brief for the solenoid characterization firmware.
 
-## 5. Next steps
+## 5. Next session: bench start
 
-Bench step 1 (Scott): flash the bare Blue Pill and confirm `ver`. Held for Scott: approval of the `scan.py` rule line and the publish trigger (merge, tag, release, verify scan, Pages deploy, live site). Original plan, now done except bench and publish: write `system/test_firmware/test_solenoid_current_main.c` and `test_solenoid_current_host.py` from the brief and the approved test card, on this session's branch, and build through the four-step build order. Run the OPP `PWM_MASK[32]` faithful-replication gate (host-side, no hardware) before any bench run. Merge the branch as one batch, then tag, release and verify the scan, Pages deploy and the live site.
+**Do first (Air):**
+
+| Step | Detail |
+|---|---|
+| Sync the Air clone | `~/github repositories/pinball-machine` is on branch `dev/sweetled-firmware-wording` with an unpushed local commit 145761b (the push failed, HTTP 403). The same files are on `main` via PR #109. Switch the clone to `main` and pull; the local commit is redundant and is not pushed |
+| Confirm the firmware on the Air | `~/projects/stm32-bench/pio-bluepill/src/main.c` was overwritten by Claude Code with the solenoid firmware; it must equal `system/test_firmware/test_solenoid_current_main.c` on `main` (compare, do not assume). The previous WS2812B `src/main.c` is saved as `~/projects/pinball-machine/pio_bluepill_src_main_before_solenoid_20261218-01.c`. ST USB library files are in `pio-bluepill/lib/st_usb_device/` (outside the repo, D134) |
+| Python for the host script | `pyserial` 3.5 and `openpyxl` 3.1.5 are in the venv `~/projects/pinball-machine/venv` only (system `python3` has neither; Homebrew Python is externally managed, so nothing was installed system-wide). Run the host script as `~/projects/pinball-machine/venv/bin/python ~/"github repositories"/pinball-machine/system/test_firmware/test_solenoid_current_host.py [--session DIR] <command>`. The folder name has a space, so keep it quoted |
+| Session folder | Host `--session DIR` is given before the command and as a full path, outside the repo (suggested: a new dated folder under `~/projects/pinball-machine/`). It holds `serial_log.txt` and the workbook copy `test_data_log_session_copy.xlsx` |
+| Claude Code | Scott launches it on the Air (Cowork cannot type into it); sign in with `/login` if the login has expired |
+
+**Bench steps** (test card `system/system_common_components/tests/test_solenoid_current.md`, Build order):
+
+| Step | Action | Pass |
+|---|---|---|
+| 0 | Host tools in the venv | Both packages import with the venv Python |
+| 1 | Bare Blue Pill over USB-C, upload the firmware through the bootloader, then host `ports` and `send --port <port> ver` | Board listed as USB 0483:5740; `ver` answers |
+| 2 | 24 V off, logic ground connected; `read fire` | Driver board LEDs follow; stop and RESET turn them off. Needs the rig (not built) |
+| 3 | All commands and the host script | Every command and range check answers as the card states. Needs the rig |
+
+Port name comes from `ports` (`/dev/cu.usbmodem...`). Firmware is uploaded before every run (README, Step 0). Not hardware verified: USB enumeration, timer timing, the parser, stop latency, watchdog and the host script against the real port.
+
+**Publish:** nothing pending.
 
 ## 6. Limitations
 
