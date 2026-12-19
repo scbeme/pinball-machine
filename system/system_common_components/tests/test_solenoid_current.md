@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261218-01
+**Revision:** 20261219-01
 
-**Supersedes:** 20261216-01
+**Supersedes:** 20261218-01
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-08 |
 | Tester | Scott |
-| Status | Approved 2026-12-08 (Scott). Rig not built. Firmware and host script written 2026-12-18 (compiled, replication gate passed, independently audited; not run on hardware). No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
+| Status | Approved 2026-12-08 (Scott). Rig partly built: driver channel 1 built and verified 2026-12-19 (Driver channel verification, Parts 1 and 2 pass); channels 2 and 3 not built and no solenoid fitted. Firmware and host script written 2026-12-18 (compiled, replication gate passed, independently audited; not run on hardware). No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx) — Setup tab + one tab per configuration |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
@@ -60,6 +60,65 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 | Machine bank fuse | Rating TBD, determined from the solenoid firing data (see Fuse selection); candidate Littelfuse 218 series |
 
 Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261216). The drawing is the single source of truth for the circuit, parts, terminal net assignment, flyback, grounding and the inline +24 V ON-OFF switch. To add a coil, repeat the driver circuit to the right of the yellow dashed line. The Outputs table below controls the channel assignments.
+
+### Driver channel verification (bench check before the Blue Pill connects)
+
+Run on each solenoid driver channel as it is built, with the Blue Pill disconnected and no solenoid fitted. Catches a reversed MOSFET, a gate short and a missing pulldown before any firmware drives a gate. Probe the IRLZ44NPbF MOSFET legs directly: G is GATE, D is DRAIN (the coil-out node), S is SOURCE (the GND* node).
+
+**Part 1 — unpowered pin check.** Both supplies off. Readings 2, 4 and 6 differ depending on whether the channel is joined to the +24 V power board, because the C2 (2200 µF) path and the GNDREF-to-GND* trace both run through it.
+
+| # | Meter mode | Red probe | Black probe | Channel isolated | Channel joined to the power board |
+|---|---|---|---|---|---|
+| 1 | Diode | S | D | About 0.5 V, the MOSFET body diode | Same |
+| 2 | Diode | D | S | OL | 2 to 2.5 V, drifting up as C2 charges |
+| 3 | Diode | D | +24 V rail | 0.5 to 0.8 V, D2 ‖ D4 (UF4007 flyback pair) forward | Same |
+| 4 | Diode | +24 V rail | D | OL | OL after a transient of about 2 s |
+| 5 | Resistance | GPIO IN terminal | G | About 100 Ω, R7 gate series | Same |
+| 6 | Resistance | G | D, then S | Both above 1 MΩ | G to D above 1 MΩ; G to S about 10 kΩ through R1 gate pulldown |
+| 7 | Resistance | GPIO IN terminal | GNDREF rail | About 10 kΩ, R1 gate pulldown | Same |
+
+Readings 1 and 2 reversed means DRAIN and SOURCE are swapped. Discharge C2 before and after: 1 kΩ across its terminals for 15 s, then confirm under 0.01 V. Residual charge blocks the diode-mode source and shows as a false OL on readings 2 and 4; dielectric absorption brings a little of it back after each discharge.
+
+Single-star ground: with the channel joined, confirm under 0.5 Ω from S to that channel's own GND* screw on the power board 5-pin block, and that no two channels share a screw.
+
+**Part 2 — powered check at 12 V.** A 1 kΩ 1/4 W resistor replaces the solenoid. Meter in DC volts throughout.
+
+| Wire | From | To |
+|---|---|---|
+| 1 | CH1 + (bench supply, 12.0 V, current limit 100 mA) | Power board 5-pin block, "Pwr Supply +24V" screw |
+| 2 | CH1 − | Power board 5-pin block, "Pwr Supply GND" screw |
+| 3 | 1 kΩ, 1/4 W | Across that channel's two coil terminals, where the JF-1039B solenoid lands. Fluke 177 out of the loop |
+| 4 | CH2 + (gate supply) through 180 Ω | That channel's GPIO IN terminal, the Blue Pill gate-out landing |
+| 5 | CH2 − | GNDREF, either point on that net |
+
+No wire between GNDREF and GND*; the power board trace provides that tie. The 180 Ω caps a slipped-lead short when the gate supply has no current limit, and costs about 0.4 V of gate drive.
+
+| Step | CH1 | CH2 | Red probe | Black probe | Expected | Also |
+|---|---|---|---|---|---|---|
+| A1 | ON, inline +24 V switch closed | OFF | D | S | About 12 V | CH1 about 4 mA; fire LED D3 off |
+| A2 | ON | OFF | G | S | Under 0.1 V | R1 gate pulldown holds the gate off with the rail live |
+| B1 | ON | ON | D | S | Under 0.05 V | CH1 about 16 mA; fire LED D3 on |
+| B2 | ON | ON | G | S | Above 4.0 V | Gate drive reaches the pin through R7 gate series |
+| C | ON | OFF | D | S | About 12 V | CH1 about 4 mA; fire LED D3 off |
+
+CH1 stays on from A1 through C; only CH2 is switched. The 4 mA baseline is the fuse-good LED D1 through R2 ‖ R9 (two 4.7 kΩ in parallel). Shut down in order: CH2 off, inline +24 V switch open, CH1 off, then discharge C2.
+
+| Symptom | Cause |
+|---|---|
+| D to S about 0.6 V at A1 or C | DRAIN and SOURCE swapped |
+| D to S stays at 12 V at B1 | Gate not reaching the GATE pin; recheck Part 1 reading 5 |
+| D to S near 0 V at A1 | Gate floating or shorted high, or a DRAIN-to-SOURCE short; recheck Part 1 readings 1, 2 and 6 |
+| CH1 above 50 mA at A1 | Short; power down |
+
+**Results**
+
+| Channel | Date | Part 1 | A1 | A2 | B1 | B2 | C | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1 (PA8) | 2026-12-19 | All 7 readings pass | 12 V | 0 V | 0 V | 4.5 V | 12 V | Pass |
+| 2 (PA9) | — | — | — | — | — | — | — | Channel not built |
+| 3 (PA10) | — | — | — | — | — | — | — | Channel not built |
+
+Channel 1 gate supply was 5 V through 180 Ω, so B2 read 4.5 V. Gate drive at the Blue Pill's 3.3 V is confirmed separately by build order step 2.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
@@ -181,6 +240,7 @@ Confirms with bench data that the selected rating actually opens on a stuck-on c
 | Step | Pass before continuing |
 |---|---|
 | 0 Host tools | Python `pyserial` and `openpyxl` available on the Air |
+| 0a Driver channels | Each built channel passes Driver channel verification, Parts 1 and 2, before the Blue Pill connects |
 | 1 USB serial only | `ver` answers over USB-C (tester unplugs, plugs and presses RESET to load) |
 | 2 Outputs, 24 V off, logic ground connected | Driver board LEDs follow `read fire`; stop and RESET turn them off |
 | 3 All commands and host script | Every command and range check answers as above |
@@ -291,6 +351,7 @@ Record in [test_data_log.xlsx](test_data_log.xlsx). Tables below mirror the work
 
 ## Supersedes
 
+- 20261218-01 (Driver channel verification section added, with the channel 1 results; build order step 0a; status updated).
 - 20261216-01 (firmware files moved to `system/test_firmware/`; standalone characterization firmware confirmed, no multi-module `mode` command).
 - 20261215-05 (rig drawing rev 20261215-01: R2 power-LED resistor replaced by R2 || R9, two 4.7 kΩ 1/4 W in parallel, so no 1/2 W part is needed).
 - 20261208-02 (rig drawing updated to rev 20261209-04; rev 20261215 corrects the coil terminal wiring and labels the flyback diode D2: fuse corrected in series, flyback orientation, single-star GND* home-run grounding; Power-path wiring/gauge note added — pure-copper bus wire, 18 AWG, not CCA).
