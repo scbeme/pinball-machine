@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261218-01 · **Date:** 2026-12-18
+**Revision:** 20261220-01 · **Date:** 2026-12-20
 
 ## Block diagram
 
@@ -10,7 +10,7 @@
 
 ![System electrical schematic](drawings/system_electrical_schematic.svg)
 
-First draft. Supplies, coil-rail protection, controller boards, grounds and device blocks. Safety layers (Mains, Tier 1 to Tier 3) are marked on the drawing. Coil and input pin numbers are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
+First draft. AC entry and cabinet outlets, supplies, coil-rail protection, controller boards, grounds and device blocks. Safety layers (Mains, Tier 1 to Tier 3) are marked on the drawing. Coil and input pin numbers are not drawn; see [I/O map](#io-map). The controller board circuit is the CobraPin open-source design: [github.com/cobra18t/CobraPin](https://github.com/cobra18t/CobraPin), design files v2.01. The design files are not stored in this repository.
 
 ## Safety architecture
 
@@ -18,7 +18,7 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 
 | Tier | Scope | Protection |
 |---|---|---|
-| Mains | Whole machine | Fused + switched AC inlet (F_AC, DP-13 Master power switch), chassis earth bond, GFCI (portable use) |
+| Mains | Whole machine | Fused + switched AC inlet (F_AC and the rocker combined in one filtered C14 inlet module, DP-13 Master power switch), covered L / N / PE distribution blocks, chassis earth bond, GFCI at the wall (portable use) |
 | Tier 1 | Coil rail (all 18 coils) | F_MAIN ahead of the CobraPin coil power input J9; bleeder P-04 across J9 +24 V and GND |
 | Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch; bank fuses also clear a stuck-on coil (rating TBD; not verified) |
 | Tier 3 | One device | Fail-safe default: each CobraPin gate pulldown holds its MOSFET OFF on loss of signal; flyback diode per coil output; switch inputs protected by a resettable fuse and a 3.3 V clamp; LEDs de-energize with 5 V loss; single star ground |
@@ -365,14 +365,17 @@ Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 1
 
 | Device | Source |
 |---|---|
-| DP-25 Display monitor | Own AC brick, switched by DP-13 |
-| DP-26 Speakers | Own / amplifier AC, switched by DP-13 |
-| DP-27 Host computer | Own AC brick, switched by DP-13 |
+| DP-25 Display monitor | Own AC brick into cabinet outlet A, switched by DP-13 Master power switch |
+| DP-26 Speakers | Own / amplifier AC into cabinet outlet B, switched by DP-13 Master power switch |
+| DP-27 Host computer | OEM 12 V / 3 A wall-wart into cabinet outlet A, switched by DP-13 Master power switch |
+| DP-42 USB hub | Own AC brick into cabinet outlet B, switched by DP-13 Master power switch |
 | DP-28A CobraPin controller board (2 Blue Pill processors) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
 | DP-28B SweetLED expansion board (processor) | USB 5 V from host (logic); also listed on the 24 V and 5 V tables above |
 | DP-13 Master power switch | Mains; no load current |
 
-All AC feeds above are switched by DP-13 Master power switch — one machine master energizes the whole machine (Machine Master, Electrical item 6). The DP-27 host is shut down on-screen ("safe to power off") before DP-13 is switched OFF, so host storage is never cut while running.
+All AC feeds above are switched by DP-13 Master power switch — one machine master energizes the whole machine (Machine Master, Electrical item 6). Bricks plug unmodified into two covered NEMA 5-15R duplex outlets inside the cabinet, fed from the switched AC blocks; the DP-29 24 V coil supply and DP-30 5 V supply are wired direct to their L, N and FG screw terminals. Connector detail is on the schematic parts table.
+
+The DP-27 Host computer is shut down on-screen ("safe to power off") before DP-13 Master power switch is switched OFF, so host storage is never cut while running. Switching DP-13 Master power switch back ON restores AC from a de-energized machine and the host boots unaided; the BIOS setting and the power-cycle test that confirm this are in the DP-27 Host computer README.
 
 ### Controller board overhead and power-on inrush
 

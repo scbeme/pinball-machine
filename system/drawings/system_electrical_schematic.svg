@@ -1,8 +1,8 @@
 <!-- Status: In Progress -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2250 1900" width="2250" height="1900" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="2250" height="1900" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2250 1960" width="2250" height="1960" font-family="Arial, Helvetica, sans-serif" font-size="12"><rect width="2250" height="1960" fill="#fff"/>
 <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7a2e"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fb0"/></marker></defs>
 <text x="20" y="28" font-size="17" fill="#111" font-weight="bold">System Electrical Schematic - DRAFT (first draft, not reviewed)</text>
-<text x="20" y="50" font-size="12" fill="#555">Power distribution, protection, controller connectors and device blocks. Values marked TBD are not yet defined. Coil and input pin numbers: Electrical Master I/O map. CobraPin internal circuit: CobraPin design files v2.01.</text>
+<text x="20" y="50" font-size="12" fill="#555">AC entry and cabinet outlets, power distribution, protection, controller connectors and device blocks. Values marked TBD are not yet defined. Coil and input pin numbers: Electrical Master I/O map. CobraPin internal circuit: CobraPin design files v2.01.</text>
 <polyline points="20,72 60,72" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <text x="68" y="76" font-size="11" fill="#111">24 V power</text>
 <polyline points="190,72 230,72" fill="none" stroke="#1a7a2e" stroke-width="1.6"/>
@@ -22,25 +22,51 @@
 <text x="1125.0" y="76" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
 <rect x="1161" y="64" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="1187.0" y="76" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
-<text x="20" y="135" font-size="11" fill="#111" font-weight="bold">Mains AC</text>
+<text x="20" y="108" font-size="11" fill="#111" font-weight="bold">AC mains input</text>
 <circle cx="30" cy="160" r="5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-<polyline points="35,160 80,160" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<rect x="80" y="153" width="46" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="80,160 126,160" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="103" y="147" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F_AC (P-01)</text>
-<text x="103" y="181" font-size="10" fill="#555" text-anchor="middle">rating TBD</text>
-<rect x="77" y="116" width="52" height="16" rx="8" fill="#8a6d00"/>
-<text x="103.0" y="128" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
-<polyline points="126,160 175,160" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="175,160 220,143" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polyline points="222,160 260,160" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<circle cx="175" cy="160" r="3.2" fill="#1a1a1a"/>
-<circle cx="222" cy="160" r="3.2" fill="#1a1a1a"/>
-<text x="198" y="135" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">DP-13 Master switch</text>
-<rect x="170" y="92" width="52" height="16" rx="8" fill="#8a6d00"/>
-<text x="196.0" y="104" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<text x="20" y="180" font-size="9" fill="#555">wall 5-15R</text>
+<text x="20" y="191" font-size="9" fill="#555">+ GFCI</text>
+<polyline points="35,160 85,160" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="60" y="154" font-size="9" fill="#555" text-anchor="middle">cord</text>
+<rect x="85" y="126" width="160" height="60" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="92" y="141" font-size="11" fill="#111" font-weight="bold">DP-13 Master power</text>
+<text x="92" y="154" font-size="11" fill="#111" font-weight="bold">switch</text>
+<text x="92" y="167" font-size="9.5" fill="#333">C14 inlet module: EMI filter,</text>
+<text x="92" y="179" font-size="9.5" fill="#333">F_AC drawer, rocker. TBD</text>
+<rect x="193" y="108" width="52" height="16" rx="8" fill="#8a6d00"/>
+<text x="219.0" y="120" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<polyline points="245,160 260,160" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
 <polyline points="260,160 260,1010" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="268" y="154" font-size="10" fill="#111" font-weight="bold">AC_SW</text>
+<text x="268" y="167" font-size="9" fill="#555">covered L / N / PE</text>
+<text x="268" y="177" font-size="9" fill="#555">terminal blocks, 18 AWG min</text>
+<rect x="20" y="324" width="225" height="76" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="28" y="342" font-size="11" fill="#111" font-weight="bold">Cabinet outlet A</text>
+<text x="28" y="356" font-size="10" fill="#333">NEMA 5-15R duplex, covered</text>
+<text x="28" y="371" font-size="10" fill="#111">DP-27 Host computer brick</text>
+<text x="28" y="385" font-size="10" fill="#111">DP-25 Display monitor brick</text>
+<rect x="193" y="306" width="52" height="16" rx="8" fill="#8a6d00"/>
+<text x="219.0" y="318" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<polyline points="260,362 246,362" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="260" cy="362" r="3.2" fill="#1a1a1a"/>
+<rect x="20" y="434" width="225" height="76" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="28" y="452" font-size="11" fill="#111" font-weight="bold">Cabinet outlet B</text>
+<text x="28" y="466" font-size="10" fill="#333">NEMA 5-15R duplex, covered</text>
+<text x="28" y="481" font-size="10" fill="#111">DP-26 Speakers brick / amp AC</text>
+<text x="28" y="495" font-size="10" fill="#111">DP-42 USB hub brick</text>
+<rect x="193" y="416" width="52" height="16" rx="8" fill="#8a6d00"/>
+<text x="219.0" y="428" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">MAINS</text>
+<polyline points="260,472 246,472" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="260" cy="472" r="3.2" fill="#1a1a1a"/>
+<text x="20" y="548" font-size="10.5" fill="#111" font-weight="bold">Bricks (OEM, unmodified)</text>
+<text x="20" y="562" font-size="9.5" fill="#333">DP-27: 12 V 3 A wall-wart, fixed AC</text>
+<text x="20" y="573" font-size="9.5" fill="#333">blades, 5.5 x 2.5 mm barrel (verify)</text>
+<text x="20" y="584" font-size="9.5" fill="#555">DP-25, DP-26, DP-42 bricks: TBD</text>
+<text x="20" y="618" font-size="10.5" fill="#111" font-weight="bold">PE (earth)</text>
+<text x="20" y="632" font-size="9.5" fill="#333">C14 inlet PE to chassis bond, then to</text>
+<text x="20" y="643" font-size="9.5" fill="#333">FG terminals on DP-29 and DP-30 and</text>
+<text x="20" y="654" font-size="9.5" fill="#333">the outlet ground pins. One bond only.</text>
+
 <rect x="20" y="200" width="200" height="52" rx="5" fill="#fff6c8" stroke="#8a6d00" stroke-width="1.5"/>
 <text x="30" y="218" font-size="12" fill="#111" font-weight="bold">Chassis earth bond + GFCI</text>
 <text x="30" y="233" font-size="11" fill="#333">one bond to GND★</text>
@@ -51,6 +77,7 @@
 <text x="310" y="223" font-size="11" fill="#333">24 V DC, rating TBD</text>
 <text x="310" y="238" font-size="11" fill="#333">over-current protection</text>
 <polyline points="260,225 299,225" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="264" y="220" font-size="9" fill="#555">L N FG</text>
 <circle cx="260" cy="225" r="3.2" fill="#1a1a1a"/>
 <text x="492" y="268" font-size="10" fill="#c0392b" font-weight="bold" text-anchor="end">+24 V</text>
 <polyline points="400,286 400,300" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -110,6 +137,7 @@
 <text x="310" y="988" font-size="11" fill="#333">(WS2812B max 5.3 V)</text>
 <text x="310" y="1003" font-size="11" fill="#333">no series diodes; rating TBD</text>
 <polyline points="260,975 299,975" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="264" y="970" font-size="9" fill="#555">L N FG</text>
 <circle cx="260" cy="975" r="3.2" fill="#1a1a1a"/>
 <polyline points="400,1036 400,1050" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="6 4"/>
 <polyline points="400,1050 400,1062" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -343,11 +371,11 @@
 <rect x="20" y="1579" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1592.5" font-size="10.5" fill="#111">AC_IN</text>
 <text x="136" y="1592.5" font-size="10.5" fill="#111">Mains AC input</text>
-<text x="366" y="1592.5" font-size="10.5" fill="#111">Inlet → F_AC → DP-13</text>
+<text x="366" y="1592.5" font-size="10.5" fill="#111">Wall 5-15R and GFCI, cordset to the C14 inlet module (F_AC, rocker)</text>
 <rect x="20" y="1598" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1611.5" font-size="10.5" fill="#111">AC_SW</text>
 <text x="136" y="1611.5" font-size="10.5" fill="#111">Switched mains</text>
-<text x="366" y="1611.5" font-size="10.5" fill="#111">DP-13 → DP-29 and DP-30 inputs</text>
+<text x="366" y="1611.5" font-size="10.5" fill="#111">Inlet module to L / N blocks, then DP-29, DP-30, outlets A and B</text>
 <rect x="20" y="1617" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="26" y="1630.5" font-size="10.5" fill="#111">+24V</text>
 <text x="136" y="1630.5" font-size="10.5" fill="#111">Supply output</text>
@@ -392,9 +420,9 @@
 <text x="1286" y="1573.5" font-size="10.5" fill="#111" font-weight="bold">Value / status</text>
 <rect x="780" y="1579" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1592.5" font-size="10.5" fill="#111">F_AC / DP-13</text>
-<text x="966" y="1592.5" font-size="10.5" fill="#111">Mains fuse / master switch</text>
+<text x="966" y="1592.5" font-size="10.5" fill="#111">Mains fuse and master switch, in the inlet module</text>
 <text x="1216" y="1592.5" font-size="10.5" fill="#111">1 / 1</text>
-<text x="1286" y="1592.5" font-size="10.5" fill="#111">Ratings TBD; mains-rated toggle</text>
+<text x="1286" y="1592.5" font-size="10.5" fill="#111">Ratings TBD; see Inlet module row</text>
 <rect x="780" y="1598" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1611.5" font-size="10.5" fill="#111">DP-29 / DP-30</text>
 <text x="966" y="1611.5" font-size="10.5" fill="#111">24 V coil supply / 5 V supply</text>
@@ -445,4 +473,51 @@
 <text x="966" y="1782.5" font-size="10.5" fill="#111">M12 inductive / WS2812B</text>
 <text x="1216" y="1782.5" font-size="10.5" fill="#111">10 / ~103</text>
 <text x="1286" y="1782.5" font-size="10.5" fill="#111">Count per CAD for LEDs</text>
+<rect x="20" y="1788" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1801.5" font-size="10.5" fill="#111">AC_L</text>
+<text x="136" y="1801.5" font-size="10.5" fill="#111">Switched AC line</text>
+<text x="366" y="1801.5" font-size="10.5" fill="#111">C14 inlet module to L terminal block, then DP-29, DP-30, outlets A and B</text>
+<rect x="20" y="1807" width="720" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1820.5" font-size="10.5" fill="#111">AC_N</text>
+<text x="136" y="1820.5" font-size="10.5" fill="#111">AC neutral</text>
+<text x="366" y="1820.5" font-size="10.5" fill="#111">C14 inlet module to N terminal block, same loads as AC_L</text>
+<rect x="20" y="1826" width="720" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="26" y="1839.5" font-size="10.5" fill="#111">PE</text>
+<text x="136" y="1839.5" font-size="10.5" fill="#111">Protective earth</text>
+<text x="366" y="1839.5" font-size="10.5" fill="#111">C14 inlet module PE to chassis bond, then DP-29 FG, DP-30 FG, outlet ground pins</text>
+<rect x="780" y="1788" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1801.5" font-size="10.5" fill="#111">Cordset</text>
+<text x="966" y="1801.5" font-size="10.5" fill="#111">NEMA 5-15P to C13, 18 AWG</text>
+<text x="1216" y="1801.5" font-size="10.5" fill="#111">1</text>
+<text x="1286" y="1801.5" font-size="10.5" fill="#111">TBD; 10 ft, detachable</text>
+<rect x="780" y="1807" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1820.5" font-size="10.5" fill="#111">Inlet module</text>
+<text x="966" y="1820.5" font-size="10.5" fill="#111">C14 inlet: filter + fuse drawer + rocker</text>
+<text x="1216" y="1820.5" font-size="10.5" fill="#111">1</text>
+<text x="1286" y="1820.5" font-size="10.5" fill="#111">TBD; F_AC rating TBD</text>
+<rect x="780" y="1826" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1839.5" font-size="10.5" fill="#111">Outlets A, B</text>
+<text x="966" y="1839.5" font-size="10.5" fill="#111">NEMA 5-15R duplex, covered enclosure</text>
+<text x="1216" y="1839.5" font-size="10.5" fill="#111">2</text>
+<text x="1286" y="1839.5" font-size="10.5" fill="#111">TBD; cabinet-mounted</text>
+<rect x="780" y="1845" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1858.5" font-size="10.5" fill="#111">AC blocks</text>
+<text x="966" y="1858.5" font-size="10.5" fill="#111">Covered L / N / PE terminal blocks</text>
+<text x="1216" y="1858.5" font-size="10.5" fill="#111">1 set</text>
+<text x="1286" y="1858.5" font-size="10.5" fill="#111">TBD; 18 AWG minimum</text>
+<rect x="780" y="1864" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1877.5" font-size="10.5" fill="#111">J9, J10 mating</text>
+<text x="966" y="1877.5" font-size="10.5" fill="#111">JST VHR-4N housing + SVH-41T-P1.1 contacts</text>
+<text x="1216" y="1877.5" font-size="10.5" fill="#111">2 sets</text>
+<text x="1286" y="1877.5" font-size="10.5" fill="#111">16 AWG; 10 A per contact (datasheet)</text>
+<rect x="780" y="1883" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1896.5" font-size="10.5" fill="#111">GFCI</text>
+<text x="966" y="1896.5" font-size="10.5" fill="#111">Plug-in GFCI at the wall outlet</text>
+<text x="1216" y="1896.5" font-size="10.5" fill="#111">1</text>
+<text x="1286" y="1896.5" font-size="10.5" fill="#111">TBD; portable use</text>
+<rect x="780" y="1902" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
+<text x="786" y="1915.5" font-size="10.5" fill="#111">DP-27 brick</text>
+<text x="966" y="1915.5" font-size="10.5" fill="#111">OEM 12 V 3 A wall-wart, barrel to host</text>
+<text x="1216" y="1915.5" font-size="10.5" fill="#111">1</text>
+<text x="1286" y="1915.5" font-size="10.5" fill="#111">5.5 x 2.5 mm, not yet verified</text>
 </svg>
