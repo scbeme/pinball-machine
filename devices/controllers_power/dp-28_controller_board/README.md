@@ -1,6 +1,6 @@
 # DP-28 controller board
 
-**Revision:** 20261218-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
+**Revision:** 20261219-01 · **Source:** CobraPin Pinball Controller design files (open source, GPLv3, KiCad), checked at v2.01 · Purchased board revision TBD
 
 | ID | Board | Role |
 |---|---|---|
@@ -37,7 +37,7 @@ Sources: Cobra Amusements reply, received 2026-12-07; board [photo](drawings/dp-
 | Jumpers | JP9 open (surge-limiter thermistor TH1 active). JP10 and JP11 open (relay output J15 not used) |
 | Coil flyback | On-board diode per coil output; no diode at the coil. The wire to the supply (HV) pin of the same connector is mandatory: [Coil flyback](../../../system/system_common_components/README.md) |
 | Grounds | Single star ground at the CobraPin board ground: [Electrical Master](../../../system/electrical_master.md#grounding-architecture) |
-| Bank fuses | On-board 5×20 mm holders, one per coil bank (F1–F3) plus F_SENS (F4); slow-blow. Rating is set by the [solenoid current test](../../../system/system_common_components/tests/test_solenoid_current.md) (TBD, determined from firing data; candidate Littelfuse 218). Fuses are user-supplied |
+| Bank fuses | On-board 5×20 mm holders, one per coil bank (F1–F3) plus F4, the NeoPixel 5 V fuse (holder rated 10 A; MPF CobraPin documentation and Pinball Makers wiki); slow-blow. F_SENS (24 V inductive sensors) is not an on-board fuse; it is a separate fuse (see the Electrical Master). Rating is set by the [solenoid current test](../../../system/system_common_components/tests/test_solenoid_current.md) (TBD, determined from firing data; candidate Littelfuse 218). Fuses are user-supplied |
 | Board identification | Each processor board is identified by its serial number (board 0 = serial 0, board 1 = serial 1). Verified with J9 unplugged and the capacitors discharged, at setup and after any processor board is replaced, reflashed or removed from its socket |
 | Wiring | Coil wire: Electrical Master. Connector mating parts TBD |
 
