@@ -235,8 +235,8 @@ def main():
 
     # 1. Name checks
     for f in sorted(R.files):
-        if f != f.lower() and os.path.basename(f) != "README.md":
-            errors.append(f"uppercase in path (only README.md may have capitals): {f}")
+        if f != f.lower() and os.path.basename(f) not in ("README.md", "CLAUDE.md"):
+            errors.append(f"uppercase in path (only README.md and CLAUDE.md may have capitals): {f}")
         if " " in f:
             errors.append(f"space in path: {f}")
     for f in sorted(R.files):
