@@ -1,6 +1,6 @@
 # DP-27 Host computer
 
-**Revision:** 20261215-02 · **Date:** 2026-12-15
+**Revision:** 20261220-01 · **Date:** 2026-12-20
 
 ## Role
 
@@ -19,8 +19,10 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | Form factor | Mini PC; VESA mount preferred (cabinet-mounted) |
 | OS | TBD — Windows 11 Home (as installed) or Linux (Ubuntu lightweight variant, or Linux Mint). Final selection pending installation and MPF+GMC integration testing |
 | Audio | 3.5 mm jack to DP-26 Speakers chain |
-| Power | External DC brick acceptable; cabinet-internal routing TBD. AC mains switched by DP-13 Master power switch (whole-machine master) |
-| Shutdown | Provides an on-screen "Shut down" command (MPF/GMC) that halts the OS and shows "safe to power off"; DP-13 is switched OFF only after the host is fully down |
+| Power | OEM 12 V / 3 A wall-wart (fixed AC blades, barrel plug on the DC lead) into cabinet outlet A, a covered NEMA 5-15R duplex fed from the switched AC bus. AC mains switched by DP-13 Master power switch (whole-machine master). Barrel size 5.5 × 2.5 mm per retail listings, not yet verified on the unit |
+| Shutdown | Provides an on-screen "Shut down" command (MPF/GMC) that halts the OS and shows "safe to power off"; DP-13 Master power switch is switched OFF only after the host is fully down. Selected from the cabinet with DP-23 Monitor menu joystick. No separate shutdown signal from DP-28A CobraPin controller board |
+| Power-on | Boots unaided when DP-13 Master power switch restores AC from a fully de-energized machine. BIOS setting `State After G3` = `S0 State` (AMI Aptio, Chipset > PCH-IO Configuration). Not verified on this unit; see burn-in test below |
+| Service access | The host power button stays reachable with the machine assembled. The on-screen command is unavailable if MPF/GMC hangs or the OS fails to boot, and a host left in S5 with AC still applied starts only from its own button |
 | UI input | Receives the cabinet UI controls — DP-23 Monitor menu joystick and DP-12 / DP-20 buttons — as one USB gamepad through the EG STARTS kit encoder, connected via the maintenance hub (USB-A ports row) |
 
 ## 2. Selected part
@@ -78,6 +80,8 @@ Runs MPF (Mission Pinball Framework) and Godot Media Controller (GMC). Drives [D
 | Step | Pass criterion |
 |---|---|
 | Power-on / BIOS reach | Unit posts; BIOS reports 8 GB RAM, 480 GB SSD, N95 CPU |
+| BIOS `State After G3` | Setting exists under Chipset > PCH-IO Configuration and can be set to `S0 State`; re-enter BIOS after a full Windows boot and confirm it persisted |
+| Power cycle from S5 | Shut down from Windows (host reaches S5), remove AC for 10 s, restore AC — host boots with no button press. This is the sequence the machine uses; testing by pulling AC while the unit is running does not prove it |
 | Windows boot | OS loads, settles at idle without errors |
 | Memory test | Runs clean for ≥ 30 minutes (Windows Memory Diagnostic or memtest86 USB) |
 | CPU stress | Sustained load ≥ 30 minutes without thermal throttling or crash |
