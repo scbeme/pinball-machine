@@ -53,10 +53,6 @@
    "name": "Bottom shelf layout",
    "label": "Controllers & Power: DP-28, DP-29, DP-30, DP-13"
   },
-  "pwr-schematic": {
-   "name": "Power schematic",
-   "label": "Controllers & Power: DP-28, DP-29, DP-30, DP-13"
-  },
   "pwr-budget": {
    "name": "Power budget",
    "label": "Controllers & Power: DP-28, DP-29, DP-30, DP-13"
@@ -1636,9 +1632,6 @@
         "name": "Schematic"
        },
        {
-        "ref": "pwr-schematic"
-       },
-       {
         "ref": "pwr-budget"
        },
        {
@@ -1672,9 +1665,6 @@
        }
       ],
       "elec": [
-       {
-        "ref": "pwr-schematic"
-       },
        {
         "ref": "pwr-budget"
        },
@@ -1710,9 +1700,6 @@
       ],
       "elec": [
        {
-        "ref": "pwr-schematic"
-       },
-       {
         "ref": "pwr-budget"
        },
        {
@@ -1746,9 +1733,6 @@
        }
       ],
       "elec": [
-       {
-        "ref": "pwr-schematic"
-       },
        {
         "ref": "pwr-budget"
        },

@@ -29,6 +29,8 @@ Take the power design to the connector level: for each device needing a power co
 | D144 | Host shutdown | Scott: DP-27 Host computer is powered down from the on-screen menu only, which the DP-27 README already specified. The proposed HID System Power Down (0x81) long-press through DP-28A CobraPin controller board is withdrawn as redundant; no firmware work and no added hardware |
 | D145 | Host power-on | Scott: base the power plan on the machine power cycle working — switching DP-13 Master power switch ON restores AC from a de-energized machine and DP-27 Host computer boots unaided via the BIOS `State After G3` = `S0 State` setting. A power-cycle test was added to the DP-27 burn-in |
 | D146 | Diagram placement | Scott: add the AC connection detail to the existing `system/drawings/system_electrical_schematic.svg`; no new diagram, and no change to the block diagram or the grounding drawing |
+| D147 | BUY list | Scott: add the new AC parts now (cordset, 2 cabinet outlets, L / N / PE terminal blocks, plug-in GFCI, JST VHR-4N housings and SVH-41T-P1.1 contacts) and set the Mean Well LRS-50-5 to ordered. Per-item prompting was waived for this batch |
+| D148 | Dashboard | Scott: no separate power schematic is needed — the system electrical schematic carries AC entry, distribution, both supplies, fusing, grounding and the controller connectors. The `pwr-schematic` shared deliverable is removed from the dashboard rather than repointed, so there is no duplicate row |
 
 ## 4. Work this session
 
@@ -41,21 +43,27 @@ Take the power design to the connector level: for each device needing a power co
 - `system/buy_list.xlsx` rev 20261220-01: SW-MAINS is now the C14 inlet module; FUSE-AC note points at the module fuse drawer; the stale PSU-5V10A row now carries the Mean Well LRS-50-5 approved on 2026-12-19.
 - `dashboard/scan.py`: clean, 0 warnings, before and after the changes.
 
+**After the first publish (same session, Scott's follow-up):**
+- `system/buy_list.xlsx`: 6 new AC part rows (CORD-AC, OUTLET-5-15R qty 2, TB-AC, GFCI-PLUG, CONN-VHR-4N qty 2, CONN-SVH-41T qty 8); PSU-5V10A set to `Ordered - 1` with Qty Ordered 1 on the Purchase List. Unit prices on the new rows and on PSU-5V10A are estimates for him to correct.
+- `system/buy_list.xlsx`, two pre-existing defects fixed as administrative: the Purchase List totals cell summed the Status column (`=SUM(M5:M78)`) so it always returned zero, and the USB hub row sat below the totals row and carried no formulas. The body is now contiguous (rows 5 to 85) with the total at row 86 summing Line Total. The By Device sheet was 19 rows out of step with Parts Master and is now regenerated from it.
+- `dashboard/data.json` and `dashboard/scan.py`: `pwr-schematic` removed (shared definition, its `SHARED_RULES` rule and the 4 device cell references). DP-28 Controller board keeps its own Schematic cell; DP-29 24 V coil supply, DP-30 5 V supply and DP-13 Master power switch now carry Power budget and I/O map only, and their electrical design is reached through the system Schematic row.
+
 ## 5. Next session
 
 | Step | Action |
 |---|---|
-| 1 | BUY list batch for the new AC parts (cordset, C14 inlet module, 2 outlets, L / N / PE terminal blocks, GFCI, 2 JST mating sets), prompted per item |
+| 1 | Confirm the BUY list unit-price estimates on the new AC rows and on the Mean Well LRS-50-5 |
 | 2 | Select the C14 inlet module against its datasheet once the DP-29 24 V coil supply AC rating and measured inrush are known, then set F_AC |
 | 3 | Draft the CobraPin F4 bench test card (new file; needs Scott's new-file approval) — carried from notes 20261219-02 |
 | 4 | Set the F_5V_LED and F_5V_LOGIC fuse ratings and the LED brightness cap after the F4 test |
 
 ## 6. Limitations
 
-- The C14 inlet module, cordset, outlets, terminal blocks and GFCI are part classes, not selected parts. No part number is recorded for any of them.
+- The C14 inlet module, cordset, outlets, terminal blocks and GFCI are part classes, not selected parts. No part number is recorded for any of them, and their BUY list unit prices are order-of-magnitude estimates.
+- The JST VHR-4N and SVH-41T-P1.1 part numbers are from the JST VH datasheet and are the only new AC-side parts with a real manufacturer part number.
 - `State After G3` = `S0 State` is documented for the Beelink Mini S12 Pro (N100), not for this N95 DDR4 build. Owners of other Beelink models report the setting reverting to `S5` after a Windows boot. The power plan assumes it works, per D145; the burn-in test is what confirms it.
 - The DP-27 Host computer barrel size (5.5 × 2.5 mm) is from retail listings, not measured on the unit.
 - JST VH current ratings are from the datasheet; none is bench verified.
 - DP-25 Display monitor, DP-26 Speakers, DP-42 USB hub and the DP-29 24 V coil supply model are still unselected, so their AC connections are defined only as "OEM brick into a cabinet outlet".
 - F_AC rating remains TBD; Stern's 8 A slow-blow is a starting point, not a selection.
-- The ai_share folder was not connected this session; no files were saved to the Air.
+- All documents produced this session are GitHub-managed, so none was saved to the Air.
