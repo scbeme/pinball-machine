@@ -49,7 +49,6 @@ SHARED_RULES = {
     "led-print-recessed": ("devices/lights/common_components", ("dir", "print")),
     "display-audio-map": ("system", ("section", "software_master.md", "Display and audio map")),
     "pwr-shelf": ("devices/controllers_power/common_components", ("dir", "drawings")),
-    "pwr-schematic": ("devices/controllers_power/common_components", ("file", "schematic.svg")),
     "pwr-budget": ("system", ("section", "electrical_master.md", "Power budget")),
     "pwr-iomap": ("system", ("section", "electrical_master.md", "I/O map")),
     "pwr-timing": ("system", ("file", "control_timing_table.md")),
