@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current Test (JF-1039B Bench Rig)
 
-**Revision:** 20261219-01
+**Revision:** 20261221-01
 
-**Supersedes:** 20261218-01
+**Supersedes:** 20261219-01
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-08 |
 | Tester | Scott |
-| Status | Approved 2026-12-08 (Scott). Rig partly built: driver channel 1 built and verified 2026-12-19 (Driver channel verification, Parts 1 and 2 pass); channels 2 and 3 not built and no solenoid fitted. Firmware and host script written 2026-12-18 (compiled, replication gate passed, independently audited; not run on hardware). No results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
+| Status | Approved 2026-12-08 (Scott). Perf board built and validated 2026-12-21: the +24 V power board and all three solenoid driver boards pass Driver channel verification, Parts 1 to 4 (Blue Pill and solenoids not connected). Firmware and host script written 2026-12-18 (compiled, replication gate passed, independently audited; not run on hardware). No solenoid current results recorded. Firmware is a standalone file (approved 2026-12-18); the multi-module `mode` command proposed 2026-12-17 does not apply |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx) — Setup tab + one tab per configuration |
 | Step 0 | Upload this test's firmware before every run ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure). A run here means one test session. 24 V off during upload. If the board holds OPP, first reinstall the USB bootloader (bench tooling card) |
 
@@ -22,13 +22,13 @@
 |---|---|
 | 1 | Select the slow-blow bank fuse for safe operation and verify it by a destructive blow test: the fuse must open on a stuck-on coil before a fire hazard develops, while passing all normal game actions |
 | 2 | Determine the PWM parameters (minimum to maximum) for reliable solenoid operation across all pertinent game actions |
-| 3 | Verify the solenoid current for worst-case game play is compatible with MPF, OPP and the CobraPin (DP-28A) controller board |
+| 3 | Verify the solenoid current for worst-case game play (design worst case: 4 coils firing, multiball; the rig tests up to 3 coils) is compatible with MPF, OPP and the CobraPin (DP-28A) controller board |
 
 Solenoid current is the single measured operational parameter. Temperature is not measured (prior decision); see the flipper-hold note for the one qualitative check retained.
 
 ## Test Setup
 
-One perf-board copy of the CobraPin v2.01 coil channel is built with **three** solenoid driver boards plus the +24 V power board (daisy-chain jumpers add coils). All firing runs through firmware (no hardware autofire), as in the final machine. The rig uses **bare bench solenoids** (no device mechanism); current is read for 1, 2 and 3 solenoids fired together.
+One perf-board copy of the CobraPin v2.01 coil channel is built with **three** solenoid driver boards plus the +24 V power board (daisy-chain jumpers add coils). All firing runs through firmware (no hardware autofire), as in the final machine. The rig uses **bare bench solenoids** (no device mechanism); current is read for 1, 2 and 3 solenoids fired together. The design worst case is 4 coils firing (3 flipper coils plus 1 ball-struck coil, multiball; Electrical Master Power budget); the rig tests up to 3 coils and the 4-coil case is derived from that data (Fuse selection, task 1a).
 
 ### Metering
 
@@ -61,64 +61,93 @@ The 3-coil total (about 13.6 A calculated) exceeds the Fluke 10 A input, so tota
 
 Rig drawing: [`test_solenoid_current_rig_interconnect.png`](test_solenoid_current_rig_interconnect.png) (rev 20261216). The drawing is the single source of truth for the circuit, parts, terminal net assignment, flyback, grounding and the inline +24 V ON-OFF switch. To add a coil, repeat the driver circuit to the right of the yellow dashed line. The Outputs table below controls the channel assignments.
 
-### Driver channel verification (bench check before the Blue Pill connects)
+### Driver channel verification (perf board circuits only, before the Blue Pill connects)
 
-Run on each solenoid driver channel as it is built, with the Blue Pill disconnected and no solenoid fitted. Catches a reversed MOSFET, a gate short and a missing pulldown before any firmware drives a gate. Probe the IRLZ44NPbF MOSFET legs directly: G is GATE, D is DRAIN (the coil-out node), S is SOURCE (the GND* node).
+Covers the +24 V power board and each solenoid driver board. Blue Pill disconnected. Parts 1 and 2 run with the coil terminals open: no solenoid and no 1 kΩ resistor fitted (a 1 kΩ across the coil terminals reads about 0.7 V on Part 1 readings 3 and 4 and hides a reversed D2 or D4). Measure the meter lead resistance with the probes shorted (0.2 Ω on the leads used 2026-12-21) and subtract it from low-ohm readings. Probe the IRLZ44NPbF MOSFET legs directly: G is GATE, D is DRAIN (the coil-out node), S is SOURCE (the GND* node). A driver board is "joined" when its +24 V node and its GND* home-run wire are connected to the power board (confirm: +24 V node to the power board +24 V rail near 0 Ω; S to its own GND* screw under 0.5 Ω).
 
-**Part 1 — unpowered pin check.** Both supplies off. Readings 2, 4 and 6 differ depending on whether the channel is joined to the +24 V power board, because the C2 (2200 µF) path and the GNDREF-to-GND* trace both run through it.
+**Part 1 — unpowered pin check, per driver.** Both supplies off. Discharge C2 (2200 µF 50 V) before and after: 1 kΩ across its terminals for 15 s, then confirm under 0.01 V. Residual charge blocks the diode-mode source and shows as a false OL on readings 2 and 4; dielectric absorption brings a little of it back after each discharge. Readings 2, 4, 6b differ between isolated and joined, because the C2 path and the GNDREF-to-GND* trace both run through the power board.
 
-| # | Meter mode | Red probe | Black probe | Channel isolated | Channel joined to the power board |
+| # | Test | Meter mode | Red probe | Black probe | Channel isolated | Channel joined to the power board |
+|---|---|---|---|---|---|---|
+| 1 | IRLZ44NPbF MOSFET body diode, forward | Diode | S | D | About 0.5 V | Same |
+| 2 | IRLZ44NPbF MOSFET body diode, reverse (joined: also D2 and D4 UF4007 flyback diodes into the +24 V rail, D1 green LED and C2) | Diode | D | S | OL | 2 to 2.5 V, drifting up as C2 charges |
+| 3 | D2 and D4 UF4007 flyback diodes in parallel, forward | Diode | D | +24 V rail | 0.5 to 0.8 V | Same |
+| 4 | D2 and D4 UF4007 flyback diodes in parallel, reverse | Diode | +24 V rail | D | OL | OL after a transient of up to 10 to 15 s |
+| 5 | R7 100 Ω gate series resistor | Resistance | GPIO IN terminal | G | About 100 Ω | Same |
+| 6a | IRLZ44NPbF MOSFET gate to drain | Resistance | G | D | Above 1 MΩ | Above 1 MΩ |
+| 6b | IRLZ44NPbF MOSFET gate to source (joined: through R1 10 kΩ gate pulldown, the power board GNDREF-to-GND* trace and the GND* home-run) | Resistance | G | S | Above 1 MΩ | About 10 kΩ |
+| 7 | R1 10 kΩ gate pulldown | Resistance | GPIO IN terminal | GNDREF rail | About 10 kΩ | Same |
+| 8 | Own ground return: S to that driver's own GND* screw on the power board 5-pin block (joined only; no two drivers share a screw) | Resistance | S | That driver's GND* screw | — | Under 0.5 Ω after subtracting lead resistance |
+
+Readings 1 and 2 reversed means DRAIN and SOURCE are swapped. A cathode band on D2 or D4 faces the +24 V side; a reversed diode holds reading 4 at about 0.7 V.
+
+**Part 2 — power board short check (supplies off, C2 discharged, coil terminals open).** Record the baseline once with the drivers joined, and compare after joining each added driver.
+
+| # | Test | Meter mode | Red probe | Black probe | Expected |
 |---|---|---|---|---|---|
-| 1 | Diode | S | D | About 0.5 V, the MOSFET body diode | Same |
-| 2 | Diode | D | S | OL | 2 to 2.5 V, drifting up as C2 charges |
-| 3 | Diode | D | +24 V rail | 0.5 to 0.8 V, D2 ‖ D4 (UF4007 flyback pair) forward | Same |
-| 4 | Diode | +24 V rail | D | OL | OL after a transient of about 2 s |
-| 5 | Resistance | GPIO IN terminal | G | About 100 Ω, R7 gate series | Same |
-| 6 | Resistance | G | D, then S | Both above 1 MΩ | G to D above 1 MΩ; G to S about 10 kΩ through R1 gate pulldown |
-| 7 | Resistance | GPIO IN terminal | GNDREF rail | About 10 kΩ, R1 gate pulldown | Same |
+| 9 | +24 V rail to GND* (through C2, and D1 with R2 and R9) | Resistance | +24 V rail | GND* screw (power board) | Same as baseline; drifts up as C2 charges; near 0 Ω is a short |
+| 10 | +24 V rail to GNDREF rail | Resistance | +24 V rail | GNDREF rail | Same as baseline; near 0 Ω is a short |
 
-Readings 1 and 2 reversed means DRAIN and SOURCE are swapped. Discharge C2 before and after: 1 kΩ across its terminals for 15 s, then confirm under 0.01 V. Residual charge blocks the diode-mode source and shows as a false OL on readings 2 and 4; dielectric absorption brings a little of it back after each discharge.
-
-Single-star ground: with the channel joined, confirm under 0.5 Ω from S to that channel's own GND* screw on the power board 5-pin block, and that no two channels share a screw.
-
-**Part 2 — powered check at 12 V.** A 1 kΩ 1/4 W resistor replaces the solenoid. Meter in DC volts throughout.
+**Part 3 — powered check at 12 V, all drivers at once.** A 1 kΩ 1/4 W resistor replaces the solenoid on each driver (coil terminals). Meter in DC volts throughout.
 
 | Wire | From | To |
 |---|---|---|
-| 1 | CH1 + (bench supply, 12.0 V, current limit 100 mA) | Power board 5-pin block, "Pwr Supply +24V" screw |
-| 2 | CH1 − | Power board 5-pin block, "Pwr Supply GND" screw |
-| 3 | 1 kΩ, 1/4 W | Across that channel's two coil terminals, where the JF-1039B solenoid lands. Fluke 177 out of the loop |
-| 4 | CH2 + (gate supply) through 180 Ω | That channel's GPIO IN terminal, the Blue Pill gate-out landing |
-| 5 | CH2 − | GNDREF, either point on that net |
+| 1 | 12 V supply + (12.0 V, current limit 100 mA) | Power board 5-pin block, "Pwr Supply +24V" screw |
+| 2 | 12 V supply − | Power board 5-pin block, "Pwr Supply GND" screw |
+| 3 | 1 kΩ, 1/4 W, one per driver | Across that driver's two coil terminals, where the JF-1039B solenoid lands. Fluke 177 out of the loop |
+| 4 | 5 V gate supply + through a 180 Ω resistor, one 180 Ω per driver | That driver's GPIO IN terminal, the Blue Pill gate-out landing |
+| 5 | 5 V gate supply − | GNDREF terminal block |
 
-No wire between GNDREF and GND*; the power board trace provides that tie. The 180 Ω caps a slipped-lead short when the gate supply has no current limit, and costs about 0.4 V of gate drive.
+No wire between GNDREF and GND*; the power board trace provides that tie. The 180 Ω caps a slipped-lead short when the gate supply has no current limit and costs about 0.4 V of gate drive; a shared 180 Ω would drop about 1.6 V with three gates loading it.
 
-| Step | CH1 | CH2 | Red probe | Black probe | Expected | Also |
-|---|---|---|---|---|---|---|
-| A1 | ON, inline +24 V switch closed | OFF | D | S | About 12 V | CH1 about 4 mA; fire LED D3 off |
-| A2 | ON | OFF | G | S | Under 0.1 V | R1 gate pulldown holds the gate off with the rail live |
-| B1 | ON | ON | D | S | Under 0.05 V | CH1 about 16 mA; fire LED D3 on |
-| B2 | ON | ON | G | S | Above 4.0 V | Gate drive reaches the pin through R7 gate series |
-| C | ON | OFF | D | S | About 12 V | CH1 about 4 mA; fire LED D3 off |
+| # | Test | Red probe | Black probe | 12 V | 5 V gate | Expected, each driver | Also |
+|---|---|---|---|---|---|---|---|
+| 11 | Off state: IRLZ44NPbF MOSFET drain, D1 green LED lit | D | S | ON, inline +24 V switch closed | OFF | About 12 V | 12 V supply about 4 mA total (D1 through R2 and R9 4.7 kΩ in parallel), not multiplied by the driver count; D3 fire LEDs off |
+| 12 | Off state: gate held by R1 10 kΩ gate pulldown | G | S | ON | OFF | Under 0.1 V | — |
+| 13 | On state: drain pulled low (all three gates on) | D | S | ON | ON | Under 0.05 V | 12 V supply about 40 mA (4 mA plus 12 mA through each 1 kΩ); all D3 fire LEDs on |
+| 14 | On state: gate drive through R7 100 Ω gate series resistor | G | S | ON | ON | Above 4.0 V | — |
+| 15 | Back off | D | S | ON | OFF | About 12 V | Supply back to the baseline |
 
-CH1 stays on from A1 through C; only CH2 is switched. The 4 mA baseline is the fuse-good LED D1 through R2 ‖ R9 (two 4.7 kΩ in parallel). Shut down in order: CH2 off, inline +24 V switch open, CH1 off, then discharge C2.
+Shut down in order: 5 V gate supply off, inline +24 V switch open, 12 V supply off, then discharge C2.
 
 | Symptom | Cause |
 |---|---|
-| D to S about 0.6 V at A1 or C | DRAIN and SOURCE swapped |
-| D to S stays at 12 V at B1 | Gate not reaching the GATE pin; recheck Part 1 reading 5 |
-| D to S near 0 V at A1 | Gate floating or shorted high, or a DRAIN-to-SOURCE short; recheck Part 1 readings 1, 2 and 6 |
-| CH1 above 50 mA at A1 | Short; power down |
+| D to S about 0.6 V at 11 or 15 | DRAIN and SOURCE swapped |
+| D to S stays at 12 V at 13 | Gate not reaching the GATE pin; recheck Part 1 reading 5 |
+| D to S near 0 V at 11 | Gate floating or shorted high, or a DRAIN-to-SOURCE short; recheck Part 1 readings 1, 2 and 6a |
+| 12 V supply above 50 mA at 11 | Short; power down |
+| G to S open (OL) at Part 1 reading 6b with the driver joined | Open R1 joint, GNDREF link or GND* home-run |
 
-**Results**
+**Part 4 — cross-channel isolation (all three drivers joined, 1 kΩ on each coil position, 12 V on).** Connect the 5 V gate supply (through 180 Ω) to one driver X at a time: X = 1, 2, 3.
 
-| Channel | Date | Part 1 | A1 | A2 | B1 | B2 | C | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| 1 (PA8) | 2026-12-19 | All 7 readings pass | 12 V | 0 V | 0 V | 4.5 V | 12 V | Pass |
-| 2 (PA9) | — | — | — | — | — | — | — | Channel not built |
-| 3 (PA10) | — | — | — | — | — | — | — | Channel not built |
+| # | Test | Red probe | Black probe | Expected |
+|---|---|---|---|---|
+| 16 | Driver X drain pulled low | D of X | S of X | Under 0.05 V |
+| 17 | Other drivers' drains stay off | D of each other driver | S of that driver | About 12 V |
+| 18 | Other drivers' gates held off by R1 | G of each other driver | S of that driver | Under 0.1 V |
+| — | 12 V supply current | — | — | About 16 mA (baseline plus 12 mA through the 1 kΩ of driver X) |
+| — | D3 fire LEDs | — | — | Only driver X lit |
 
-Channel 1 gate supply was 5 V through 180 Ω, so B2 read 4.5 V. Gate drive at the Blue Pill's 3.3 V is confirmed separately by build order step 2.
+**Results (2026-12-21, Scott; Fluke 177 lead resistance 0.2 Ω)**
+
+| Test | Result | Verdict |
+|---|---|---|
+| Part 1, readings 1 to 3, drivers 1 to 3 | Reported in range | Pass |
+| Part 1, readings 5 and 7 | Not recorded | — |
+| Part 1, reading 4 | OL on all three drivers (coil terminals open) | Pass |
+| Part 1, reading 6a | 2.8 MΩ | Pass |
+| Part 1, reading 6b, all three joined | About 10 kΩ | Pass, after a cold solder joint on driver 1 R1 (first read 30 MΩ, then OL) was reflowed |
+| Part 1, reading 8, drivers 1 to 3 | 0.1, 0.2 and 0 Ω (meter reading, lead resistance 0.2 Ω) | Pass |
+| Part 2, readings 9 and 10 | OL and OL; baseline | Pass |
+| Part 3, reading 11 and 12 | 12 V and 0 V | Pass |
+| Part 3, readings 13 and 14 | 0 V and 4.5 V; all D3 fire LEDs on; supply 40 mA | Pass |
+| Part 3, supply with gates off | 3 mA | Baseline |
+| Part 3, reading 15 | 11.99 V | Pass |
+| Part 4, driver 1 on | 16: 0 V; 17: 11.99 V; 18: 0 V; 15 mA; only driver 1 lit | Pass |
+| Part 4, driver 2 on | 16: 0.03 V; 17: 12 V; 18: 0 V; 15 mA; only driver 2 lit | Pass |
+| Part 4, driver 3 on | 16: 0 V; 17: 12 V; 18: 0 V; 15 mA; only driver 3 lit | Pass |
+
+Driver 1 passed an earlier version of Parts 1 and 2 on 2026-12-19; the 2026-12-21 run supersedes it. The 5 V gate supply drove each gate through 180 Ω, so reading 14 read 4.5 V. Gate drive at the Blue Pill's 3.3 V is measured in build order step 2.
 
 ### OPP PWM pattern (replicated by the test firmware)
 
@@ -137,7 +166,7 @@ Three configurations, one data tab each, three recorded runs each. Config 1 also
 |---|---|---|---|
 | 1 — flipper (single solenoid) | 1 | Minimum fire step search; minimum hold step search; min hold; nominal hold; full-power fire | Hold current (start and at 60 s), fire current |
 | 2 — two solenoids | 2 | Low PWM; mid PWM; full power | Total (CL800) and per-solenoid (Fluke) current |
-| 3 — three solenoids | 3 | Low PWM; mid PWM; full power | Total (CL800) and per-solenoid current; Run 3 = worst case |
+| 3 — three solenoids | 3 | Low PWM; mid PWM; full power | Total (CL800) and per-solenoid current; Run 3 = worst case tested (3 coils); design worst case is 4 coils (Fuse selection, task 1a) |
 
 **Flipper hold (config 1):** neither MPF nor OPP imposes a maximum flipper-hold duration — the coil holds at its PWM hold power for as long as the button is active (ball trapping requires an indefinite hold). The hold is set to the minimum reliable PWM (lowest current). Because the fixed-voltage PWM drive is self-limiting (as the coil warms, resistance rises and current falls), the hold current settles to equilibrium and cannot run away. Each hold run is held **60 s** (≥ 5× an expected game-play trap); if the current stabilizes within the run, that value bounds indefinite hold. A qualitative heat check (physical touch and IR thermometer) is recorded; a formal thermal test is added only if the heat check looks questionable.
 
@@ -151,16 +180,17 @@ Selected analytically from the measured currents and the **official Littelfuse 2
 
 | Side | Current | Source |
 |---|---|---|
-| Pass (must survive) | Worst-case simultaneous fire pulse | Config 3, Run 3 (3 coils) |
+| Pass (must survive) | Worst-case simultaneous fire pulse. Design worst case is 4 coils (3 flipper coils plus 1 ball-struck coil, multiball); the rig fires 3 coils and the 4-coil current is derived per task 1a | Config 3, Run 3 (3 coils), extended to 4 coils |
 | Trip (must open) | One stuck-on coil, continuous | Config 1, Run 3 (single coil, ≈4.5 A) |
 
 Official 218 nominal melting I²t (A²·s): 1.25 A = 12.65, 1.6 A = 23.35, 2 A = 14.45, 2.5 A = 23.25, 3.15 A = 38.15 (datasheet table is non-monotonic between 1.6 A and 2 A as published; voltage rating 250 VAC; no DC rating published). A time-lag fuse is guaranteed to open only at ≥ 210% of rating (120 s max) and guaranteed not to open below 150%.
 
-**Rating deferred.** The final bank-fuse rating is set once the solenoid firing data (Config 1 and Config 3) is in hand. Working estimate 1.25 A: opens on one stuck coil (4.5 A = 362%) and passes three coils once the fire pulse is bounded (≤ ~30 ms fire, 20% life-derate against the official I²t). Not finalized.
+**Rating deferred.** The final bank-fuse rating is set once the solenoid firing data (Config 1 and Config 3) is in hand. Working estimate 1.25 A: opens on one stuck coil (4.5 A = 362%) and passes three coils once the fire pulse is bounded (≤ ~30 ms fire, 20% life-derate against the official I²t); re-evaluate for four coils per task 1a. Not finalized.
 
 **Analytic tasks (recorded in this card):**
 
-1. From Config 3 Run 3, record the worst-case total current; use a fire pulse width of 30 ms (`fire_ms`, not `read_ms`) and compute the per-event I²t.
+1a. Check that the Config 1, 2 and 3 total currents scale linearly with coil count and that the supply voltage holds near 24 V. If so, compute the 4-coil design worst case as 4 times the Config 3 per-solenoid current and use it in task 1; if not, record that the 4-coil case cannot be derived from this rig.
+1. From Config 3 Run 3 (extended to 4 coils per task 1a), record the worst-case total current; use a fire pulse width of 30 ms (`fire_ms`, not `read_ms`) and compute the per-event I²t.
 2. From Config 1 Run 3, record the single-coil stuck current (trip basis).
 3. Select the slow-blow rating that passes task 1 (≤ 20% of the official melting I²t per event) and opens on task 2 (≥ 210% of rating). Record the selected rating and part number.
 4. If no single rating meets both, the design falls back to rail-current detection or a firmware max-on timer (Electrical Master, D44). This applies to the machine, not to this test firmware.
@@ -180,7 +210,7 @@ Confirms with bench data that the selected rating actually opens on a stuck-on c
 | Side | Requirement |
 |---|---|
 | Trip (safety) | Each fuse opens at the stuck-coil current (~4.6 A) within the **safe time-to-open** |
-| Survive | With the same rating, real worst-case normal duty (Config 3, 3-coil 30 ms pulses at max rate, sustained) does not open the fuse |
+| Survive | With the same rating, real worst-case normal duty (Config 3, 3-coil 30 ms pulses at max rate, sustained; 4-coil case per task 1a) does not open the fuse |
 
 **Safe time-to-open:** specified once testing is complete (basis: how long a stuck JF-1039B coil at 24 V remains below a fire/damage risk). TBD.
 
@@ -240,9 +270,9 @@ Confirms with bench data that the selected rating actually opens on a stuck-on c
 | Step | Pass before continuing |
 |---|---|
 | 0 Host tools | Python `pyserial` and `openpyxl` available on the Air |
-| 0a Driver channels | Each built channel passes Driver channel verification, Parts 1 and 2, before the Blue Pill connects |
+| 0a Perf board | The power board and each driver board pass Driver channel verification, Parts 1 to 4, before the Blue Pill connects (passed 2026-12-21) |
 | 1 USB serial only | `ver` answers over USB-C (tester unplugs, plugs and presses RESET to load) |
-| 2 Outputs, 24 V off, logic ground connected | Driver board LEDs follow `read fire`; stop and RESET turn them off |
+| 2 Outputs, 24 V off, logic ground connected | Driver board LEDs follow `read fire`; stop and RESET turn them off; G to S per driver measured with the Blue Pill driving (about 3.3 V; record) |
 | 3 All commands and host script | Every command and range check answers as above |
 
 ## Test procedure
@@ -347,7 +377,7 @@ Record in [test_data_log.xlsx](test_data_log.xlsx). Tables below mirror the work
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 Low PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | 2 Mid PWM |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 3 Full power |  |  |  |  |  | worst case → objective 3 |  |  |  |  |  |  |  |
+| 3 Full power |  |  |  |  |  | worst case tested (3 coils) → objective 3; design worst case 4 coils (task 1a) |  |  |  |  |  |  |  |
 
 ## Supersedes
 
