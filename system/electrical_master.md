@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261221-01 · **Date:** 2026-12-21
+**Revision:** 20261223-01 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -307,7 +307,7 @@ DP-23 Monitor menu joystick and the cabinet buttons DP-12 Game setup/start butto
 
 ## Power budget
 
-Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors source the brief coil fire pulse, so the DP-29 24 V coil supply is sized to the gameplay average, not the peak. Coil current is a coil-only upper bound from the JF-1039B DC resistance (5.2 to 5.4 ohm), cross-checked by a direct-to-supply measurement of 1.5 A at 8 V (one coil, no driver in circuit; drop-target single-blade solenoid test). At 24 V that is 24 / 5.3 ohm = about 4.5 A per coil. The actual in-circuit fire current is lower: the series MOSFET RDS(on), the CobraPin surge thermistor TH1 (near 1.5 ohm cold at the start of a pulse) and the wiring add series resistance. No through-driver coil current is measured yet; the test_solenoid_current run (MOSFET driver, as in the final machine) fills the Bench columns.
+Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors and the DP-29 24 V coil supply share the brief coil fire pulse, so the supply is not sized to the full peak. Coil current is a coil-only upper bound from the JF-1039B DC resistance (5.2 to 5.4 ohm), cross-checked by a direct-to-supply measurement of 1.5 A at 8 V (one coil, no driver in circuit; drop-target single-blade solenoid test). At 24 V that is 24 / 5.3 ohm = about 4.5 A per coil. The actual in-circuit fire current is lower: the series MOSFET RDS(on), the CobraPin surge thermistor TH1 (near 1.5 ohm cold at the start of a pulse) and the wiring add series resistance. No through-driver coil current is measured yet; the test_solenoid_current run (MOSFET driver, as in the final machine) fills the Bench columns.
 
 ### 5 V rail (DP-30 5 V supply)
 
@@ -348,8 +348,8 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 
 | Case | 24 V current (Est) | Basis |
 |---|---|---|
-| Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A + DC-04C, right fires DC-04B). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04C to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
-| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. The coil test rig fires 3 coils; the 4-coil current is derived from its data (solenoid current test card, Fuse selection task 1a). |
+| Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A upper-left + DC-04B lower-left, right fires DC-04C lower-right). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04A to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
+| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the measured one-coil current ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
 | Gameplay average (supply sizing) | 3 to 5 A | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
 
 ### Rail summary
@@ -359,7 +359,7 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 | 5 V | 6.43 | — | 6.43 | 6.43 | DP-30 5 V | 10 | 64% |
 | 24 V | 0.137 | 3 to 5 | 3 to 5 | 13.5 single-ball / 18 multiball, design worst case (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
 
-Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is sourced by the CobraPin bulk capacitors, not the supply.
+Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is shared by the CobraPin bulk capacitors and the supply.
 
 ### Separately powered (not on DP-29 or DP-30)
 
@@ -384,7 +384,7 @@ DP-28A CobraPin controller and DP-28B SweetLED expansion appear as line items on
 | Board element | Note |
 |---|---|
 | MOSFET conduction loss | Series loss within the coil current, about I-squared times RDS(on): about 0.45 W per coil output at the 4.5 A coil-only upper bound (IRLZ44N RDS(on) about 0.022 ohm, about 0.1 V drop); in-circuit current and loss are lower. Not an added supply draw; heat sinking is thermal margin for continuous, stuck-on and PWM-switching conditions |
-| Bulk capacitors (2 x 10,000 uF) | Energy storage, not a steady draw; see inrush below. They also source the coil fire peaks (the cap-buffered peak rows) |
+| Bulk capacitors (2 x 10,000 uF) | Energy storage, not a steady draw; see inrush below. They share the coil fire peaks with the supply (the cap-buffered peak rows) |
 | On-board flyback diodes | Conduct only at coil turn-off; no steady draw |
 | Light group 3 LEDs (DP-28B SweetLED NeoPixel output) | 5 V lighting rail, included in the 103-LED total; SweetLED J7 carries data and ground only, LED chain power is supplied separately |
 

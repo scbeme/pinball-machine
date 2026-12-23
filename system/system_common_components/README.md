@@ -1,6 +1,6 @@
 # System common components
 
-**Revision:** 20261215-01 · **Date:** 2026-12-15
+**Revision:** 20261223-01 · **Date:** 2026-12-23
 
 **Rule:** A part used by two or more device groups is specified once, here. Device READMEs link to it and do not copy it.
 
@@ -22,8 +22,9 @@
 | Test card | Subject |
 |---|---|
 | [test_jf1039b_plunger_spring.md](tests/test_jf1039b_plunger_spring.md) | JF-1039B plunger return spring force vs shaft position |
-| [test_solenoid_current.md](tests/test_solenoid_current.md) | Solenoid current test (JF-1039B bench rig; fuse selection, PWM range, worst-case current) |
-| [test_data_log.xlsx](tests/test_data_log.xlsx) | Solenoid current test data log (1/2/3-solenoid configs) |
+| [test_solenoid_current.md](tests/test_solenoid_current.md) | Solenoid current and PWM test (JF-1039B bench rig) |
+| [test_coil_bank_fuse.md](tests/test_coil_bank_fuse.md) | Coil bank fuse test (CobraPin F1 to F3) |
+| [test_data_log.xlsx](tests/test_data_log.xlsx) | Solenoid current and PWM test data log |
 | [test_1173n21_modulus.md](tests/test_1173n21_modulus.md) | 1173N21 O-ring Young's modulus |
 | [test_1173n223_resilience.md](tests/test_1173n223_resilience.md) | 1173N223 O-ring resilience |
 | [test_rubber_band_single_strand.md](tests/test_rubber_band_single_strand.md) | Rubber band single strand, force vs stretch |

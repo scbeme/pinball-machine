@@ -1,6 +1,6 @@
 # Test firmware code
 
-**Revision:** 20261218-01 · **Date:** 2026-12-18
+**Revision:** 20261223-01 · **Date:** 2026-12-23
 
 Single home for Blue Pill bench **test firmware source** and its host scripts (github_workflow section 10, Location exception). Test cards, bench-circuit SVGs, build photos and `test_data_log.xlsx` stay in their owning `tests/` folders and link here.
 
@@ -8,8 +8,8 @@ Single home for Blue Pill bench **test firmware source** and its host scripts (g
 
 | File | Purpose | Owning test card | Status |
 |---|---|---|---|
-| `test_solenoid_current_main.c` | Solenoid characterization firmware: USB serial command channel, three coil outputs, OPP PWM fire / hold / read | [Solenoid current test](../system_common_components/tests/test_solenoid_current.md) | Written 2026-12-18; compiled, replication gate passed, independently audited. Not run on hardware |
-| `test_solenoid_current_host.py` | Host script: serial, command/reply log, writes answers into a copy of the data workbook | Same | Written 2026-12-18; tested offline only. Not run on the real port |
+| `test_solenoid_current_main.c` | Solenoid characterization firmware: USB serial command channel, three coil outputs, OPP PWM fire / hold / read | [Solenoid current test](../system_common_components/tests/test_solenoid_current.md) | Written 2026-12-18; compiled, replication gate passed, independently audited. Run on hardware 2026-12-23, 24 V off: all commands and outputs pass |
+| `test_solenoid_current_host.py` | Host script: serial, command/reply log, writes answers into a copy of the data workbook | Same | Written 2026-12-18; run on the real port 2026-12-23, all checks pass |
 | `device_functional_test_main.c` | Multi-module device functional test firmware: shared core plus one module per device, module selected over USB serial. First module is the WS2812B lights module | Per device test card | Not written (future) |
 
 ## Two firmwares, not one
