@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-02
+**Revision:** 20261227-03
 
-**Supersedes:** 20261227-01
+**Supersedes:** 20261227-02
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DP-28A CobraPin Pinball Controller, bank fuses F1, F2 and F3 |
 | Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Not run |
+| Status | Run 2026-12-27; results accepted at this stage; re-verification required on the machine prototype |
 
 ## Maximum current scenarios
 
@@ -84,8 +84,14 @@ The bench supply in constant current takes the place of the stuck coil.
 
 | Test | Requirement | Result | Pass / Fail |
 |---|---|---|---|
-| 1. 2 coils, 10 pulses of 130 ms | Fuse does not open | | |
-| 2. Same fuse, time to open | 4 s or less, stays open, glass intact | | |
+| 1. 2 coils, 10 pulses of 130 ms | Fuse does not open | Fuse did not open; D1 lit and both solenoids pulled on all 10 | Pass |
+| 2. Same fuse, time to open | 4 s or less, stays open, glass intact | About 5.4 s (from video); fuse verified open | Over the 4 s limit; accepted at this stage (Scott) |
+
+Test 2 time: from the supply output switching on (heard on the video) to the fuse glow starting to fade.
+
+## Re-verification required
+
+The fuse test must be re-verified once the machine prototype is operational, using the actual power supply and CobraPin boards.
 
 ## If a discrepancy occurs
 
