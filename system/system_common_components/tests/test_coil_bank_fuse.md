@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261223-03
+**Revision:** 20261227-01
 
-**Supersedes:** 20261223-02
+**Supersedes:** 20261223-03
 
 ## Header
 
@@ -10,130 +10,97 @@
 |---|---|
 | Test ID / name | Coil bank fuse test |
 | Device ID and name | DP-28A CobraPin Pinball Controller, bank fuses F1, F2 and F3 |
-| Date | 2026-12-23 |
+| Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Not run. Runs after the [Solenoid current and PWM test](test_solenoid_current.md) |
+| Status | Not run |
 
-## Objective
+## Maximum current scenarios
 
-| Test | Objective |
+The fuse must accommodate both.
+
+| Item | 1. Normal play maximum | 2. Single coil failure maximum |
+|---|---|---|
+| Coils | 4 firing together | 1 stuck on |
+| Voltage | 24 V, full power | 24 V, full power |
+| Duration | One 32 ms fire pulse | Continuous until the fuse opens |
+| Current | 16.99 A (4 × 4.247 A) | 4.247 A cold, about 3.8 A warm (estimate) |
+| Fuse requirement | Does not open | Opens in 4 s or less |
+
+Fire pulse time is a per-coil software setting and is not yet fixed. Reduced fire power (PWM) may lower scenario 1 on the finished machine.
+
+## Fuse under test
+
+**T1.6AL250V** slow-blow, 5×20 mm (BOJACK kit). **One fuse**: it runs test 1, cools for 5 minutes, then is blown in test 2.
+
+Bench supply for both tests: 30 V / 15 A.
+
+## Test 1 — Normal play maximum (fuse survives)
+
+3 coils for 70 ms heat the fuse at least as much as 4 coils for 32 ms (calculated equal at 57 ms).
+
+| Item | Setting |
 |---|---|
-| 1. Worst-case play | The slow-blow bank fuse survives normal play |
-| 2. Stuck coil | The fuse opens on one stuck-on coil |
-| 3. Littelfuse comparison | The BOJACK fuse opens within the Littelfuse 218 time limits (IEC 60127-2 Sheet 3) |
+| Bench supply | 24.0 V, current limit 15 A, OCP off |
+| Solenoids | 3 × JF-1039B, return spring and C-clip fitted, mounted as in the [Solenoid current and PWM test](test_solenoid_current.md) |
+| Fuse under test | F1 holder |
+| Blue Pill | Solenoid test firmware, USB-C to the MacBook Air |
+| Meters | None |
+| Safety | Eye protection |
 
-## Worst cases
-
-| Case | Coils | On one fuse |
+| # | From (supply off, USB unplugged) | To |
 |---|---|---|
-| Worst-case play: left flipper button, right flipper button and a pop bumper together | 4: DC-04A upper-left, DC-04B lower-left and DC-04C lower-right Flipper assembly coils, one DC-01 Pop bumpers coil | 3 on CobraPin F1 (DC-04A, DC-04C, DC-01); 1 on CobraPin F2 (DC-04B) |
-| Fault | One coil stuck fully on | 1 |
-
-## Fuses to test
-
-BOJACK 5×20 mm slow-blow glass fuse kit, 5 pieces per rating. I1 = one-coil current at 24 V from Test A of the solenoid card.
-
-| Order | Fuse marking | Use | Condition |
-|---|---|---|---|
-| 1 | **T1.6AL250V** | Test first. Uses 4 pieces: the Test 1 fuse is reused as the first Test 2 fuse | I1 at least 3.4 A |
-| 2 | T2AL250V | Only if 1.6 A opens in Test 1 | I1 at least 4.2 A |
-| 3 | T1.25AL250V | Only if 1.6 A takes longer than 4 s in Test 2 | — |
-
-Condition: a time-lag (T) fuse must open at 210 % of its rating, so I1 must be at least 2.1 × the rating. A replacement rating must pass Tests 1 and 2.
-
-## Equipment
-
-| Item | Test 1 | Tests 2 and 3 |
-|---|---|---|
-| Bench supply, Jesverty SPS-3010X, 30 V / 10 A, OCP function off | 24.0 V, limit 6 A | 24.0 V, limit = test current (constant current) |
-| Fuse under test | F1 holder | F1 holder |
-| Solenoid JF-1039B, Fluke 177 | As in the solenoid card | Disconnected |
-| Blue Pill | Solenoid test firmware, USB-C to the MacBook Air | USB unplugged |
-| Klein CL800 | — | DC amps, zeroed, clamped around the CL800 test loop |
-| Phone | — | Video showing the fuse glass and the supply display together |
-| Safety | Eye protection | Eye protection |
-
-## Test 1 — Worst-case play (fuse must survive)
-
-**Setup:** same wiring as the [Solenoid current and PWM test](test_solenoid_current.md), with the fuse under test in F1 in place of the 4 A fuse.
-
-One 290 ms pulse through one coil heats the fuse about as much as 3 coils firing together for 32 ms.
+| 1 | Supply + through the inline ON-OFF switch | Power board, "Pwr Supply +24V" screw |
+| 2 | Supply − | Power board, "Pwr Supply GND" screw |
+| 3 | Each solenoid, lead 1 | Its driver's +24 V screw (bottom of the 3-position block), drivers 1, 2 and 3 |
+| 4 | Each solenoid, lead 2 | Its driver's coil screw (middle) |
+| 5 | Blue Pill A8, A9, A10 | GPIO IN screw of drivers 1, 2, 3 |
+| 6 | Blue Pill G | Power board, GNDREF screw |
 
 | Step | Action |
 |---|---|
-| 1 | Supply off. New T1.6 A fuse in F1 |
+| 1 | New fuse in F1. Plug in USB-C, press RESET, upload the firmware |
 | 2 | Inline switch ON, supply output on. D1 green LED lights |
-| 3 | Send 10 pulses, 10 s apart: `coils` 1, `fire_step` 32, `read_ms` 290, command `read fire` |
-| 4 | Pass: D1 stays lit after all 10. Keep this fuse for Test 2 |
+| 3 | Send 10 pulses, 10 s apart: `coils` 3, `fire_step` 32, `read_ms` 70, command `read fire` |
+| 4 | Pass: D1 stays lit after all 10, and all 3 solenoids pull on each pulse |
 
-## Tests 2 and 3 — Constant current through the fuse
+## Test 2 — Single coil failure maximum (fuse opens)
 
-The supply takes the place of the stuck coil. The fuse responds only to current, so no coil is needed.
+The bench supply in constant current takes the place of the stuck coil.
 
-![Setup for Tests 2 and 3](test_coil_bank_fuse_setup.png)
+**Setup:** supply 24.0 V, constant current 3.8 A, OCP off. Solenoid and USB disconnected. Phone video showing the fuse glass and the supply display. Eye protection.
 
-### Connections (supply off, USB unplugged)
-
-| # | From | To |
-|---|---|---|
-| 1 | Supply + through the inline ON-OFF switch (unchanged) | Power board, "Pwr Supply +24V" screw |
-| 2 | Supply −, **moved** from the "Pwr Supply GND" screw | Driver 1, +24 V screw (bottom of the 3-position block), in place of the Fluke 177 lead |
-
-Disconnect the solenoid and Fluke 177. Nothing is connected to the "Pwr Supply GND" screw. Current flows only through F1 and the CL800 test loop.
-
-### Test currents (1.6 A fuse)
-
-| Test | Current | % of rating | Littelfuse 218 opening time | Fuses |
-|---|---|---|---|---|
-| 2. Stuck coil | 4.40 A | 275 % | 0.6 to 10 s | 3 |
-| 3. Littelfuse comparison | 6.40 A | 400 % | 0.15 to 3 s | 1 |
-
-4.40 A stands for a stuck coil when I1 is 4.4 to 4.9 A. Outside that range, stop and set the Test 2 current again. For another fuse rating, Test 2 stays at 4.40 A and Test 3 is not run.
-
-### Procedure
+![Setup for Test 2](test_coil_bank_fuse_setup.png)
 
 | Step | Action |
 |---|---|
-| 1 | Set the current: disconnect both supply leads from the rig and clip them together. Set 24.0 V, output on, adjust to the test current, output off. Reconnect |
-| 2 | Fit the fuse. Inline switch ON, supply output still off |
-| 3 | Start the video, then supply output on. Read the CL800 |
-| 4 | The fuse opens: current drops to 0 and the display rises to 24 V. **If it has not opened after 10 s, supply output off** |
-| 5 | Supply output off, inline switch OFF. Time to open = output on to current 0, from the video |
-| 6 | Next fuse. No cooling wait |
-
-First Test 2 fuse: the fuse that survived Test 1, cooled for 5 minutes.
+| 1 | Supply leads off the rig and clipped together: set 3.8 A, output off |
+| 2 | Supply + (through the inline switch) to "Pwr Supply +24V". Supply − to driver 1 **+24 V** screw (bottom) |
+| 3 | The test 1 fuse, cooled 5 minutes, in F1. Inline switch ON. Start video. Supply output on |
+| 4 | Output off when the fuse opens, or after 10 s. Read the time from the video |
 
 ## Results
 
 | Test | Requirement | Result | Pass / Fail |
 |---|---|---|---|
-| Fuse rating tested | — | | — |
-| 1 Worst-case play, 10 pulses | Fuse does not open | | |
-| 2 Stuck coil, fuse 1 (from Test 1): current / time | 4 s or less | | |
-| 2 Stuck coil, fuse 2: current / time | 4 s or less | | |
-| 2 Stuck coil, fuse 3: current / time | 4 s or less | | |
-| 3 Comparison at 275 %: the 3 times from Test 2 | 0.6 to 10 s | | |
-| 3 Comparison at 400 %: current / time | 0.15 to 3 s | | |
+| 1. 3 coils, 10 pulses of 70 ms | Fuse does not open | | |
+| 2. Same fuse, time to open | 4 s or less, stays open, glass intact | | |
 
-A time under 0.6 s in Test 2 is safe, but does not match the Littelfuse limits. The 4 s limit is 5 s, the estimated safe time for a stuck coil, less a margin because a real coil's current falls as it heats.
+## If a discrepancy occurs
+
+Stop and report. Additional tests are decided then.
+
+| Discrepancy |
+|---|
+| Fuse opens in test 1, or a solenoid does not pull |
+| Fuse takes longer than 4 s in test 2, or does not open within 10 s |
+| Fuse does not stay open, glass cracks, or the arc continues |
 
 ## Limits of this test
 
 | Item | Note |
 |---|---|
-| Comparison | Shows whether the BOJACK fuses open within the Littelfuse time limits at two currents. It is not an IEC 60127-2 compliance test and does not measure melting I²t |
+| Fuse life | 10 pulses do not prove life. By Littelfuse 218 figures, scenario 1 at full power uses 40 % of the melting value: under 1,000 firings |
+| Sample size | One fuse; fuse-to-fuse variation is not measured |
+| Fuse brand | Results apply to BOJACK T1.6A only |
+| 4 s limit | Estimated 5 s safe stuck-coil time, less a margin |
 | Hard short | Not tested |
-| Brand | Results apply to BOJACK fuses of the tested rating. Another brand is retested |
-
-## Deviations from the final design
-
-| Item | Rig | Final design | Reason |
-|---|---|---|---|
-| Play test pulse | One coil for 290 ms | 3 coils for 32 ms | Same fuse heating (approximate) with one solenoid |
-| Stuck coil | Supply in constant current | JF-1039B coil | No risk to a solenoid; steady current |
-| Fuse holder | Power board F1 | CobraPin F1–F3 holders | Rig |
-| Fuse | BOJACK, marked 250 V, no DC rating | DC-rated part not selected | On hand |
-
-## Supersedes
-
-- 20261223-02 (Test 2 used a solenoid and a jumper; comparison test added).
