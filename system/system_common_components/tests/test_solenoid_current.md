@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current and PWM Test (JF-1039B Bench Rig)
 
-**Revision:** 20261227-01
+**Revision:** 20261227-02
 
-**Supersedes:** 20261223-01
+**Supersedes:** 20261227-01
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
 | Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Test A and Test B run 2026-12-27; all pass/fail tests passed. Driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23 |
+| Status | Test A and Test B run 2026-12-27; all pass/fail tests passed. Test C not run. Driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23 |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx): Setup tab and 1 Solenoid tab. The 2 Solenoids and 3 Solenoids tabs are not used |
 | Step 0 | Upload this test's firmware before every test session ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure), with the solenoid supply off |
 
@@ -22,12 +22,13 @@
 |---|---|
 | A. Current | Full-on current of one JF-1039B solenoid at 24 V. Totals for more coils are calculated by multiplying |
 | B. PWM settings | Minimum and optimum fire and hold steps that reliably seat and hold the plunger |
+| C. Hold endurance | Steady-state coil temperature with one solenoid held at the optimum hold step at 24 V, and the time to reach it |
 
 The fuse rating and blow test are in the [Coil bank fuse test](test_coil_bank_fuse.md), which uses the results of this card.
 
 ## Hardware setup
 
-One solenoid on driver 1. Same wiring for Test A and Test B; only the supply setting changes.
+One solenoid on driver 1. Same wiring for Tests A, B and C; only the supply setting changes.
 
 ![Coil test rig wiring](test_solenoid_current_rig_interconnect.png)
 
@@ -127,6 +128,100 @@ Claude Code on the MacBook Air runs the test and prompts the tester in real time
 | Touch check | Normal · Too hot to touch · Note |
 | Voltage, current | Typed number |
 
+## Test C — Hold endurance (24 V)
+
+A DC-04 Flipper assembly coil holds for as long as the player holds the button, and the bank fuse does not clear a coil left on at hold level. This test finds the steady-state coil temperature at hold and the time to reach it, which sets whether a firmware maximum hold time is needed for thermal reasons and what its value must be.
+
+**Wiring:** unchanged from Tests A and B. The Fluke 177 stays in series on DC amps for the whole test; nothing is rewired. The drawing below is the Test A and Test B rig drawing marked for this test.
+
+![Test C hold endurance wiring](test_solenoid_current_hold_endurance_wiring.png)
+
+**Winding temperature method:** coil resistance comes from a 1 s full-on read before and after the hold, not from an ohmmeter, so no lead is moved and the hot reading can be taken within seconds of stopping. R = supply voltage / Fluke MIN MAX (MAX) current, the same method as run A2.
+
+| Step | Action |
+|---|---|
+| C1 | Coil cold, not fired for 10 minutes. Record the room temperature |
+| C2 | `read fire`, `fire_step` 32, `read_ms` 1000. Record current (Fluke MAX) and supply voltage: the cold reading |
+| C3 | Start the hold at once: `fire` with `fire_step` 15, `fire_ms` 32, `hold_step` 3, `hold_ms` 60000, `count` 10, `refire_ms` 1000. Start the stopwatch when the command is sent |
+| C4 | Claude Code sends the same command twice more, each as the previous run reports DONE: about 30.5 minutes in all |
+| C5 | Record the current at the stopwatch times in the data collection table |
+| C6 | Stop when the current changes by 0.003 A or less between two consecutive 5-minute readings, at 30:00, or at once on any smell or discoloration |
+| C7 | Within 10 s of stopping: `read fire`, `fire_step` 32, `read_ms` 1000. Record current and supply voltage: the hot reading |
+| C8 | Touch check; check for smell and discoloration; confirm the coil still fires normally |
+
+**Reading the meter.** Each repeat is 32 ms fire, 60 s hold, then 1 s off, about 61 s in all. If the display reads zero or is jumping at a reading time, wait 2 to 3 seconds and read; there is no need to track the repeats. At 0.668 A the meter uses the 6.000 A range, resolution 0.001 A. If the display shows two decimals instead of three, press RANGE.
+
+### Data collection (Test C)
+
+Before the run:
+
+| Item | Value |
+|---|---|
+| Room temperature (°C) | |
+| Coil not fired in the last 10 minutes | yes / no |
+| Supply voltage set (V) | 24.0 |
+| C2 cold reading: current (A) / supply (V) | |
+
+During the run, `hold_step` 3, stopwatch started at the C3 command:
+
+| # | Stopwatch | Current (A) | Supply (V) | Note |
+|---|---|---|---|---|
+| 1 | 0:30 | | | |
+| 2 | 1:30 | | | |
+| 3 | 2:30 | | | |
+| 4 | 3:30 | | | |
+| 5 | 4:30 | | | |
+| 6 | 5:30 | | | |
+| 7 | 7:30 | | | |
+| 8 | 10:00 | | | |
+| 9 | 12:30 | | | |
+| 10 | 15:00 | | | |
+| 11 | 20:00 | | | |
+| 12 | 25:00 | | | |
+| 13 | 30:00 | | | |
+
+If the current is still falling at 30:00, run a fourth command and continue at 35:00 and 40:00.
+
+At stop:
+
+| Item | Value |
+|---|---|
+| Stop time (stopwatch) | |
+| C7 hot reading: current (A) / supply (V) | |
+| Touch check | Normal / Too hot to touch |
+| Smell | none / slight / strong |
+| Discoloration | none / yes |
+| Coil fires normally afterwards | yes / no |
+
+**Winding temperature**
+
+- R_cold = V_cold / I_cold, R_hot = V_hot / I_hot
+- Rise = (R_hot / R_cold − 1) × (234.5 + room temperature)
+- Coil temperature in the machine = rise + 40 °C assumed cabinet ambient
+
+### Pass criteria (Test C)
+
+| Item | Criterion |
+|---|---|
+| Steady state | The current levels off within the run. Still falling at 30:00 is a fail |
+| Temperature | Rise + 40 °C at or below 90 °C |
+| Condition | No smell, no discoloration; the coil fires normally afterwards |
+
+The 40 °C allowance is for a closed cabinet, so a bench result at room temperature is not read as the machine temperature. The 90 °C limit leaves margin against typical Class B magnet wire at 130 °C and against the average winding figure understating the hot spot. The JF-1039B has no manufacturer datasheet and is a 12 V-rated coil driven at 24 V, so there is no published continuous-duty rating to check against.
+
+### What the result decides
+
+| Outcome | Consequence |
+|---|---|
+| Levels off within the limit | No thermal reason for a firmware maximum hold time. The firmware timer then guards only a stuck full-on output, which the T1.6A bank fuse already clears in about 5.7 s |
+| Exceeds the limit at time T | The firmware maximum hold time is set below T, and must still be longer than a player cradling the ball |
+
+### Limitations (Test C)
+
+- One solenoid with its return spring and no mechanism. A mechanism adds load but not hold current, which is set by the PWM duty and the coil resistance.
+- The C2 cold read puts about 96 J into the coil, worth roughly 2 °C, so the measured rise is slightly understated.
+- Readings are logged by Claude Code in the session folder and transcribed into the Results table. The data log workbook has no endurance tab.
+
 ## Results
 
 | Test | Requirement | Result | Pass / Fail |
@@ -141,6 +236,8 @@ Claude Code on the MacBook Air runs the test and prompts the tester in real time
 | B6 Confirm hold at optimum, 60 s | Seated for 60 s | Held 60 s | Pass |
 | B6 Hold current, start / 60 s | Does not rise | 0.668 A / 0.666 A | Pass |
 | B6 Touch check after 60 s | Not too hot to touch | Normal | Pass |
+| C Hold endurance, steady-state temperature | Rise + 40 °C at or below 90 °C | Not run | — |
+| C Time to steady state | Levels off within 30 minutes | Not run | — |
 
 ### PWM settings
 
@@ -352,6 +449,7 @@ Driver 1 passed an earlier version of Parts 1 and 2 on 2026-12-19; the 2026-12-2
 
 ## Supersedes
 
+- 20261227-01 (Test C hold endurance added: objective, procedure, data collection table, pass criteria; wiring unchanged from Tests A and B).
 - 20261223-01 (Test A at 24 V with Fluke MIN MAX in place of 12 V scaled; return spring and C-clip fitted; CL800 not used; results added).
 - 20261221-01 (reduced to one solenoid: Test A Current and Test B PWM settings; 2- and 3-solenoid runs removed; fuse selection and blow test moved to test_coil_bank_fuse.md; hardware setup added; build order steps 1 to 3 results added).
 - 20261218-01 (Driver channel verification section added, with the channel 1 results; build order step 0a; status updated).
