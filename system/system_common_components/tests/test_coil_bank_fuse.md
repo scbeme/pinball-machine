@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-03
+**Revision:** 20261227-04
 
-**Supersedes:** 20261227-02
+**Supersedes:** 20261227-03
 
 ## Header
 
@@ -88,6 +88,14 @@ The bench supply in constant current takes the place of the stuck coil.
 | 2. Same fuse, time to open | 4 s or less, stays open, glass intact | About 5.4 s (from video); fuse verified open | Over the 4 s limit; accepted at this stage (Scott) |
 
 Test 2 time: from the supply output switching on (heard on the video) to the fuse glow starting to fade.
+
+## Tester's assessment (Scott, 2026-12-27)
+
+- No noticeable solenoid heat was detected by touch in the tests accomplished.
+- The calculated estimates appear very conservative.
+- T1.6A meets the first and mandatory requirement: no fire hazard.
+
+Scope of the touch observation: test 2 had no solenoid connected, so a solenoid stuck on until the fuse opens has not been tested.
 
 ## Re-verification required
 
