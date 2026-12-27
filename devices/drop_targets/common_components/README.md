@@ -1,6 +1,6 @@
 # Drop Targets — Common Components
 
-**Revision:** 20261215-01 · Hall sensor grade set to US5781EUA (in stock; magnetically identical to the bench-tested LUA)
+**Revision:** 20261227-01 · Hall sensor grade set to US5781EUA (in stock; magnetically identical to the bench-tested LUA)
 
 **Applies to:** DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline)
 
@@ -16,7 +16,7 @@
 | Magnet position | In the blade bottom tab, south pole toward the sensor branded face |
 | Actuator | JF-1039B, 12 V-rated, 10 mm stroke, push-pull; solenoids lift through one common rod and share the load equally |
 | Plunger spring | None. OEM plunger spring and C-clip removed on all drop targets |
-| Drive | 24 V (P-02); full-power fire to end of stroke (plunger fully retracted), PWM hold for 25–30 ms dwell, then release; hold duty bench-tuned; all solenoids on the common lifting rod fire together. Return spring and overtravel limit: TBD |
+| Drive | 24 V (P-02); full-power fire to end of stroke (plunger fully retracted), PWM hold for 25–30 ms dwell, then release; hold duty bench-tuned (bench reference on a bare JF-1039B solenoid: hold step 3 of 16, 0.668 A); all solenoids on the common lifting rod fire together. Return spring and overtravel limit: TBD |
 | Lifter | Pivoting lifter arm per blade, 3 mm axle pivot on ball side of blade; one common 3 mm lifting rod under all lifter arms and through the 3 mm hole in each solenoid plunger; pivot-to-blade CL 73.05 mm; pivot-to-rod 33.82 mm; blade rests and slides on arm top edge; 22 mm blade lift (20 mm latched height + 2 mm overtravel); per-arm lift-height adjustment screw |
 | Blade | PLA; flush position set by blade lip; bottom tab ~6 mm deep × 10.5 mm high × 9 mm wide (depth per sensor decision); arm-contact edge radiused; lip underside sloped 15°, rising toward blade. One blade design for DC-05, DC-06 and DC-07 |
 | Mounting | 3D-printed one-piece bracket; lip ledge sloped 15° to match lip underside, high corner radiused |

@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261227-03 · **Date:** 2026-12-23
+**Revision:** 20261227-04 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -33,8 +33,8 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 
 | Item | Status |
 |---|---|
-| Bank fuse: stuck-on coil opening time and coil temperature | Run on the test rig with BOJACK T1.6A; re-verify with the Littelfuse 218 part on the machine prototype |
-| Bank fuse: normal play survival, including Bank A (F1) with two flippers holding (about 1.33 A total coil current; current through the fuse not measured) plus other coil pulses | Not verified |
+| Bank fuse: stuck-on coil opening time and coil temperature | Test rig, BOJACK T1.6A, one coil stuck on at 24 V (4.247 A): the fuse opened at about 5.7 s; coil warm by touch, no smell, smoke or discoloration; winding about 75 °C average, estimated from the current drop. A second coil, not on video, opened about 2 s later and was hot with a slight odor. Re-verify with the Littelfuse 218 part on the machine prototype |
+| Bank fuse: normal play survival, including Bank A (F1) with two flipper coils holding (1.34 A through F1, from the 0.668 A bench hold current) plus other coil pulses | Not verified. The test rig passed 10 pulses of 130 ms on 2 coils |
 | Bank fuse part with a DC voltage rating | Not selected (the Littelfuse 218 series datasheet lists no DC rating) |
 | Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer TBD |
 | Stored charge | CobraPin carries 2 × 10,000 µF on the 24 V coil rail, charged after the supply is switched off. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND; value and discharge time TBD |
@@ -349,18 +349,18 @@ Bench values: one JF-1039B with its return spring on the test driver at 24 V; ho
 
 ### 24 V rail — peak and average
 
-| Case | 24 V current (Est) | Basis |
-|---|---|---|
-| Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A upper-left + DC-04B lower-left, right fires DC-04C lower-right). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04A to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
-| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the estimated 4.5 A; 4 times the measured 4.247 A is 16.99 A ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
-| Gameplay average (supply sizing) | 3 to 5 A | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
+| Case | 24 V current (Est) | 24 V current (Bench) | Basis |
+|---|---|---|---|
+| Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 12.74 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A upper-left + DC-04B lower-left, right fires DC-04C lower-right). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04A to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
+| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 16.99 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the estimated 4.5 A; 4 times the measured 4.247 A is 16.99 A ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
+| Gameplay average (supply sizing) | 3 to 5 A | 2.00 A with 3 flipper coils holding (sensors and intermittent pulse fire not measured) | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
 
 ### Rail summary
 
 | Rail | Continuous A (Est) | Coil avg A (Est) | Total avg A (Est) | Peak A (Est) | Supply | Rated A | Load (avg) |
 |---|---|---|---|---|---|---|---|
 | 5 V | 6.43 | — | 6.43 | 6.43 | DP-30 5 V | 10 | 64% |
-| 24 V | 0.137 | 3 to 5 | 3 to 5 | 13.5 single-ball / 18 multiball, design worst case (cap-buffered) | DP-29 24 V | 15 | 20 to 33% |
+| 24 V | 0.137 | 3 to 5 | 3 to 5 | Est 13.5 single-ball / 18 multiball, design worst case (cap-buffered); Bench 12.74 / 16.99 | DP-29 24 V | 15 | 20 to 33% |
 
 Both supplies have margin: 5 V at 6.43 A of 10 A, and 24 V average 3 to 5 A of 15 A (about 70 to 120 W of 360 W). The 24 V peak is shared by the CobraPin bulk capacitors and the supply.
 
