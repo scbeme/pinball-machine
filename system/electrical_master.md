@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261223-01 · **Date:** 2026-12-23
+**Revision:** 20261227-01 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -307,7 +307,7 @@ DP-23 Monitor menu joystick and the cabinet buttons DP-12 Game setup/start butto
 
 ## Power budget
 
-Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors and the DP-29 24 V coil supply share the brief coil fire pulse, so the supply is not sized to the full peak. Coil current is a coil-only upper bound from the JF-1039B DC resistance (5.2 to 5.4 ohm), cross-checked by a direct-to-supply measurement of 1.5 A at 8 V (one coil, no driver in circuit; drop-target single-blade solenoid test). At 24 V that is 24 / 5.3 ohm = about 4.5 A per coil. The actual in-circuit fire current is lower: the series MOSFET RDS(on), the CobraPin surge thermistor TH1 (near 1.5 ohm cold at the start of a pulse) and the wiring add series resistance. No through-driver coil current is measured yet; the test_solenoid_current run (MOSFET driver, as in the final machine) fills the Bench columns.
+Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 10,000 uF bulk capacitors and the DP-29 24 V coil supply share the brief coil fire pulse, so the supply is not sized to the full peak. Coil current is a coil-only upper bound from the JF-1039B DC resistance (5.2 to 5.4 ohm), cross-checked by a direct-to-supply measurement of 1.5 A at 8 V (one coil, no driver in circuit; drop-target single-blade solenoid test). At 24 V that is 24 / 5.3 ohm = about 4.5 A per coil. The actual in-circuit fire current is lower: the series MOSFET RDS(on), the CobraPin surge thermistor TH1 (near 1.5 ohm cold at the start of a pulse) and the wiring add series resistance. The through-driver one-coil current measured on the bench (MOSFET driver, no TH1) is 4.247 A; see the Bench columns.
 
 ### 5 V rail (DP-30 5 V supply)
 
@@ -337,19 +337,21 @@ Supply sizing is set by the average rail current plus margin; the CobraPin 2 x 1
 
 | Device | Type | Qty | Fire A/coil (Est) | Fire A/coil (Bench) | Hold A/coil avg (Est) | Hold A/coil avg (Bench) | Basis |
 |---|---|---|---|---|---|---|---|
-| DC-04 Flipper assembly (L / R / upper-L) | Coil | 3 | 4.5 | — | 0.9 | — | 24 V / 5.3 ohm; hold 20% duty |
-| DC-01 Pop bumpers | Coil | 3 | 4.5 | — | — | — | Pulse fire only |
-| DC-02 Slingshots | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
-| DC-03 Outlane save gate/deflector | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
-| DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline) | Coil | 6 | 4.5 | — | — | — | Pulse fire only |
-| DB-01 Scoop/hole, DB-03 Ball trough | Coil | 2 | 4.5 | — | — | — | Pulse fire only |
+| DC-04 Flipper assembly (L / R / upper-L) | Coil | 3 | 4.5 | 4.247 | 0.9 | 0.67 | 24 V / 5.3 ohm; hold 20% duty |
+| DC-01 Pop bumpers | Coil | 3 | 4.5 | 4.247 | — | — | Pulse fire only |
+| DC-02 Slingshots | Coil | 2 | 4.5 | 4.247 | — | — | Pulse fire only |
+| DC-03 Outlane save gate/deflector | Coil | 2 | 4.5 | 4.247 | — | — | Pulse fire only |
+| DC-05 Drop target bank (side-by-side), DC-06 Drop target (single), DC-07 Drop target 4-blade (inline) | Coil | 6 | 4.5 | 4.247 | — | — | Pulse fire only |
+| DB-01 Scoop/hole, DB-03 Ball trough | Coil | 2 | 4.5 | 4.247 | — | — | Pulse fire only |
+
+Bench values: one JF-1039B with its return spring on the test driver at 24 V; hold is at hold step 3 (18.75 %), no mechanism ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)).
 
 ### 24 V rail — peak and average
 
 | Case | 24 V current (Est) | Basis |
 |---|---|---|
 | Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A upper-left + DC-04B lower-left, right fires DC-04C lower-right). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04A to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
-| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the measured one-coil current ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
+| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the estimated 4.5 A; 4 times the measured 4.247 A is 16.99 A ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
 | Gameplay average (supply sizing) | 3 to 5 A | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
 
 ### Rail summary
