@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-05
+**Revision:** 20261227-06
 
-**Supersedes:** 20261227-04
+**Supersedes:** 20261227-05
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DP-28A CobraPin Pinball Controller, bank fuses F1, F2 and F3 |
 | Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Run 2026-12-27; results accepted at this stage; re-verification required on the machine prototype; test 3 not run |
+| Status | Run 2026-12-27; results accepted at this stage; re-verification required on the machine prototype |
 
 ## Maximum current scenarios
 
@@ -105,7 +105,11 @@ Pass: the fuse opens by itself within 10 s, with no smoke, smell or discoloratio
 |---|---|---|---|
 | 1. 2 coils, 10 pulses of 130 ms | Fuse does not open | Fuse did not open; D1 lit and both solenoids pulled on all 10 | Pass |
 | 2. Same fuse, time to open | 4 s or less, stays open, glass intact | About 5.4 s (from video); fuse verified open | Over the 4 s limit; accepted at this stage (Scott) |
-| 3. Stuck coil, time to open | 10 s or less; no smoke, smell or discoloration | | |
+| 3. Stuck coil, second coil (video) | 10 s or less; no smoke, smell or discoloration | Fuse opened at about 5.7 s; current 4.1 A at start, 3.53 A before opening; coil warm; no smell, smoke or discoloration | Pass |
+
+Test 3, first coil (no video, qualitative): fuse opened, about 2 s later than on the second coil (tester's recollection); coil hot by touch; slight odor; no smoke or discoloration; coil works normally afterwards on a 12 V activation. The slight odor does not meet the "no smell" criterion.
+
+Test 3 winding temperature, second coil: about 75 °C average, estimated from the current drop (assumes 25 °C start and a steady 24.0 V). The hottest spot is higher.
 
 Test 2 time: from the supply output switching on (heard on the video) to the fuse glow starting to fade.
 
@@ -115,7 +119,7 @@ Test 2 time: from the supply output switching on (heard on the video) to the fus
 - The calculated estimates appear very conservative.
 - T1.6A meets the first and mandatory requirement: no fire hazard.
 
-Scope of the touch observation: test 2 had no solenoid connected, so a solenoid stuck on until the fuse opens has not been tested.
+Scope: this assessment was recorded before test 3. See the test 3 results for a solenoid stuck on until the fuse opens.
 
 ## Re-verification required
 
