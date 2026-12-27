@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current and PWM Test (JF-1039B Bench Rig)
 
-**Revision:** 20261223-01
+**Revision:** 20261227-01
 
-**Supersedes:** 20261221-01
+**Supersedes:** 20261223-01
 
 ## Header
 
@@ -10,9 +10,9 @@
 |---|---|
 | Test ID / name | Solenoid current and PWM test |
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
-| Date | 2026-12-23 |
+| Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Rig, firmware and host script ready: driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23. Test A and Test B not run |
+| Status | Test A and Test B run 2026-12-27; all pass/fail tests passed. Driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23 |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx): Setup tab and 1 Solenoid tab. The 2 Solenoids and 3 Solenoids tabs are not used |
 | Step 0 | Upload this test's firmware before every test session ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure), with the solenoid supply off |
 
@@ -35,11 +35,10 @@ One solenoid on driver 1. Same wiring for Test A and Test B; only the supply set
 
 | Item | Setting |
 |---|---|
-| Bench supply, Jesverty SPS-3010X, 30 V / 10 A | Test A: 12.0 V, limit 3 A. Test B: 24.0 V, limit 6 A. OCP function off |
+| Bench supply, Jesverty SPS-3010X, 30 V / 10 A | Test A and Test B: 24.0 V, limit 6 A. OCP function off. Supply voltage is read from the supply display |
 | F1 measuring fuse | 4 A slow-blow, 5×20 mm (BOJACK kit, marked T4AL250V) |
-| Fluke 177 | DC amps, 10 A input, in series with the coil |
-| Klein CL800 | DC volts, test leads |
-| Solenoid | One JF-1039B, plunger return spring and C-clip removed |
+| Fluke 177 | DC amps, 10 A input, in series with the coil. Test A uses MIN MAX (MAX) |
+| Solenoid | One JF-1039B, plunger return spring and C-clip **fitted** (see Plunger return spring) |
 | Blue Pill | STM32F103C8T6, powered by USB-C from the MacBook Air |
 
 ### Connections (make with the supply off and USB unplugged)
@@ -53,7 +52,6 @@ One solenoid on driver 1. Same wiring for Test A and Test B; only the supply set
 | 5 | Solenoid lead 2 | Driver 1, coil screw (middle of the 3-position block) |
 | 6 | Blue Pill **A8** | Driver 1, GPIO IN screw |
 | 7 | Blue Pill **G** | Power board, GNDREF screw |
-| 8 | CL800 red lead / black lead | +24 V rail / GND* screw on the power board |
 
 | Leave as is | Leave disconnected |
 |---|---|
@@ -61,7 +59,11 @@ One solenoid on driver 1. Same wiring for Test A and Test B; only the supply set
 
 ### Solenoid mounting
 
-Vertical, plunger hanging below on a block at the start position, so gravity resets it after each shot. Record the plunger start gap (mm) in the Setup tab and keep it unchanged.
+Vertical, plunger hanging below on a block at the start position. Plunger start gap 10 mm, unchanged with and without the spring.
+
+### Plunger return spring
+
+The return spring and C-clip are fitted. Without them the plunger stayed stuck in the retracted position after power was removed (driver off, supply about 0 A); a slight tap on the solenoid frame dropped it. With the spring it drops by itself. Residual magnetism is the likely cause (not confirmed). The fitted spring is also likely a closer match to the devices, which include return springs (match not verified).
 
 ### Power-up and power-down
 
@@ -74,15 +76,15 @@ Vertical, plunger hanging below on a block at the start position, so gravity res
 
 **Stop at any time:** inline switch OFF, or Blue Pill RESET.
 
-## Test A — Current (12 V)
+## Test A — Current (24 V)
 
 | Step | Action | Record |
 |---|---|---|
 | A1 | Fluke 177 on DC amps, solenoid cold (not fired in the last 10 minutes) | — |
-| A2 | Full on for 2 s, once | Voltage (CL800) and coil current (Fluke 177) during the 2 s |
-| A3 | Calculate 24 V current = measured current × 24 / measured voltage | One coil; × 2, × 3 and × 4 coils |
+| A2 | Press MIN MAX on the Fluke 177, then full on for 1 s, once | Coil current (Fluke 177 MAX), supply display voltage, touch check |
+| A3 | Multiply the one-coil current | × 2, × 3 and × 4 coils |
 
-A repeat needs at least 30 s of cooling.
+One shot only, from a cold coil.
 
 ## Test B — PWM settings (24 V)
 
@@ -99,7 +101,7 @@ All fire pulses are 32 ms, two full 16 ms PWM patterns, so every pulse at a give
 
 **Stop and ask the tester:** the plunger does not seat at fire step 32, or does not hold at hold step 4.
 
-These settings are for a bare solenoid. Each mechanism adds load, so its settings are set on the mechanism.
+These settings are for one solenoid with its return spring and no mechanism. Each mechanism adds load, so its settings are set on the mechanism.
 
 ### Run map (host script)
 
@@ -107,7 +109,7 @@ All runs: `coils` 1, `refire_ms` 1000. Press RESET before each recorded run so n
 
 | Run | Settings | Command | Workbook, 1 Solenoid tab |
 |---|---|---|---|
-| A2 Current | `fire_step` 32, `read_ms` 2000 | `read fire` | Row 3 Full-power fire (12 V in Supply V) |
+| A2 Current | `fire_step` 32, `read_ms` 1000 | `read fire` | Row 3 Full-power fire (24 V in Supply V) |
 | B1 Minimum fire step | `fire_step` N, `fire_ms` 32, `hold_ms` 0, `count` 1 | `fire` | Fire search table |
 | B1 and B5, 10 shots | Same, `count` 10 | `fire` | Fire search table, one row per shot |
 | B3 Minimum hold step | `fire_step` optimum, `fire_ms` 32, `hold_step` N, `hold_ms` 5000 | `fire` | Hold search table |
@@ -129,16 +131,41 @@ Claude Code on the MacBook Air runs the test and prompts the tester in real time
 
 | Test | Requirement | Result | Pass / Fail |
 |---|---|---|---|
-| A2 Voltage and current, one coil | Characterization | | — |
-| A3 24 V current, 1 / 2 / 3 / 4 coils (calculated) | Characterization | | — |
-| B1 Minimum fire step | 10 of 10 seated | | |
-| B2 Optimum fire step | Calculated | | — |
-| B3 Minimum hold step | Seated for 5 s | | |
-| B4 Optimum hold step | Calculated | | — |
-| B5 Confirm fire at optimum | 10 of 10 seated | | |
-| B6 Confirm hold at optimum, 60 s | Seated for 60 s | | |
-| B6 Hold current, start / 60 s | Does not rise | | |
-| B6 Touch check after 60 s | Not too hot to touch | | |
+| A2 Voltage and current, one coil | Characterization | 24 V, 4.247 A (Fluke MAX), 1 s; touch check normal | — |
+| A3 24 V current, 1 / 2 / 3 / 4 coils | Characterization | 4.247 A measured; 8.49 / 12.74 / 16.99 A calculated | — |
+| B1 Minimum fire step | 10 of 10 seated | Step 12 (12/32, 37.5 %), 32 ms, 10 of 10 | Pass |
+| B2 Optimum fire step | Calculated | 15 (15/32, 46.9 %) | — |
+| B3 Minimum hold step | Seated for 5 s | Step 2 (2/16, 12.5 %) | Pass |
+| B4 Optimum hold step | Calculated | 3 (3/16, 18.75 %) | — |
+| B5 Confirm fire at optimum | 10 of 10 seated | 10 of 10 at step 15 | Pass |
+| B6 Confirm hold at optimum, 60 s | Seated for 60 s | Held 60 s | Pass |
+| B6 Hold current, start / 60 s | Does not rise | 0.668 A / 0.666 A | Pass |
+| B6 Touch check after 60 s | Not too hot to touch | Normal | Pass |
+
+### PWM settings
+
+| Setting | Value |
+|---|---|
+| Fire | `fire_step` 15, `fire_ms` 32 |
+| Hold | `hold_step` 3 |
+
+### Search shots (24 V, spring fitted)
+
+| Search | Step | Outcome |
+|---|---|---|
+| Fire, 32 ms | 16, 14, 12 | Seated |
+| Fire, 32 ms | 10 | Not seated |
+| Fire, 32 ms | 11 | First shot unclear, repeated: not seated |
+| Hold, 5 s | 1 | First trial unclear, repeated: dropped |
+| Hold, 5 s | 2 | Held |
+
+### Other observations
+
+| Item | Value |
+|---|---|
+| Earlier Test A reading at 12 V, 2 s, before the spring was fitted | 2.142 A (4.284 A scaled to 24 V); coil not cold |
+| Firmware | test_solenoid_current, revision string 20261218-01, built 2026-12-23, uploaded 2026-12-27 |
+| USB upload | macOS "Allow accessories to connect" set to automatic while uploading; the bootloader appears for about 1 s and the upload was relaunched in a loop. Jumpers unchanged |
 
 ## Rig
 
@@ -231,7 +258,7 @@ Source: openpinballproject/opp commit c639757, `Stm32Workbench/OppGen3/Src/Commo
 | MOSFET | IRLZ44NPbF, TO-220 | LSGG10R085W3, TO-252 | No manufacturer datasheet for the CobraPin MOSFET |
 | Diode | UF4007 ×2 in parallel (D2 ‖ D4) | 1 A 1000 V SOD-123 | Through-hole package |
 | Firmware | Custom test firmware, OPP PWM pattern copied | OPP 3.0.0.1 | Test firmware choice |
-| Load | Bare solenoid | Device mechanism | Mechanism load is set on each device |
+| Load | One solenoid with return spring, no mechanism | Device mechanism | Mechanism load is set on each device |
 | Fuse | 4 A measuring fuse | CobraPin bank fuse F1–F3 | Rating set by the Coil bank fuse test |
 | Grounds | Star at the power-board ground | Machine single star ground | Single-supply rig |
 
@@ -325,6 +352,7 @@ Driver 1 passed an earlier version of Parts 1 and 2 on 2026-12-19; the 2026-12-2
 
 ## Supersedes
 
+- 20261223-01 (Test A at 24 V with Fluke MIN MAX in place of 12 V scaled; return spring and C-clip fitted; CL800 not used; results added).
 - 20261221-01 (reduced to one solenoid: Test A Current and Test B PWM settings; 2- and 3-solenoid runs removed; fuse selection and blow test moved to test_coil_bank_fuse.md; hardware setup added; build order steps 1 to 3 results added).
 - 20261218-01 (Driver channel verification section added, with the channel 1 results; build order step 0a; status updated).
 - 20261216-01 (firmware files moved to `system/test_firmware/`; standalone characterization firmware confirmed, no multi-module `mode` command).
