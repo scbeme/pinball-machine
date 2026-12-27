@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-01
+**Revision:** 20261227-02
 
-**Supersedes:** 20261223-03
+**Supersedes:** 20261227-01
 
 ## Header
 
@@ -32,16 +32,16 @@ Fire pulse time is a per-coil software setting and is not yet fixed. Reduced fir
 
 **T1.6AL250V** slow-blow, 5×20 mm (BOJACK kit). **One fuse**: it runs test 1, cools for 5 minutes, then is blown in test 2.
 
-Bench supply for both tests: 30 V / 15 A.
+Bench supply for both tests: 30 V / 10 A.
 
 ## Test 1 — Normal play maximum (fuse survives)
 
-3 coils for 70 ms heat the fuse at least as much as 4 coils for 32 ms (calculated equal at 57 ms).
+2 coils for 130 ms heat the fuse at least as much as 4 coils for 32 ms (calculated equal at 128 ms). This also covers the 3-coil rig case. 3 coils (12.74 A) exceed the bench supply limit.
 
 | Item | Setting |
 |---|---|
-| Bench supply | 24.0 V, current limit 15 A, OCP off |
-| Solenoids | 3 × JF-1039B, return spring and C-clip fitted, mounted as in the [Solenoid current and PWM test](test_solenoid_current.md) |
+| Bench supply | 24.0 V, current limit 10 A, OCP off |
+| Solenoids | 2 × JF-1039B, return spring and C-clip fitted, mounted as in the [Solenoid current and PWM test](test_solenoid_current.md) |
 | Fuse under test | F1 holder |
 | Blue Pill | Solenoid test firmware, USB-C to the MacBook Air |
 | Meters | None |
@@ -51,17 +51,19 @@ Bench supply for both tests: 30 V / 15 A.
 |---|---|---|
 | 1 | Supply + through the inline ON-OFF switch | Power board, "Pwr Supply +24V" screw |
 | 2 | Supply − | Power board, "Pwr Supply GND" screw |
-| 3 | Each solenoid, lead 1 | Its driver's +24 V screw (bottom of the 3-position block), drivers 1, 2 and 3 |
+| 3 | Each solenoid, lead 1 | Its driver's +24 V screw (bottom of the 3-position block), drivers 1 and 2 |
 | 4 | Each solenoid, lead 2 | Its driver's coil screw (middle) |
-| 5 | Blue Pill A8, A9, A10 | GPIO IN screw of drivers 1, 2, 3 |
+| 5 | Blue Pill A8, A9 | GPIO IN screw of drivers 1, 2 |
 | 6 | Blue Pill G | Power board, GNDREF screw |
+
+No solenoid on driver 3 (A10).
 
 | Step | Action |
 |---|---|
 | 1 | New fuse in F1. Plug in USB-C, press RESET, upload the firmware |
 | 2 | Inline switch ON, supply output on. D1 green LED lights |
-| 3 | Send 10 pulses, 10 s apart: `coils` 3, `fire_step` 32, `read_ms` 70, command `read fire` |
-| 4 | Pass: D1 stays lit after all 10, and all 3 solenoids pull on each pulse |
+| 3 | Send 10 pulses, 10 s apart: `coils` 2, `fire_step` 32, `read_ms` 130, command `read fire` |
+| 4 | Pass: D1 stays lit after all 10, and both solenoids pull on each pulse |
 
 ## Test 2 — Single coil failure maximum (fuse opens)
 
@@ -82,7 +84,7 @@ The bench supply in constant current takes the place of the stuck coil.
 
 | Test | Requirement | Result | Pass / Fail |
 |---|---|---|---|
-| 1. 3 coils, 10 pulses of 70 ms | Fuse does not open | | |
+| 1. 2 coils, 10 pulses of 130 ms | Fuse does not open | | |
 | 2. Same fuse, time to open | 4 s or less, stays open, glass intact | | |
 
 ## If a discrepancy occurs
@@ -104,3 +106,4 @@ Stop and report. Additional tests are decided then.
 | Fuse brand | Results apply to BOJACK T1.6A only |
 | 4 s limit | Estimated 5 s safe stuck-coil time, less a margin |
 | Hard short | Not tested |
+| Longer test 1 pulse | The fuse sheds slightly more heat in 130 ms than in 32 ms: a close estimate of 4 coils, not an exact match |
