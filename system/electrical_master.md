@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261227-04 · **Date:** 2026-12-23
+**Revision:** 20261227-05 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -34,7 +34,7 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 | Item | Status |
 |---|---|
 | Bank fuse: stuck-on coil opening time and coil temperature | Test rig, BOJACK T1.6A, one coil stuck on at 24 V (4.247 A): the fuse opened at about 5.7 s; coil warm by touch, no smell, smoke or discoloration; winding about 75 °C average, estimated from the current drop. A second coil, not on video, opened about 2 s later and was hot with a slight odor. Re-verify with the Littelfuse 218 part on the machine prototype |
-| Bank fuse: normal play survival, including Bank A (F1) with two flipper coils holding (1.34 A through F1, from the 0.668 A bench hold current) plus other coil pulses | Not verified. The test rig passed 10 pulses of 130 ms on 2 coils |
+| Bank fuse: normal play survival, one flipper coil holding per bank (0.668 A bench) plus coil pulses on the same bank | Not verified. The test rig passed 10 pulses of 130 ms on 2 coils |
 | Bank fuse part with a DC voltage rating | Not selected (the Littelfuse 218 series datasheet lists no DC rating) |
 | Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer TBD |
 | Stored charge | CobraPin carries 2 × 10,000 µF on the 24 V coil rail, charged after the supply is switched off. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND; value and discharge time TBD |
@@ -48,9 +48,9 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 |---|---|---|---|---|
 | F_AC | Mains | AC mains input (P-01) | — | TBD |
 | F_MAIN | 1 | 24 V coil rail, ahead of CobraPin J9 | — | TBD |
-| CobraPin F1 | 2 | Bank A (J6): DC-04A, DC-04C, DC-01A–C, DB-01, DB-03 eject | 7 | T1.6A, provisional |
+| CobraPin F1 | 2 | Bank A (J6): DC-04C, DC-01A–C, DB-01, DB-03 eject | 6 | T1.6A, provisional |
 | CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | T1.6A, provisional |
-| CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | T1.6A, provisional |
+| CobraPin F3 | 2 | Bank C (J8): DC-04A, DC-05 (3), DC-07 (2), DC-06 (1) | 7 | T1.6A, provisional |
 | CobraPin F4 | 2 | CobraPin NeoPixel 5 V input J10 to J11, J12, J14 | — | TBD |
 | F_SENS | 2 | 24 V inductive sensors x9 (DP-18 x7, DB-01, DB-04) | — | TBD |
 | F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
@@ -104,7 +104,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 6 | HV_A | — | Coil supply, bank A |
 | 7 | 0-0-10 | A2 | DC-01A Pop bumper |
 | 8 | 0-0-9 | A1 | DC-04C Flipper lower-R |
-| 9 | 0-0-8 | A0 | DC-04A Flipper upper-L |
+| 9 | 0-0-8 | A0 | spare |
 
 **J7: bank B, CobraPin F2**
 
@@ -124,7 +124,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 
 | Pin | MPF number | STM32 | Assignment |
 |---|---|---|---|
-| 1 | 1-0-1 | A8 | spare |
+| 1 | 1-0-1 | A8 | DC-04A Flipper upper-L |
 | 2 | 1-0-2 | A9 | DC-05 Drop target bank, coil 1 |
 | 3 | 1-0-3 | A10 | DC-05 Drop target bank, coil 2 |
 | 4 | HV_C | — | Coil supply, bank C |
@@ -201,7 +201,7 @@ DP-28A CobraPin Pinball Controller with DP-28B expansion board; OPP firmware. Co
 | 1 | 1-0-23 | A3 | spare |
 | 2 | 1-0-22 | A2 | DP-18E Rollover, L inlane |
 | 3 | 1-0-21 | A1 | DP-18F Rollover, R inlane |
-| 4 | 1-0-20 | A0 | spare |
+| 4 | 1-0-20 | A0 | DP-09L Flipper button L (second input, contact paralleled with switch 0-0-1) |
 | 5 | GND | — | ground |
 | 6 | 1-0-19 | C15 | DB-01 Scoop sensor |
 | 7 | 1-0-18 | C14 | spare (was DB-03 single sensor; trough is now 5 optical positions on DP-28B) |
@@ -244,12 +244,13 @@ OPP direction is set per wing (CobraPin OPP configuration files for board 0 and 
 
 ### Firing links
 
-Input and coil are on processor board 0.
+Input and coil are on the same processor board. The DP-09L Flipper button L contact is wired to one input on each processor board, so each board fires its own left-side flipper coil locally.
 
 | Input | Coil |
 |---|---|
-| DP-09L Flipper button L (switch 0-0-1) | DC-04A Flipper upper-L (coil 0-0-8), DC-04B Flipper lower-L (coil 0-0-1) |
-| DP-09R Flipper button R (switch 0-0-2) | DC-04C Flipper lower-R (coil 0-0-9) |
+| DP-09L Flipper button L (switch 0-0-1, board 0) | DC-04B Flipper lower-L (coil 0-0-1) |
+| DP-09L Flipper button L (switch 1-0-20, board 1) | DC-04A Flipper upper-L (coil 1-0-1) |
+| DP-09R Flipper button R (switch 0-0-2, board 0) | DC-04C Flipper lower-R (coil 0-0-9) |
 | DC-02A-sw1, -sw2 in parallel (switch 0-0-10) | DC-02A Slingshot L (coil 0-0-2) |
 | DC-02B-sw1, -sw2 in parallel (switch 0-0-24) | DC-02B Slingshot R (coil 0-0-3) |
 | DC-01A, B, C switches (switches 0-0-3, 0-0-8, 0-0-9) | DC-01A, B, C Pop bumper (coils 0-0-10, 0-0-11, 0-0-12) |
@@ -260,8 +261,8 @@ Input and coil are on processor board 0.
 
 | Board | Spare inputs | Spare coil outputs |
 |---|---|---|
-| DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-15 (3) |
-| DP-28A board 1 | 1-0-23, 1-0-20 (2) | 1-0-1 (1) |
+| DP-28A board 0 | none | 0-0-6, 0-0-7, 0-0-8, 0-0-15 (4) |
+| DP-28A board 1 | 1-0-23 (1) | none |
 | DP-28B | 15 (30 inputs less 15 assigned); pins TBD | — |
 
 ### Pin quantity assessment
@@ -299,7 +300,7 @@ DP-23 Monitor menu joystick and the cabinet buttons DP-12 Game setup/start butto
 
 - Assumption: one switch per DC-01 Pop bumpers unit.
 - Assumption: three coils on DC-05 Drop target bank (side-by-side); bench test confirms.
-- Device-to-bank allocation is a first allocation; the F1 to F3 rating is provisional. Simultaneous coil firing is evaluated in the Power budget (single-ball 3 coils 13.5 A; multiball 4 coils 18 A, the design worst case).
+- Device-to-bank allocation is a first allocation, except the three DC-04 Flipper assembly coils: one per bank (DC-04C on F1, DC-04B on F2, DC-04A on F3), so no fuse carries more than one flipper hold current (0.668 A bench, 42 % of T1.6A). Session 2026-12-27. The F1 to F3 rating is provisional. Simultaneous coil firing is evaluated in the Power budget (single-ball 3 coils 13.5 A; multiball 4 coils 18 A, the design worst case).
 - Pin data is from the CobraPin v2.01 design files and mapping document; not checked against a physical board. Wiring is not bench tested.
 - C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
 - A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.
@@ -352,7 +353,7 @@ Bench values: one JF-1039B with its return spring on the test driver at 24 V; ho
 | Case | 24 V current (Est) | 24 V current (Bench) | Basis |
 |---|---|---|---|
 | Simultaneous fire, single-ball (peak), cap-buffered | 13.5 A | 12.74 A | 3 coils at 4.5 A: both flipper buttons (left fires DC-04A upper-left + DC-04B lower-left, right fires DC-04C lower-right). A 4th coincident fire is improbable in single-ball play: upper-left flipper DC-04A to the nearest pop bumper is about 250 mm (device_registry.svg, CAD controls), beyond the ball reach of 70 to 175 mm in the 30 to 40 ms flipper fire window; slingshots are off the upper-flipper shot path. |
-| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 16.99 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 3 coils on CobraPin F1 (DC-04A, DC-04C, DC-01) and 1 on F2 (DC-04B). The current is calculated as 4 times the estimated 4.5 A; 4 times the measured 4.247 A is 16.99 A ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
+| Simultaneous fire, multiball 4-ball option (peak), cap-buffered; **design worst case** | 18 A | 16.99 A | 4 coils at 4.5 A: the 3 flipper coils plus one ball striking a coil device (pop bumper) in the same window. A second ball-struck coil device inside the same 30 to 40 ms window is negligible-probability, so 4 coils is the multiball design worst case. Left button, right button and a pop bumper together: 2 coils on CobraPin F1 (DC-04C, DC-01), 1 on F2 (DC-04B) and 1 on F3 (DC-04A). The current is calculated as 4 times the estimated 4.5 A; 4 times the measured 4.247 A is 16.99 A ([solenoid current and PWM test](system_common_components/tests/test_solenoid_current.md)). |
 | Gameplay average (supply sizing) | 3 to 5 A | 2.00 A with 3 flipper coils holding (sensors and intermittent pulse fire not measured) | Sensors 0.135 A, up to 3 flippers held (2.7 A), plus intermittent pulse fire |
 
 ### Rail summary

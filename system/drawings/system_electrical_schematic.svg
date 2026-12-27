@@ -195,7 +195,7 @@
 <rect x="1560" y="363" width="46" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1560,370 1606,370" fill="none" stroke="#c0392b" stroke-width="1.2"/>
 <text x="1583" y="357" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F1</text>
-<text x="1583" y="391" font-size="10" fill="#555" text-anchor="middle">≤10 A, TBD</text>
+<text x="1583" y="391" font-size="10" fill="#555" text-anchor="middle">T1.6A, provisional</text>
 <rect x="1557" y="326" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="1583.0" y="338" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
 <circle cx="1530" cy="370" r="3.2" fill="#c0392b"/>
@@ -206,15 +206,15 @@
 <text x="1200" y="343" font-size="12" fill="#111" font-weight="bold">J6 — bank A, board 0</text>
 <text x="1200" y="357.5" font-size="10.5" fill="#333">MOSFET outputs, gate pulldown,</text>
 <text x="1200" y="372.0" font-size="10.5" fill="#333">flyback diode to HV pin</text>
-<text x="1200" y="386.5" font-size="10.5" fill="#333">7 coils</text>
+<text x="1200" y="386.5" font-size="10.5" fill="#333">6 coils</text>
 <polyline points="1780,370 1800,370" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <path d="M1800 370 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0" fill="none" stroke="#c0392b" stroke-width="1.8"/>
 <polyline points="1872,370 1892,370 1892,432 1680,432" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1680,432 1680,432" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
 <text x="1760" y="448" font-size="10.5" fill="#c0392b" text-anchor="middle">low side → J6 output pins</text>
 <rect x="1910" y="325" width="320" height="112" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="1920" y="343" font-size="12" fill="#111" font-weight="bold">Coils: 7 coils (one shown)</text>
-<text x="1920" y="357.5" font-size="10.5" fill="#333">DC-04A Flipper upper-L, DC-04C Flipper lower-R</text>
+<text x="1920" y="343" font-size="12" fill="#111" font-weight="bold">Coils: 6 coils (one shown)</text>
+<text x="1920" y="357.5" font-size="10.5" fill="#333">DC-04C Flipper lower-R</text>
 <text x="1920" y="372.0" font-size="10.5" fill="#333">DC-01A, B, C Pop bumpers</text>
 <text x="1920" y="386.5" font-size="10.5" fill="#333">DB-01 Scoop eject, DB-03 Ball trough eject</text>
 <rect x="2172" y="442" width="52" height="16" rx="8" fill="#1f618d"/>
@@ -222,7 +222,7 @@
 <rect x="1560" y="528" width="46" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1560,535 1606,535" fill="none" stroke="#c0392b" stroke-width="1.2"/>
 <text x="1583" y="522" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F2</text>
-<text x="1583" y="556" font-size="10" fill="#555" text-anchor="middle">≤10 A, TBD</text>
+<text x="1583" y="556" font-size="10" fill="#555" text-anchor="middle">T1.6A, provisional</text>
 <rect x="1557" y="491" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="1583.0" y="503" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
 <circle cx="1530" cy="535" r="3.2" fill="#c0392b"/>
@@ -250,7 +250,7 @@
 <rect x="1560" y="688" width="46" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1560,695 1606,695" fill="none" stroke="#c0392b" stroke-width="1.2"/>
 <text x="1583" y="682" font-size="11" fill="#111" font-weight="bold" text-anchor="middle">F3</text>
-<text x="1583" y="716" font-size="10" fill="#555" text-anchor="middle">≤10 A, TBD</text>
+<text x="1583" y="716" font-size="10" fill="#555" text-anchor="middle">T1.6A, provisional</text>
 <rect x="1557" y="651" width="52" height="16" rx="8" fill="#b9770e"/>
 <text x="1583.0" y="663" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 2</text>
 <polyline points="1530,695 1560,695" fill="none" stroke="#c0392b" stroke-width="1.6"/>
@@ -260,17 +260,18 @@
 <text x="1200" y="668" font-size="12" fill="#111" font-weight="bold">J8 — bank C, board 1</text>
 <text x="1200" y="682.5" font-size="10.5" fill="#333">MOSFET outputs, gate pulldown,</text>
 <text x="1200" y="697.0" font-size="10.5" fill="#333">flyback diode to HV pin</text>
-<text x="1200" y="711.5" font-size="10.5" fill="#333">6 coils</text>
+<text x="1200" y="711.5" font-size="10.5" fill="#333">7 coils</text>
 <polyline points="1780,695 1800,695" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <path d="M1800 695 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0" fill="none" stroke="#c0392b" stroke-width="1.8"/>
 <polyline points="1872,695 1892,695 1892,757 1680,757" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <polyline points="1680,757 1680,757" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ar)"/>
 <text x="1760" y="773" font-size="10.5" fill="#c0392b" text-anchor="middle">low side → J8 output pins</text>
 <rect x="1910" y="650" width="320" height="112" rx="5" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="1920" y="668" font-size="12" fill="#111" font-weight="bold">Coils: 6 coils (one shown)</text>
+<text x="1920" y="668" font-size="12" fill="#111" font-weight="bold">Coils: 7 coils (one shown)</text>
 <text x="1920" y="682.5" font-size="10.5" fill="#333">DC-05 Drop target bank (3)</text>
 <text x="1920" y="697.0" font-size="10.5" fill="#333">DC-07 Drop target inline (2)</text>
 <text x="1920" y="711.5" font-size="10.5" fill="#333">DC-06 Drop target (single)</text>
+<text x="1920" y="726.0" font-size="10.5" fill="#333">DC-04A Flipper upper-L</text>
 <rect x="2172" y="767" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="2198.0" y="779" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
 <rect x="1190" y="790" width="320" height="106" rx="5" fill="#ffffff" stroke="#2b4b7a" stroke-width="1.5"/>
@@ -300,7 +301,7 @@
 <text x="1200" y="1198" font-size="12" fill="#111" font-weight="bold">J3, J4, J5 — inputs, board 1 (pin 5 ground)</text>
 <text x="1200" y="1212.5" font-size="10.5" fill="#333">J3: DC-05A–G Hall</text>
 <text x="1200" y="1227.0" font-size="10.5" fill="#333">J4: DC-07A–D Hall, DC-06 Hall, DP-18A–C</text>
-<text x="1200" y="1241.5" font-size="10.5" fill="#333">J5: DP-18E, F, DB-01, DB-03, DB-04 sensors</text>
+<text x="1200" y="1241.5" font-size="10.5" fill="#333">J5: DP-18E, F, DB-01, DB-03, DB-04 sensors; DP-09L (2nd input)</text>
 <text x="1190" y="1315" font-size="11" fill="#111" font-weight="bold">Inputs: resettable fuse + 3.3 V clamp per pin</text>
 <rect x="1480" y="1303" width="52" height="16" rx="8" fill="#1f618d"/>
 <text x="1506.0" y="1315" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">TIER 3</text>
@@ -452,7 +453,7 @@
 <text x="786" y="1706.5" font-size="10.5" fill="#111">F1–F3</text>
 <text x="966" y="1706.5" font-size="10.5" fill="#111">CobraPin bank fuses</text>
 <text x="1216" y="1706.5" font-size="10.5" fill="#111">3</text>
-<text x="1286" y="1706.5" font-size="10.5" fill="#111">5 × 20 mm slow-blow, 10 A max; TBD</text>
+<text x="1286" y="1706.5" font-size="10.5" fill="#111">5 × 20 mm slow-blow, 10 A max; T1.6A provisional</text>
 <rect x="780" y="1712" width="860" height="19" fill="#f7f7f7" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1725.5" font-size="10.5" fill="#111">F4</text>
 <text x="966" y="1725.5" font-size="10.5" fill="#111">CobraPin NeoPixel 5 V fuse</text>
@@ -467,7 +468,7 @@
 <text x="786" y="1763.5" font-size="10.5" fill="#111">L</text>
 <text x="966" y="1763.5" font-size="10.5" fill="#111">Solenoids</text>
 <text x="1216" y="1763.5" font-size="10.5" fill="#111">18</text>
-<text x="1286" y="1763.5" font-size="10.5" fill="#111">Bank A 7, bank B 5, bank C 6</text>
+<text x="1286" y="1763.5" font-size="10.5" fill="#111">Bank A 6, bank B 5, bank C 7</text>
 <rect x="780" y="1769" width="860" height="19" fill="#fff" stroke="#bbb" stroke-width="0.7"/>
 <text x="786" y="1782.5" font-size="10.5" fill="#111">Sensors / LEDs</text>
 <text x="966" y="1782.5" font-size="10.5" fill="#111">M12 inductive / WS2812B</text>
