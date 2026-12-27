@@ -52,7 +52,7 @@ Scott: back to design, starting with one of these.
 
 | Option | Content |
 |---|---|
-| A | DC-04 Flipper assembly design focus. Check first: CobraPin F1 carries DC-04A and DC-04C (about 1.33 A with both holding) plus the pop bumpers, DB-01 Scoop/hole and DB-03 Ball trough coils; T1.6A survival is not verified |
+| A | DC-04 Flipper assembly design focus. Check first: CobraPin F1 carries DC-04A and DC-04C (about 1.33 A total coil current with both holding; current through the fuse not measured) plus the pop bumpers, DB-01 Scoop/hole and DB-03 Ball trough coils; T1.6A survival is not verified |
 | B | Functional test of the DC-05 Drop target bank (7 blades) with 3 solenoids (`test_drop_target_7blade_three_solenoid_lift.md`) |
 
 Carried from notes 20261227-01: choose 10 A or 15 A for the DP-29 24 V coil supply; confirm BUY list unit-price estimates; select the C14 inlet module and set F_AC; draft the CobraPin F4 bench test card (new file; needs Scott's approval); set F_5V_LED and F_5V_LOGIC fuse ratings after the F4 test.
