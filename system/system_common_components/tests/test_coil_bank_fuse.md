@@ -1,6 +1,6 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-06
+**Revision:** 20261227-07
 
 **Supersedes:** 20261227-05
 
@@ -123,7 +123,7 @@ Scope: this assessment was recorded before test 3. See the test 3 results for a 
 
 ## Re-verification required
 
-The fuse test must be re-verified once the machine prototype is operational, using the actual power supply and CobraPin boards.
+The fuse test must be re-verified once the machine prototype is operational, using the actual power supply and CobraPin boards, with the Littelfuse 218 T1.6A fuse (021801.6HXP). This includes normal play on each bank, in particular F1 with two flippers holding.
 
 ## If a discrepancy occurs
 

@@ -1,6 +1,6 @@
 # DC-02 Slingshots
 
-**Revision:** 20261215-01 · **CAD base name:** slingshot
+**Revision:** 20261227-01 · **CAD base name:** slingshot
 
 ## 1. Requirements
 
@@ -31,7 +31,7 @@ Geometry and positions: CAD (`slingshot`).
 | Actuator | Heyiarbeit JF-1039B DC push-pull solenoid (nominal 12 V, 25 N, 10 mm stroke; coil resistance 5.2–5.4 Ω, bench-measured). Operating voltage: **24 V DC**. 12 V is inadequate for the scaled dynamic kick (ball Δv 0.9 m/s vs scaled target 1.8–2.7 m/s) |
 | Driver | CobraPin on-board MOSFET LSGG10R085W3 (TO-252), one per coil output; 3.3 V gate drive through 100 Ω, 10 kΩ gate pulldown. Ratings not verified against a manufacturer datasheet |
 | Protection | CobraPin on-board flyback diode per coil output; coil supply (HV) pin wired |
-| Fusing | Bank fuse CobraPin F2 (DC-02A, DC-02B), rating TBD |
+| Fusing | Bank fuse CobraPin F2 (DC-02A, DC-02B), T1.6A slow-blow (Littelfuse 218), provisional |
 | Coil terminals | Two connections per coil: coil output and bank coil supply (HV). Connector type TBD |
 | Pin assignments | [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
 
@@ -49,4 +49,4 @@ One MPF `autofire_coils` entry per slingshot. OPP firmware on processor board 0 
 | Actuator supply | 24 V DC |
 | Ball Δv | Scaled target 1.8–2.7 m/s |
 | Fire pulse width and rate | TBD |
-| Bank fuse rating (CobraPin F2) | TBD |
+| Bank fuse rating (CobraPin F2) | T1.6A, provisional |
