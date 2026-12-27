@@ -2,7 +2,7 @@
 
 **Revision:** pinball_session_notes_20261227-02
 **Date:** 2026-12-27
-**Status:** The coil bank fuse test ran on the test rig. CobraPin F1 to F3 are set to T1.6A (Littelfuse 218), provisional. The three DC-04 Flipper assembly coils are split one per fused bank. Session closed.
+**Status:** The coil bank fuse test ran on the test rig. CobraPin F1 to F3 are set to T1.6A (Littelfuse 218), provisional. The three DC-04 Flipper assembly coils are split one per fused bank. Test C flipper hold endurance is drafted and is the first task next session. Session closed.
 
 ## 1. Open Items
 
@@ -48,11 +48,14 @@ Full record: `test_coil_bank_fuse.md` 20261227-07.
 - Electrical Master, device READMEs, control logic and the DC-05 test card show F1 to F3 as T1.6A, provisional (PR #129).
 - Coil and fuse bench values recorded beside the estimated values in the Electrical Master, DC-04 Flipper assembly, DP-28A CobraPin, DP-29 24 V coil supply and the drop target common components (PR #132).
 - Flipper bank split (D168): Electrical Master coil output, switch input, fuse, firing-link and spare-pin tables; DC-04 Flipper assembly README; system electrical schematic and DP-28A CobraPin schematic drawings (PR #133).
+- Test C flipper hold endurance added to `test_solenoid_current.md` 20261227-02, with the data collection table, pass criteria and a marked-up wiring drawing (wiring unchanged from Tests A and B). Claude Code task script `claude_code_task_hold_endurance_20261227-01.md` written to `~/projects/pinball-machine` on the MacBook Air (PR #134).
 - Discrepancy found and corrected: the DP-28A CobraPin schematic drawing showed input 1-0-20 as DP-18G Rollover, R outlane. The Electrical Master has DP-18G on board 0 as switch 0-0-25 and 1-0-20 spare; the drawing was stale and now carries the DP-09L Flipper button L second input.
 
 ## 6. Next session
 
-Scott: back to design, starting with one of these.
+Start with Test C flipper hold endurance (`test_solenoid_current.md` 20261227-02), run by Claude Code on the MacBook Air from `claude_code_task_hold_endurance_20261227-01.md`. It needs about 35 minutes at the bench.
+
+Then, Scott's choice:
 
 | Option | Content |
 |---|---|
