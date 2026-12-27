@@ -20,3 +20,11 @@ Entry point for Claude in this repository. Rules live in `.github/github_workflo
 
 - Design changes, repository structure, new files and deployment settings: Scott's approval (`.github/github_workflow.md`, sections 1, 14 and 15).
 - Never commit directly to `main`; use `dev/<topic>` branches and pull requests.
+
+## Claude Code view on the MacBook Air (keep unchanged)
+
+- VS Code with project `pio-bluepill` (`~/projects/stm32-bench/pio-bluepill`).
+- Top half: editor (`platformio.ini`).
+- Bottom half: **Terminal** tab running Claude Code, input line at the bottom of the window, auto mode.
+- Do not open Claude Code as an editor tab or side panel, and do not rearrange the window.
+- To start: **Terminal** menu, **New Terminal**, type `claude`, press Return, then Shift+Tab until it shows auto mode.
