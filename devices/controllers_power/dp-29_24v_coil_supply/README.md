@@ -1,13 +1,13 @@
 # DP-29 24 V coil supply
 
-**Revision:** 20261130-01 · **Source:** PMDD Table 5.3-3 (P-02, P-04, P-05, P-10), Table 5.3-4
+**Revision:** 20261227-01 · **Source:** PMDD Table 5.3-3 (P-02, P-04, P-05, P-10), Table 5.3-4
 
 ## 1. Requirements
 
 | Item | Requirement |
 |---|---|
 | Function | 24 V DC to the coils through F_MAIN and CobraPin coil power input J9, and to the 24 V inductive proximity sensors through fused feed F_SENS |
-| Supply rating | TBD (current rating) |
+| Supply rating | TBD (current rating). Measured basis: 16.99 A four-coil fire peak, cap-buffered, and 2.00 A with three flipper coils holding (one coil 4.247 A fire, 0.668 A hold; [solenoid current and PWM test](../../../system/system_common_components/tests/test_solenoid_current.md)) |
 | Overload protection | Constant-current limiting, confirmed on the datasheet of the exact model. A supply that shuts down or hiccups on overload is not used |
 | Bulk filter | CobraPin on-board 2 × 10,000 µF; no external capacitor bank |
 | Discharge | Bleeder resistor across J9 +24 V and GND; LED driven from capacitor voltage (on = charged); posted wait-time label. Value and discharge time TBD |

@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly (L/R/Upper-L)
 
-**Revision:** 20261227-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
+**Revision:** 20261227-02 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
 
 ## 1. Requirements
 
@@ -38,7 +38,7 @@ See [control_logic.md](control_logic.md).
 | Actuator force | 25 N |
 | Coil resistance | 5.2–5.4 Ω |
 | Driver | VDS ≥ 55 V; ≥ 10 A; RDS(on) specified at VGS ≤ 4.5 V (not verified for LSGG10R085W3) |
-| Fire pulse width | TBD |
-| Hold PWM pattern | 16 ms pattern: 32 × 0.5 ms spread on-off slots, duty = step/16 (step 1–15), fixed by OPP; flipper hold not bench tested |
-| Hold duty, hold voltage | TBD |
+| Fire pulse width | TBD for the flipper. Bench reference (bare JF-1039B solenoid, no mechanism): 32 ms at fire step 15 of 32, 4.247 A |
+| Hold PWM pattern | 16 ms pattern: 32 × 0.5 ms spread on-off slots, duty = step/16 (step 1–15), fixed by OPP. Flipper hold not bench tested; the bench reference on a bare JF-1039B solenoid is hold step 3 of 16 |
+| Hold duty, hold voltage | TBD for the flipper. Bench reference (bare JF-1039B solenoid, no mechanism): hold step 3 of 16 (18.75 % duty), 0.668 A at the start and 0.666 A at 60 s, no temperature rise by touch ([solenoid current and PWM test](../../../system/system_common_components/tests/test_solenoid_current.md)) |
 | Bank fuse rating (CobraPin F1, F2) | T1.6A, provisional |
