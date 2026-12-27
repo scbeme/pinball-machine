@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261227-01 · **Date:** 2026-12-23
+**Revision:** 20261227-02 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -20,10 +20,10 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 |---|---|---|
 | Mains | Whole machine | Fused + switched AC inlet (F_AC and the rocker combined in one filtered C14 inlet module, DP-13 Master power switch), covered L / N / PE distribution blocks, chassis earth bond, GFCI at the wall (portable use) |
 | Tier 1 | Coil rail (all 18 coils) | F_MAIN ahead of the CobraPin coil power input J9; bleeder P-04 across J9 +24 V and GND |
-| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch; bank fuses also clear a stuck-on coil (rating TBD; not verified) |
+| Tier 2 | One circuit / feed | CobraPin bank fuses F1–F3, sensor fuse F_SENS and the 5 V rail fuses — clear a hard short and isolate one branch; bank fuses also clear a stuck-on coil (T1.6A slow-blow (Littelfuse 218), provisional) |
 | Tier 3 | One device | Fail-safe default: each CobraPin gate pulldown holds its MOSFET OFF on loss of signal; flyback diode per coil output; switch inputs protected by a resettable fuse and a 3.3 V clamp; LEDs de-energize with 5 V loss; single star ground |
 
-**Stuck coil or shorted driver (≈4.5 A):** cleared by the CobraPin bank fuse, rated to open on one stuck-on coil and to pass normal fire pulses; rating TBD, not verified. Rail-current detection is added only if no bank fuse rating meets both conditions. **Hard shorts (tens of A):** cleared by the bank fuses. One open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
+**Stuck coil or shorted driver (≈4.5 A):** cleared by the CobraPin bank fuse, rated to open on one stuck-on coil and to pass normal fire pulses; T1.6A slow-blow (Littelfuse 218), provisional: stuck-on coil opening shown on the test rig, normal play survival not verified ([Coil bank fuse test](system_common_components/tests/test_coil_bank_fuse.md)). Rail-current detection is added only if no bank fuse rating meets both conditions. **Hard shorts (tens of A):** cleared by the bank fuses. One open bank fuse disables every coil on that bank. No per-coil fuses are used. All firing runs through board firmware (no hardware autofire; Machine Master, Electrical).
 
 **Surge limiter:** CobraPin thermistor TH1 (NTC, 1.5 Ω at 25 °C) is in series with J9 and limits switch-on current. Its resistance falls as it heats. Jumper JP9, which bypasses it, is left open. It is not a safety layer.
 
@@ -33,7 +33,8 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 
 | Item | Status |
 |---|---|
-| Bank fuse: stuck-on coil opening time and coil temperature; normal fire pulse survival | Not verified |
+| Bank fuse: stuck-on coil opening time and coil temperature | Run on the test rig with BOJACK T1.6A; re-verify with the Littelfuse 218 part on the machine prototype |
+| Bank fuse: normal play survival, including Bank A (F1) with two flippers holding (about 1.33 A) plus other coil pulses | Not verified |
 | Bank fuse part with a DC voltage rating | Not selected (the Littelfuse 218 series datasheet lists no DC rating) |
 | Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer TBD |
 | Stored charge | CobraPin carries 2 × 10,000 µF on the 24 V coil rail, charged after the supply is switched off. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND; value and discharge time TBD |
@@ -47,9 +48,9 @@ One fused feed per circuit. Ratings are set during the power-supply and coil-coo
 |---|---|---|---|---|
 | F_AC | Mains | AC mains input (P-01) | — | TBD |
 | F_MAIN | 1 | 24 V coil rail, ahead of CobraPin J9 | — | TBD |
-| CobraPin F1 | 2 | Bank A (J6): DC-04A, DC-04C, DC-01A–C, DB-01, DB-03 eject | 7 | TBD |
-| CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | TBD |
-| CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | TBD |
+| CobraPin F1 | 2 | Bank A (J6): DC-04A, DC-04C, DC-01A–C, DB-01, DB-03 eject | 7 | T1.6A, provisional |
+| CobraPin F2 | 2 | Bank B (J7): DC-04B, DC-02A–B, DC-03A–B | 5 | T1.6A, provisional |
+| CobraPin F3 | 2 | Bank C (J8): DC-05 (3), DC-07 (2), DC-06 (1) | 6 | T1.6A, provisional |
 | CobraPin F4 | 2 | CobraPin NeoPixel 5 V input J10 to J11, J12, J14 | — | TBD |
 | F_SENS | 2 | 24 V inductive sensors x9 (DP-18 x7, DB-01, DB-04) | — | TBD |
 | F_5V_LOGIC | 2 | 5 V logic rail (Hall boards, switch inputs) | — | TBD |
@@ -298,7 +299,7 @@ DP-23 Monitor menu joystick and the cabinet buttons DP-12 Game setup/start butto
 
 - Assumption: one switch per DC-01 Pop bumpers unit.
 - Assumption: three coils on DC-05 Drop target bank (side-by-side); bench test confirms.
-- Device-to-bank allocation is a first allocation; fuse ratings are not yet evaluated. Simultaneous coil firing is evaluated in the Power budget (single-ball 3 coils 13.5 A; multiball 4 coils 18 A, the design worst case).
+- Device-to-bank allocation is a first allocation; the F1 to F3 rating is provisional. Simultaneous coil firing is evaluated in the Power budget (single-ball 3 coils 13.5 A; multiball 4 coils 18 A, the design worst case).
 - Pin data is from the CobraPin v2.01 design files and mapping document; not checked against a physical board. Wiring is not bench tested.
 - C13, C14, C15 (inputs 17–19 on both processor boards; onboard LED and 32.768 kHz crystal pins) are untested as inputs here: DP-12, DP-20L, DP-20R, DB-01, DB-03 and DB-04 use them.
 - A13 and A14 are set by the OPP configuration but left unwired. ST-Link use with the processor boards fitted to CobraPin is not verified.

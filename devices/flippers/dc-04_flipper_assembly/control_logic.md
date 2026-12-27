@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly — Control logic
 
-**Revision:** 20261215-01
+**Revision:** 20261227-01
 
 **Status:** In Progress
 
@@ -9,7 +9,7 @@
 | Drive sequence | Fixed-duration fire pulse, then PWM hold while the button is held; drive ends on release. Hold PWM pattern: 16 ms pattern: 32 × 0.5 ms spread on-off slots, duty = step/16 (step 1–15), fixed by OPP; not bench tested. Fire pulse width, hold duty and hold voltage: TBD |
 | Max-on timer | Firmware limit on continuous drive time. Value and OPP/MPF implementation TBD |
 | Max-duty clamp | Firmware limit on commanded hold duty. Value and OPP/MPF implementation TBD |
-| Stuck-on detection | No coil current sensing on CobraPin. A coil stuck on at full current is cleared by the bank fuse (rating TBD, not verified); a coil left on at hold level is not |
+| Stuck-on detection | No coil current sensing on CobraPin. A coil stuck on at full current is cleared by the bank fuse (T1.6A slow-blow (Littelfuse 218), provisional); a coil left on at hold level is not |
 | IWDG | Independent watchdog: a firmware hang must end drive. OPP watchdog behaviour not verified |
 | Gate pulldown | CobraPin 10 kΩ gate pulldown holds the MOSFET off when the processor output floats |
-| Shorted driver | Not covered by firmware. Covered by the CobraPin bank fuse (rating TBD, not verified; see [Electrical Master](../../../system/electrical_master.md#safety-architecture)) |
+| Shorted driver | Not covered by firmware. Covered by the CobraPin bank fuse (T1.6A slow-blow (Littelfuse 218), provisional; see [Electrical Master](../../../system/electrical_master.md#safety-architecture)) |
