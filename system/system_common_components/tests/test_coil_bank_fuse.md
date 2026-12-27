@@ -1,8 +1,8 @@
 # Test Card — Coil Bank Fuse Test
 
-**Revision:** 20261227-04
+**Revision:** 20261227-05
 
-**Supersedes:** 20261227-03
+**Supersedes:** 20261227-04
 
 ## Header
 
@@ -12,7 +12,7 @@
 | Device ID and name | DP-28A CobraPin Pinball Controller, bank fuses F1, F2 and F3 |
 | Date | 2026-12-27 |
 | Tester | Scott |
-| Status | Run 2026-12-27; results accepted at this stage; re-verification required on the machine prototype |
+| Status | Run 2026-12-27; results accepted at this stage; re-verification required on the machine prototype; test 3 not run |
 
 ## Maximum current scenarios
 
@@ -80,12 +80,32 @@ The bench supply in constant current takes the place of the stuck coil.
 | 3 | The test 1 fuse, cooled 5 minutes, in F1. Inline switch ON. Start video. Supply output on |
 | 4 | Output off when the fuse opens, or after 10 s. Read the time from the video |
 
+## Test 3 — Stuck coil through the fuse
+
+One coil on full 24 V, in series with a new fuse, until the fuse opens.
+
+**Setup:** supply 24.0 V, current limit 10 A, OCP off. No Blue Pill, USB unplugged. Coil cold (not fired for 10 minutes), return spring and C-clip fitted, on a non-flammable surface. Phone video showing the Fluke display and the fuse. Eye protection.
+
+```
+Supply + — inline switch — "Pwr Supply +24V" — F1 — driver 1 +24 V screw — Fluke 177 (10 A) — coil — Supply −
+```
+
+| Step | Action |
+|---|---|
+| 1 | Inline switch OFF, supply output off. Wire as above. New T1.6AL250V fuse in F1. Fluke on DC amps |
+| 2 | Start video. Supply output on, then inline switch ON |
+| 3 | Inline switch OFF when the fuse opens, at 10 s, or at any smoke or smell, whichever is first |
+| 4 | Check the coil by touch, with care. Check the fuse for open on the Fluke |
+
+Pass: the fuse opens by itself within 10 s, with no smoke, smell or discoloration of the coil.
+
 ## Results
 
 | Test | Requirement | Result | Pass / Fail |
 |---|---|---|---|
 | 1. 2 coils, 10 pulses of 130 ms | Fuse does not open | Fuse did not open; D1 lit and both solenoids pulled on all 10 | Pass |
 | 2. Same fuse, time to open | 4 s or less, stays open, glass intact | About 5.4 s (from video); fuse verified open | Over the 4 s limit; accepted at this stage (Scott) |
+| 3. Stuck coil, time to open | 10 s or less; no smoke, smell or discoloration | | |
 
 Test 2 time: from the supply output switching on (heard on the video) to the fuse glow starting to fade.
 
