@@ -73,7 +73,7 @@ SYSTEM_ITEMS = {
     "Drawings": None,
     "Tests + results table": ("dir", "system/tests"),
 }
-DEVICE_ITEMS_OK = {"readme.md", "schematic.svg", "control_logic.md", "cad", "print", "drawings", "tests",
+DEVICE_ITEMS_OK = {"readme.md", "schematic.svg", "control_logic.md", "cad", "print", "drawings", "tests", "tooling",
                    "hall_board_schematic.svg", "bench_stlink_wiring.svg", "bench_usb_power.svg", "bluepill_actual.png"}
 DEVICE_ITEMS_RE = re.compile(r"board_layout.*|dc-\d+_[a-z0-9_-]*perf_bd(?:_photo[a-z0-9_-]*)?\..+")
 STATUS_MD = re.compile(r"^\*\*Status:\*\*\s*In Progress", re.M | re.I)

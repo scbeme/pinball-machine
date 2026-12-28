@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly (L/R/Upper-L)
 
-**Revision:** 20261228-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
+**Revision:** 20261228-02 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
 
 ## 1. Requirements
 
@@ -16,7 +16,7 @@ Geometry and positions: CAD (`flipper`).
 | Item | Design solution |
 |---|---|
 | Body | 3D printed PETG bat with metal shaft epoxied into receiving hole. |
-| Rubber | 1/2" width x 1/8" thick (nominal sizes) rings cut from McMaster-Carr silicone tubing P/N 5236K249. Fabrication note: Custom jig used to cut precise rings. Ref. [preliminary sketch](dc-04_flipper_assembly_band_cutting_jig.svg) for initial concept. |
+| Rubber | 1/2" width x 1/8" thick (nominal sizes) rings cut from McMaster-Carr silicone tubing P/N 5236K249. Fabrication note: Custom jig used to cut precise rings. Ref. [preliminary sketch](tooling/dc-04_flipper_assembly_band_cutting_jig.svg) for initial concept. |
 
 ### Ring fabrication concept (preliminary)
 
@@ -28,7 +28,7 @@ Geometry and positions: CAD (`flipper`).
 | Ring width | 14.3 mm cut; about 12.4 mm when stretched on the bat (estimate) |
 | Base | Screwed to a wood panel that is clamped to the drill table |
 
-![Band cutting jig, preliminary sketch](dc-04_flipper_assembly_band_cutting_jig.svg)
+![Band cutting jig, preliminary sketch](tooling/dc-04_flipper_assembly_band_cutting_jig.svg)
 
 ## 3. Electrical
 
