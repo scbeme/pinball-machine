@@ -1,8 +1,8 @@
 # Test Card — Solenoid Current and PWM Test (JF-1039B Bench Rig)
 
-**Revision:** 20261227-02
+**Revision:** 20261228-01
 
-**Supersedes:** 20261227-01
+**Supersedes:** 20261227-02
 
 ## Header
 
@@ -10,9 +10,9 @@
 |---|---|
 | Test ID / name | Solenoid current and PWM test |
 | Device ID and name | DC-04 Flipper assembly; DC-05 Drop target bank (side-by-side); DC-06 Drop target (single); DC-07 Drop target 4-blade (inline); DC-02 Slingshots; DC-01 Pop bumpers; DC-03 Outlane save gate/deflector; DB-01 Scoop/hole; DB-03 Ball trough |
-| Date | 2026-12-27 |
+| Date | 2026-12-28 |
 | Tester | Scott |
-| Status | Test A and Test B run 2026-12-27; all pass/fail tests passed. Test C not run. Driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23 |
+| Status | Test A and Test B run 2026-12-27; all pass/fail tests passed. Test C run 2026-12-28: pass, with one deviation (late hot reading). Driver channel verification passed 2026-12-21; build order steps 1 to 3 passed 2026-12-23 |
 | Data log | [test_data_log.xlsx](test_data_log.xlsx): Setup tab and 1 Solenoid tab. The 2 Solenoids and 3 Solenoids tabs are not used |
 | Step 0 | Upload this test's firmware before every test session ([USB bootloader card](test_bluepill_usb_bootloader.md), USB upload procedure), with the solenoid supply off |
 
@@ -140,13 +140,14 @@ A DC-04 Flipper assembly coil holds for as long as the player holds the button, 
 
 | Step | Action |
 |---|---|
+| C0 | Turn the Fluke 177 off, then hold the yellow button while turning it on: sleep mode is then disabled for the whole test |
 | C1 | Coil cold, not fired for 10 minutes. Record the room temperature |
 | C2 | `read fire`, `fire_step` 32, `read_ms` 1000. Record current (Fluke MAX) and supply voltage: the cold reading |
 | C3 | Start the hold at once: `fire` with `fire_step` 15, `fire_ms` 32, `hold_step` 3, `hold_ms` 60000, `count` 10, `refire_ms` 1000. Start the stopwatch when the command is sent |
 | C4 | Claude Code sends the same command twice more, each as the previous run reports DONE: about 30.5 minutes in all |
 | C5 | Record the current at the stopwatch times in the data collection table |
 | C6 | Stop when the current changes by 0.003 A or less between two consecutive 5-minute readings, at 30:00, or at once on any smell or discoloration |
-| C7 | Within 10 s of stopping: `read fire`, `fire_step` 32, `read_ms` 1000. Record current and supply voltage: the hot reading |
+| C7 | Restart MIN MAX first: hold MIN MAX about 1 s to exit, then press it once. Within 10 s of stopping: `read fire`, `fire_step` 32, `read_ms` 1000. Record current and supply voltage: the hot reading |
 | C8 | Touch check; check for smell and discoloration; confirm the coil still fires normally |
 
 **Reading the meter.** Each repeat is 32 ms fire, 60 s hold, then 1 s off, about 61 s in all. If the display reads zero or is jumping at a reading time, wait 2 to 3 seconds and read; there is no need to track the repeats. At 0.668 A the meter uses the 6.000 A range, resolution 0.001 A. If the display shows two decimals instead of three, press RANGE.
@@ -236,8 +237,28 @@ The 40 °C allowance is for a closed cabinet, so a bench result at room temperat
 | B6 Confirm hold at optimum, 60 s | Seated for 60 s | Held 60 s | Pass |
 | B6 Hold current, start / 60 s | Does not rise | 0.668 A / 0.666 A | Pass |
 | B6 Touch check after 60 s | Not too hot to touch | Normal | Pass |
-| C Hold endurance, steady-state temperature | Rise + 40 °C at or below 90 °C | Not run | — |
-| C Time to steady state | Levels off within 30 minutes | Not run | — |
+| C Hold endurance, steady-state temperature | Rise + 40 °C at or below 90 °C | 68.9 °C (rise 28.9 °C); hot reading late | Pass, with deviation |
+| C Time to steady state | Levels off within 30 minutes | 0.001 A change from 20:00 to 25:00 | Pass |
+| C Condition | No smell or discoloration; fires normally | None; none; fires normally; touch normal | Pass |
+
+### Test C record (2026-12-28)
+
+| Item | Value |
+|---|---|
+| Room temperature | 23.9 °C |
+| Cold reading | 4.296 A at 24.0 V (5.587 Ω) |
+| Hot reading | 3.864 A at 24.0 V (6.211 Ω) |
+| Stop time | about 26:00 |
+
+| Stopwatch | 0:30 | 1:30 | 2:30 | 3:30 | 4:30 | 5:30 | 7:30 | 10:00 | 12:30 | 15:00 | 20:00 | 25:00 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hold current (A) | 0.666 | 0.654 | 0.646 | 0.639 | 0.633 | 0.628 | 0.623 | 0.614 | 0.611 | 0.605 | 0.598 | 0.597 |
+
+| Observation | Detail |
+|---|---|
+| Deviation | Hot reading taken 3 min 32 s after the hold stopped (limit 10 s), so 68.9 °C is likely a few degrees low. Accepted by Scott |
+| Cross-check (not a card method) | Fall in hold current from a curve-fit start value gives about 73 °C at 25:00 and 77 °C for an unlimited hold (estimates) |
+| Audible buzz | The solenoid buzzed during hold. It was resting on a wood surface; in earlier tests it was held in a vise with rubber jaws, where the buzz was likely present but much quieter. PWM pattern suspected (not confirmed) |
 
 ### PWM settings
 
@@ -449,6 +470,7 @@ Driver 1 passed an earlier version of Parts 1 and 2 on 2026-12-19; the 2026-12-2
 
 ## Supersedes
 
+- 20261227-02 (Test C results added; Fluke 177 sleep-mode and MIN MAX restart steps added).
 - 20261227-01 (Test C hold endurance added: objective, procedure, data collection table, pass criteria; wiring unchanged from Tests A and B).
 - 20261223-01 (Test A at 24 V with Fluke MIN MAX in place of 12 V scaled; return spring and C-clip fitted; CL800 not used; results added).
 - 20261221-01 (reduced to one solenoid: Test A Current and Test B PWM settings; 2- and 3-solenoid runs removed; fuse selection and blow test moved to test_coil_bank_fuse.md; hardware setup added; build order steps 1 to 3 results added).
