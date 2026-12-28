@@ -1,6 +1,6 @@
 # DC-04 Flipper assembly (L/R/Upper-L)
 
-**Revision:** 20261227-03 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
+**Revision:** 20261228-01 · **Devices covered:** DC-04 Flipper assembly, DP-09 Flipper buttons (see [DP-09](../dp-09_flipper_buttons/README.md)) · **CAD base name:** flipper
 
 ## 1. Requirements
 
@@ -11,7 +11,24 @@
 
 ## 2. Mechanical
 
-Geometry and positions: CAD (`flipper`). Mechanical sub-parts (body, rubber, lever arm) are recorded in Section 3.
+Geometry and positions: CAD (`flipper`).
+
+| Item | Design solution |
+|---|---|
+| Body | 3D printed PETG bat with metal shaft epoxied into receiving hole. |
+| Rubber | 1/2" width x 1/8" thick (nominal sizes) rings cut from McMaster-Carr silicone tubing P/N 5236K249. Fabrication note: Custom jig used to cut precise rings. Ref. [preliminary sketch](dc-04_flipper_assembly_band_cutting_jig.svg) for initial concept. |
+
+### Ring fabrication concept (preliminary)
+
+| Item | Concept |
+|---|---|
+| Stock | McMaster-Carr 5236K249: 1-1/4" ID x 1-1/2" OD silicone tubing, 50A, opaque red |
+| Support | Tube stub on a 32 mm mandrel, pinned top (drill press chuck) and bottom (base block) on 8 mm pins |
+| Cut | Single-edge razor held 14.3 mm above the block; mandrel turned by hand |
+| Ring width | 14.3 mm cut; about 12.4 mm when stretched on the bat (estimate) |
+| Base | Screwed to a wood panel that is clamped to the drill table |
+
+![Band cutting jig, preliminary sketch](dc-04_flipper_assembly_band_cutting_jig.svg)
 
 ## 3. Electrical
 
@@ -23,8 +40,6 @@ Geometry and positions: CAD (`flipper`). Mechanical sub-parts (body, rubber, lev
 | Protection | CobraPin on-board flyback diode per coil output; coil supply (HV) pin wired. One bank fuse per flipper coil: CobraPin F1 (DC-04C), F2 (DC-04B), F3 (DC-04A), each T1.6A slow-blow (Littelfuse 218), provisional, so no fuse carries more than one flipper hold current. Firmware protections in the control logic. No separate thermal control |
 | Coil terminals | Two connections per coil: coil output and bank coil supply (HV). Connector type TBD |
 | Pin assignments | [Electrical Master I/O map](../../../system/electrical_master.md#io-map) |
-| Body | PETG-printed, embedded COTS hex-key (Allen wrench) shaft, hex-to-round printed adapter sleeve, 2× ball bearing support, grub-screw shaft capture with heat-set brass inserts, removable back-side rubber capture plate with heat-set brass inserts |
-| Rubber | McMaster-Carr Silicone Rubber Bumper Strip, P/N 8780N116: 1/2" width × 1/8" thick × 24" length, 50A durometer, red, plain backing; single strip wrapped around paddle edge, clamped under capture plate |
 
 ## 4. Software
 
