@@ -1,6 +1,6 @@
 # Electrical Master
 
-**Revision:** 20261227-05 · **Date:** 2026-12-23
+**Revision:** 20261228-01 · **Date:** 2026-12-23
 
 ## Block diagram
 
@@ -36,7 +36,7 @@ Industry-standard, defense-in-depth electrical safety (requirement C-03). Protec
 | Bank fuse: stuck-on coil opening time and coil temperature | Test rig, BOJACK T1.6A, one coil stuck on at 24 V (4.247 A): the fuse opened at about 5.7 s; coil warm by touch, no smell, smoke or discoloration; winding about 75 °C average, estimated from the current drop. A second coil, not on video, opened about 2 s later and was hot with a slight odor. Re-verify with the Littelfuse 218 part on the machine prototype |
 | Bank fuse: normal play survival, one flipper coil holding per bank (0.668 A bench) plus coil pulses on the same bank | Not verified. The test rig passed 10 pulses of 130 ms on 2 coils |
 | Bank fuse part with a DC voltage rating | Not selected (the Littelfuse 218 series datasheet lists no DC rating) |
-| Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer TBD |
+| Coil left on at hold level (below fuse opening current) | No verified protection; firmware max-on timer not yet implemented (DC-04 Flipper assembly: 2 minutes; other coils TBD) |
 | Stored charge | CobraPin carries 2 × 10,000 µF on the 24 V coil rail, charged after the supply is switched off. The on-board path (three 33 kΩ bank indicators) takes several minutes (estimate). The bleeder is required across J9 +24 V and GND; value and discharge time TBD |
 | Coil output state on firmware hang or host loss | Not verified for OPP firmware |
 
